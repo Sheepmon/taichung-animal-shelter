@@ -385,8 +385,19 @@
   });
 
   /* ---------------------------------------------------------
-     7. Desktop / Mobile 390×844 Switcher
+     7. Desktop / Mobile 390×844 Switcher (True 390×844 Ratio via Scale)
      --------------------------------------------------------- */
+  function updateMobileFrameScale() {
+    if (!document.body.classList.contains("mode-mobile")) {
+      document.documentElement.style.removeProperty("--mobile-scale");
+      return;
+    }
+    const availH = Math.max(360, window.innerHeight - 84);
+    const availW = Math.max(260, window.innerWidth - 32);
+    const scale = Math.min(1, availH / 844, availW / 390);
+    document.documentElement.style.setProperty("--mobile-scale", scale.toFixed(4));
+  }
+
   deviceBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const mode = btn.dataset.device;
@@ -398,9 +409,12 @@
       document.body.classList.toggle("mode-mobile", mode === "mobile");
       document.body.classList.toggle("mode-desktop", mode !== "mobile");
       closeMobileMenu();
+      updateMobileFrameScale();
       siteScroll.scrollTop = 0;
     });
   });
+
+  window.addEventListener("resize", updateMobileFrameScale);
 
   // Boot
   renderNav();
@@ -408,4 +422,5 @@
   renderServices();
   renderPets("dog");
   renderNews();
+  updateMobileFrameScale();
 })();
