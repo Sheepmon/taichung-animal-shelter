@@ -36,6 +36,33 @@
 
       <div class="site-scroll" id="siteScroll">
         <div class="site-root" id="top">
+          <!-- Accessibility Skip Link (WCAG 2.1 AA) -->
+          <a href="#main-content" class="skip-link">跳到主要內容區塊</a>
+
+          <!-- 0. Accessibility & Utility Strip (AA 標章友善：導盲磚、網站導覽、字級、高對比、搜尋) -->
+          <div class="a11y-bar" role="region" aria-label="無障礙與全站工具列">
+            <div class="container a11y-inner">
+              <div class="a11y-left">
+                <a href="#main-content" class="a11y-brick" accesskey="U" title="上方功能區 (Alt+U)">:::</a>
+                <button type="button" class="a11y-link" id="openSitemapBtn" title="開啟網站導覽與快速鍵說明">網站導覽</button>
+                <span class="a11y-sep" aria-hidden="true">｜</span>
+                <span class="a11y-aa-chip" title="依 WCAG 2.1 AA 對比與鍵盤導覽標準設計">無障礙 AA 友善設計</span>
+              </div>
+              <div class="a11y-right">
+                <div class="font-sizer" role="group" aria-label="字體大小調整">
+                  <button type="button" class="font-btn" data-font="sm" aria-pressed="false" title="縮小字體">A-</button>
+                  <button type="button" class="font-btn is-active" data-font="md" aria-pressed="true" title="標準字體">A</button>
+                  <button type="button" class="font-btn" data-font="lg" aria-pressed="false" title="放大字體">A+</button>
+                </div>
+                <button type="button" class="a11y-contrast-btn" id="contrastToggleBtn" aria-pressed="false">高對比</button>
+                <button type="button" class="a11y-search-trigger" id="openSearchBtn" accesskey="S" aria-label="開啟全站搜尋 (Alt+S)" title="搜尋網站與公告 (Alt+S)">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.35-4.35"/></svg>
+                  <span>搜尋</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
           <!-- 1. Top Header Navigation -->
           <header class="site-header" id="siteHeader">
             <div class="container header-inner">
@@ -91,7 +118,8 @@
             </div>
           </section>
 
-          <main>
+          <main id="main-content" tabindex="-1">
+            <a href="#main-content" class="sr-brick" accesskey="C" title="主要內容區 (Alt+C)">:::</a>
             <!-- 4. Hero Banner Carousel (Commercial close-up framing + ‹ › arrows) -->
             <section class="hero-section" id="heroSection" aria-label="重點公告輪播橫幅">
               <!-- Playful wavy cream/yellow/green hillside backdrop (starts below upper cream band so ears break out!) -->
@@ -181,7 +209,7 @@
               <div class="bg-blob blob-right" aria-hidden="true"></div>
 
               <div class="container">
-                <div class="section-heading section-heading-split">
+                <div class="section-heading">
                   <div class="heading-group">
                     <span class="heading-badge-icon" aria-hidden="true">
                       <svg viewBox="0 0 64 64" width="18" height="18" fill="currentColor"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
@@ -190,7 +218,6 @@
                     <h2 id="adoptionTitle">動物認養專區</h2>
                     <svg class="heading-paw heading-paw-desktop" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
                   </div>
-                  <a class="section-more" href="https://www.animal.taichung.gov.tw/1521490/Lpsimplelist" target="_blank" rel="noopener noreferrer">查看更多 ›</a>
                 </div>
 
                 <!-- Segmented Tabs: 狗狗 | 貓咪 | 其他 (small paw icon only!) -->
@@ -210,7 +237,12 @@
                   </button>
                 </div>
 
-                <!-- Pet Cards Row with Left / Right Arrows (per user sketch 圖三) -->
+                <!-- View More positioned right above the top-right edge of the card row (per 圖一) -->
+                <div class="row-top-more">
+                  <a class="section-more-inline" href="https://www.animal.taichung.gov.tw/1521490/Lpsimplelist" target="_blank" rel="noopener noreferrer">查看更多 ›</a>
+                </div>
+
+                <!-- Pet Cards Row with Left / Right Arrows -->
                 <div class="carousel-wrap">
                   <button type="button" class="carousel-nav-btn is-section is-prev" id="petPrevBtn" aria-label="上一批待認養動物">‹</button>
                   <div class="pet-grid" id="petGrid"></div>
@@ -218,6 +250,50 @@
                 </div>
                 <div class="carousel-dots" id="carouselDots" aria-hidden="true"></div>
                 <p class="demo-disclaimer">※ 部分毛孩照片、編號與最新消息為原型示意資料，即時資訊請以臺中市動物保護防疫處官網公告為準。</p>
+              </div>
+            </section>
+
+            <!-- 6b. 走失協尋專區 (Same spec as 動物認養專區!) -->
+            <section class="section lost-section" id="lost-section" aria-labelledby="lostTitle">
+              <div class="container">
+                <div class="section-heading">
+                  <div class="heading-group">
+                    <span class="heading-badge-icon is-yellow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.35-4.35"/></svg>
+                    </span>
+                    <svg class="heading-paw heading-paw-desktop is-green" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                    <h2 id="lostTitle">走失協尋專區</h2>
+                    <svg class="heading-paw heading-paw-desktop is-green" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                  </div>
+                </div>
+
+                <!-- Segmented Tabs: 狗狗 | 貓咪 | 其他 (paw icon) -->
+                <div class="pet-tabs is-lost-tabs" role="tablist" aria-label="走失協尋動物分類">
+                  <button type="button" class="pet-tab is-active" data-lost-tab="dog" role="tab" aria-selected="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.2C10.6 5.1 11.3 5 12 5s1.4.1 2 .2c.8-.9 2.2-1.4 3.5-1.1 1.4.4 2.1 1.9 1.9 3.6-.1.9-.6 1.8-1.2 2.4.5 1 .8 2 .8 3.2 0 3.7-3.1 6.7-7 6.7s-7-3-7-6.7c0-1.2.3-2.2.8-3.2-.6-.6-1.1-1.5-1.2-2.4-.2-1.7.5-3.2 1.9-3.6 1.3-.3 2.7.2 3.5 1.1Z"/><circle cx="9.5" cy="12" r="0.8" fill="currentColor"/><circle cx="14.5" cy="12" r="0.8" fill="currentColor"/><path d="M11 15h2l-1 1.2L11 15Z" fill="currentColor"/></svg>
+                    <span>狗狗</span>
+                  </button>
+                  <button type="button" class="pet-tab" data-lost-tab="cat" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c1.7 0 3.2.4 4.5 1.1L19.5 4v5.5c.6 1 .9 2.2.9 3.5 0 4.1-3.8 7-8.4 7S3.6 17.1 3.6 13c0-1.3.3-2.5.9-3.5V4l3 2.1C8.8 5.4 10.3 5 12 5Z"/><circle cx="9.3" cy="12.6" r="0.8" fill="currentColor"/><circle cx="14.7" cy="12.6" r="0.8" fill="currentColor"/><path d="M11 15.2c.6.5 1.4.5 2 0"/></svg>
+                    <span>貓咪</span>
+                  </button>
+                  <button type="button" class="pet-tab" data-lost-tab="other" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 64 64" width="17" height="17" fill="currentColor" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                    <span>其他</span>
+                  </button>
+                </div>
+
+                <!-- View More positioned right above the top-right edge of the card row (per 圖一) -->
+                <div class="row-top-more">
+                  <a class="section-more-inline" href="https://www.animal.taichung.gov.tw/1521494/Lpsimplelist" target="_blank" rel="noopener noreferrer">查看更多 ›</a>
+                </div>
+
+                <div class="carousel-wrap">
+                  <button type="button" class="carousel-nav-btn is-section is-prev" id="lostPrevBtn" aria-label="上一批走失協尋">‹</button>
+                  <div class="pet-grid" id="lostGrid"></div>
+                  <button type="button" class="carousel-nav-btn is-section is-next" id="lostNextBtn" aria-label="下一批走失協尋">›</button>
+                </div>
+                <div class="carousel-dots" id="lostDots" aria-hidden="true"></div>
               </div>
             </section>
 
@@ -268,7 +344,7 @@
             <!-- 8. 最新消息 -->
             <section class="section news-section" id="news-section" aria-labelledby="newsTitle">
               <div class="container">
-                <div class="section-heading section-heading-split">
+                <div class="section-heading">
                   <div class="heading-group">
                     <span class="heading-badge-icon is-megaphone" aria-hidden="true">
                       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4v-14l-5 4H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
@@ -277,13 +353,34 @@
                     <h2 id="newsTitle">最新消息</h2>
                     <svg class="heading-paw heading-paw-desktop" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
                   </div>
-                  <a class="section-more" href="https://www.animal.taichung.gov.tw/1521448/1521481" target="_blank" rel="noopener noreferrer">查看更多 ›</a>
+                </div>
+                <div class="row-top-more">
+                  <a class="section-more-inline" href="https://www.animal.taichung.gov.tw/1521448/1521481" target="_blank" rel="noopener noreferrer">查看更多 ›</a>
                 </div>
                 <div class="carousel-wrap">
                   <button type="button" class="carousel-nav-btn is-section is-prev" id="newsPrevBtn" aria-label="上一則最新消息">‹</button>
                   <div class="news-grid" id="newsGrid"></div>
                   <button type="button" class="carousel-nav-btn is-section is-next" id="newsNextBtn" aria-label="下一則最新消息">›</button>
                 </div>
+              </div>
+            </section>
+
+            <!-- 8b. 照片跑馬燈展示 (WCAG AA 支援暫停/播放按鈕) -->
+            <section class="section gallery-section" id="gallery-section" aria-labelledby="galleryTitle">
+              <div class="container">
+                <div class="section-heading">
+                  <div class="heading-group">
+                    <svg class="heading-paw heading-paw-desktop" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                    <h2 id="galleryTitle">園區毛孩寫真</h2>
+                    <svg class="heading-paw heading-paw-desktop" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                  </div>
+                </div>
+                <div class="row-top-more">
+                  <button type="button" class="marquee-pause-btn" id="galleryToggleBtn" aria-pressed="false" aria-label="暫停照片跑馬燈">⏸ 暫停輪播</button>
+                </div>
+              </div>
+              <div class="photo-marquee-viewport" id="photoMarqueeViewport" aria-label="園區毛孩寫真照片跑馬燈（滑鼠移入或點擊暫停鍵可停住）">
+                <div class="photo-marquee-track" id="photoMarqueeTrack"></div>
               </div>
             </section>
           </main>
@@ -296,6 +393,7 @@
             </svg>
 
             <div class="container footer-inner">
+              <a href="#top" class="sr-brick" accesskey="Z" title="下方資訊區 (Alt+Z)">:::</a>
               <div class="footer-brand">
                 <img class="footer-logo" src="./assets/logo-footer.png" alt="臺中市動物之家白色官方 LOGO" />
                 <div>
@@ -312,11 +410,14 @@
 
               <div class="footer-links">
                 <span class="footer-links-label">相關連結：</span>
+                <button type="button" class="footer-sitemap-btn" id="footerSitemapBtn">網站導覽</button>
+                <span aria-hidden="true">｜</span>
                 <a href="https://www.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">臺中市政府</a>
                 <span aria-hidden="true">｜</span>
                 <a href="https://www.animal.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">動物保護資訊</a>
                 <span aria-hidden="true">｜</span>
                 <a href="https://www.animal.taichung.gov.tw/1521448/1521481" target="_blank" rel="noopener noreferrer">常見問答</a>
+                <span class="aa-badge-footer" title="本原型依 WCAG 2.1 AA 對比度、導盲磚與鍵盤操作標準設計（非正式發證標章）">AA 無障礙設計參考</span>
               </div>
 
               <!-- Cute white dog & cat silhouette on bottom-right (from original mockups!) -->
