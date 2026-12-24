@@ -458,6 +458,7 @@ body.is-high-contrast .news-card,
 body.is-high-contrast .photo-card,
 body.is-high-contrast .modal-card,
 body.is-high-contrast .sitemap-page-shell,
+body.is-high-contrast .sm-columns > div,
 body.is-high-contrast .pet-tabs,
 body.is-high-contrast .mobile-accordion,
 body.is-high-contrast .acc-trigger,
@@ -497,6 +498,7 @@ body.is-high-contrast .sitemap-breadcrumb {
 }
 
 body.is-high-contrast .sm-col-header,
+body.is-high-contrast .sm-columns > div:nth-child(n) .sm-col-header,
 body.is-high-contrast .pet-tab.is-active,
 body.is-high-contrast .emergency-pill.is-orange,
 body.is-high-contrast .emergency-pill.is-green,
@@ -843,7 +845,7 @@ body.is-high-contrast .a11y-bar {
 }
 
 /* =========================================================
-   Full-Page Official-Style Sitemap Overlay (per 圖三)
+   Full-Page Sitemap Overlay (harmonized with Homepage Option B palette!)
    ========================================================= */
 
 .sitemap-page-overlay {
@@ -851,7 +853,7 @@ body.is-high-contrast .a11y-bar {
   inset: 0;
   top: 45px;
   z-index: 240;
-  background: #f5f5f5;
+  background: var(--cream-100);
   overflow-y: auto;
   opacity: 0;
   pointer-events: none;
@@ -875,15 +877,16 @@ body.mode-mobile .sitemap-page-overlay {
   max-width: 1040px;
   margin: 24px auto 48px;
   padding: 28px 34px 40px;
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid #e1e5e4;
-  box-shadow: 0 12px 34px rgba(15, 42, 46, 0.08);
+  background: var(--cream-50);
+  border-radius: 26px;
+  border: 1.5px solid var(--cream-300);
+  box-shadow: 0 14px 36px rgba(74, 96, 38, 0.1);
 }
 
 body.mode-mobile .sitemap-page-shell {
   margin: 34px 10px 24px;
   padding: 18px 16px 26px;
+  border-radius: 20px;
 }
 
 .sitemap-page-topbar {
@@ -891,115 +894,181 @@ body.mode-mobile .sitemap-page-shell {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .sitemap-back-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
+  min-height: 36px;
+  padding: 7px 16px;
   border-radius: 999px;
-  background: #1b562b;
-  color: #fff;
+  background: linear-gradient(180deg, #8bc34a, #6fa834);
+  color: #1b3309;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(79, 136, 34, 0.22);
+  transition: transform 160ms var(--ease), filter 160ms var(--ease);
 }
 
-.sitemap-back-btn:hover { background: #144321; }
-.sitemap-breadcrumb { font-size: 12.5px; color: #5b6668; }
-.sitemap-breadcrumb strong { color: #1b562b; }
+.sitemap-back-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.sitemap-breadcrumb { font-size: 12.5px; font-weight: 600; color: #545e50; }
+.sitemap-breadcrumb strong { color: var(--green-800); }
 
 .sm-section-title {
-  margin: 0 0 10px;
-  padding-bottom: 8px;
-  font-size: 18px;
-  font-weight: 800;
-  color: #165e5d;
-  border-bottom: 1.5px solid #2b6f6e;
+  margin: 0 0 12px;
+  padding-bottom: 9px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--green-800);
+  border-bottom: 2.5px solid #e07b2e;
 }
 
 .sm-desc {
   margin: 0 0 14px;
   font-size: 13.5px;
-  line-height: 1.75;
-  color: #2b3329;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.sm-desc code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #fff3c7;
+  border: 1px solid #d6a42b;
+  color: #3d2900;
+  font-size: 12.5px;
+  font-weight: 700;
 }
 
 .sm-subtitle {
-  margin: 14px 0 8px;
-  font-size: 20px;
-  font-weight: 800;
-  color: #222826;
+  margin: 18px 0 8px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--green-800);
 }
 
 .sm-keys {
   margin: 8px 0 22px;
-  padding-left: 22px;
+  padding: 14px 20px 14px 36px;
+  border-radius: 16px;
+  background: #fff9ec;
+  border: 1.5px solid #edd9b4;
   font-size: 13.5px;
-  line-height: 1.85;
-  color: #2b3329;
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.sm-keys strong {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: #ffd447;
+  color: #3d2900;
+  font-weight: 800;
 }
 
 .sm-divider {
-  height: 1.5px;
-  background: #2b6f6e;
-  margin: 0 0 22px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, #e8893c, #7cb342, transparent);
+  margin: 0 0 24px;
 }
 
 .sm-columns {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
+}
+
+.sm-columns > div {
+  background: #ffffff;
+  border: 1.5px solid #eadfcd;
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 6px 16px rgba(74, 96, 38, 0.06);
 }
 
 body.mode-mobile .sm-columns {
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 14px;
 }
 
 .sm-col-header {
   padding: 8px 14px;
-  border-radius: 10px;
-  background: #175c5b;
-  color: #ffffff;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #8bc34a, #6fa834);
+  color: #1b3309;
+  font-family: var(--font-display);
   font-size: 14.5px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-align: center;
   margin-bottom: 10px;
+}
+
+/* Harmonious 4-column Option B color rhythm matching homepage cards & process pills */
+.sm-columns > div:nth-child(1) .sm-col-header {
+  background: linear-gradient(180deg, #f7944a, #ed7626);
+  color: #3b1e06;
+}
+
+.sm-columns > div:nth-child(2) .sm-col-header {
+  background: linear-gradient(180deg, #8bc34a, #6fa834);
+  color: #1b3309;
+}
+
+.sm-columns > div:nth-child(3) .sm-col-header {
+  background: linear-gradient(180deg, #ffd447, #f2c033);
+  color: #3d2900;
+}
+
+.sm-columns > div:nth-child(4) .sm-col-header {
+  background: #e7f3d1;
+  border: 1.5px solid #4f7f21;
+  color: #1b562b;
 }
 
 .sm-col-list {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 0 4px;
+  gap: 3px;
+  padding: 0 2px;
 }
 
 .sm-link-btn {
   display: block;
   width: 100%;
   text-align: left;
-  padding: 6px 4px;
+  padding: 7px 9px;
   font-size: 13.5px;
-  font-weight: 500;
-  color: #2b3329;
-  border-radius: 6px;
+  font-weight: 600;
+  color: var(--ink);
+  border-radius: 10px;
   transition: color 140ms var(--ease), background 140ms var(--ease);
 }
 
 .sm-link-btn:hover {
-  color: #165e5d;
-  background: #eef6f5;
+  color: #9e3b00;
+  background: #fff4e8;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .sm-footer-note {
   margin: 22px 0 0;
   padding-top: 12px;
-  border-top: 1px dashed #d3dcda;
+  border-top: 1.5px dashed #d8cbb3;
   font-size: 12px;
-  color: #657270;
+  color: #545e50;
 }
 
 @media (max-width: 767px) {
