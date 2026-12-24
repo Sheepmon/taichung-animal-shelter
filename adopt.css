@@ -1,300 +1,49 @@
 /* =========================================================
-   臺中市動物之家 — 領養與送養專頁
+   臺中市動物之家 — 領養與送養專頁內容樣式（搭配 styles.css 共用上下導覽列與頁尾）
    嚴格採用圖三 UI Design System 色票：
    主背景 #FBF1E3｜內容卡片 #FFFFFF｜主要文字 #6B4A2B
    強調色 #F57C28｜輔助綠 #6EA83B｜次要底塊 #E7F3D1
    ========================================================= */
 
-:root {
+.adopt-main {
   --bg-cream: #FBF1E3;
   --card-white: #FFFFFF;
   --ink-brown: #6B4A2B;
   --ink-brown-soft: #856546;
   --accent-orange: #F57C28;
-  --accent-orange-dark: #D96312;
   --accent-orange-soft: #FFF0E0;
   --assist-green: #6EA83B;
   --assist-green-dark: #548528;
   --sub-sage: #E7F3D1;
   --border-warm: #EDE0CD;
 
-  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-display: "Zen Maru Gothic", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-  font-family: var(--font-sans);
-  color: var(--ink-brown);
+  position: relative;
+  overflow: hidden;
+  padding: 40px 28px 88px;
   background: var(--bg-cream);
-  -webkit-font-smoothing: antialiased;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font-family: inherit;
-  color: inherit;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid var(--accent-orange);
-  outline-offset: 2px;
-}
-
-/* Studio Preview Toolbar (matches index.html, zero overlap!) */
-.studio-toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 200;
-  width: 100%;
-  height: 45px;
-  background: #F5EFE0;
-  border-bottom: 1px solid #DFD3B8;
-  box-shadow: 0 2px 10px rgba(107, 74, 43, 0.08);
-}
-
-.studio-toolbar-inner {
-  max-width: 1440px;
-  margin: 0 auto;
-  height: 44px;
-  padding: 0 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  white-space: nowrap;
-}
-
-.studio-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12px;
-  font-weight: 800;
   color: var(--ink-brown);
 }
 
-.studio-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-orange);
-  box-shadow: 0 0 0 3px rgba(245, 124, 40, 0.22);
+/* Sit grass wave directly over #FBF1E3 with zero seam */
+.adopt-site-footer {
+  margin-top: 0;
 }
 
-.device-toggle {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: 999px;
-  background: #EFE3CE;
-  border: 1px solid #DFD3B8;
-  gap: 2px;
+/* High contrast compatibility */
+body.is-high-contrast .adopt-main {
+  background: #121212 !important;
+  color: #ffffff !important;
 }
 
-.toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--ink-brown-soft);
-  transition: all 180ms var(--ease);
+body.is-high-contrast .choice-card,
+body.is-high-contrast .back-home-pill {
+  background: #1d1d1d !important;
+  border-color: #ffd83d !important;
+  color: #ffffff !important;
 }
 
-.toggle-btn.is-active {
-  background: var(--card-white);
-  color: var(--assist-green-dark);
-  box-shadow: 0 2px 8px rgba(107, 74, 43, 0.12);
-}
-
-/* Preview Frame */
-.viewport-shell {
-  width: 100%;
-  min-height: calc(100vh - 45px);
-}
-
-.device-frame {
-  position: relative;
-  width: 100%;
-  min-height: calc(100vh - 45px);
-  background: var(--bg-cream);
-}
-
-.phone-notch {
-  display: none;
-}
-
-.page-scroll {
-  min-height: calc(100vh - 45px);
-  display: flex;
-  flex-direction: column;
-}
-
-body.mode-mobile {
-  overflow: hidden;
-  height: 100vh;
-}
-
-body.mode-mobile .viewport-shell {
-  height: calc(100vh - 45px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 0;
-  background:
-    radial-gradient(circle at 20% 15%, rgba(245, 124, 40, 0.16), transparent 45%),
-    radial-gradient(circle at 80% 85%, rgba(110, 168, 59, 0.18), transparent 50%),
-    #EAE2D3;
-}
-
-body.mode-mobile .device-frame {
-  width: 390px;
-  height: 844px;
-  min-height: 844px;
-  border-radius: 46px;
-  border: 10px solid #2A241D;
-  overflow: hidden;
-  transform: scale(var(--mobile-scale, 1));
-  transform-origin: center center;
-  box-shadow: 0 32px 84px rgba(64, 44, 24, 0.28);
-  flex-shrink: 0;
-}
-
-body.mode-mobile .phone-notch {
-  display: flex;
-  position: absolute;
-  top: 9px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 106px;
-  height: 22px;
-  border-radius: 999px;
-  background: #1C1712;
-  z-index: 80;
-  align-items: center;
-  justify-content: flex-end;
-  padding-right: 9px;
-  pointer-events: none;
-}
-
-body.mode-mobile .phone-notch span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #4E5F42;
-}
-
-body.mode-mobile .page-scroll {
-  height: 100%;
-  min-height: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: none;
-}
-
-body.mode-mobile .page-scroll::-webkit-scrollbar {
-  display: none;
-}
-
-/* Top Bar (Layout from 圖二, Palette from 圖三 grass green #6EA83B) */
-.adopt-header {
-  position: sticky;
-  top: 45px;
-  z-index: 60;
-  background: var(--assist-green);
-  color: var(--card-white);
-  box-shadow: 0 4px 16px rgba(84, 133, 40, 0.18);
-}
-
-body.mode-mobile .adopt-header {
-  top: 0;
-  padding-top: 30px;
-}
-
-.adopt-header-inner {
-  max-width: 1080px;
-  margin: 0 auto;
-  min-height: 64px;
-  padding: 0 28px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.adopt-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  color: #FFFFFF;
-}
-
-.adopt-brand-logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  object-fit: cover;
-  clip-path: circle(37% at 50% 50%);
-  transform: scale(1.24);
-  flex-shrink: 0;
-}
-
-.adopt-brand-sep {
-  opacity: 0.55;
-  font-weight: 500;
-}
-
-.adopt-nav {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.adopt-nav-link {
-  padding: 6px 14px;
-  border-radius: 999px;
-  color: rgba(255, 255, 255, 0.92);
-  transition: background 180ms var(--ease);
-}
-
-.adopt-nav-link:hover {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.adopt-nav-link.is-current {
-  background: rgba(255, 255, 255, 0.24);
-  color: #FFFFFF;
-}
-
-/* Main Content */
-.adopt-main {
-  position: relative;
-  flex: 1 0 auto;
-  overflow: hidden;
-  padding: 46px 28px 68px;
-  background: var(--bg-cream);
+body.is-high-contrast .adopt-title {
+  color: #ffe055 !important;
 }
 
 /* Subtle decorative blobs & paws inspired by 圖三 */
@@ -331,7 +80,7 @@ body.mode-mobile .adopt-header {
 }
 
 .bg-deco-paw.p1 { right: 8%; bottom: 48px; width: 42px; fill: var(--accent-orange); transform: rotate(16deg); }
-.bg-deco-paw.p2 { left: 6%; top: 96px; width: 32px; fill: var(--assist-green); transform: rotate(-18deg); }
+.bg-deco-paw.p2 { left: 6%; top: 86px; width: 32px; fill: var(--assist-green); transform: rotate(-18deg); }
 
 .adopt-container {
   position: relative;
@@ -340,13 +89,37 @@ body.mode-mobile .adopt-header {
   margin: 0 auto;
 }
 
+/* Breadcrumb row */
+.adopt-crumb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.adopt-breadcrumb {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-brown-soft);
+}
+
+.adopt-breadcrumb a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.adopt-breadcrumb a:hover {
+  color: var(--accent-orange);
+}
+
+.adopt-breadcrumb strong {
+  color: var(--ink-brown);
+}
+
 /* Top Heading (per 圖二 with short underline bar in 圖三 orange #F57C28) */
 .adopt-title-block {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 34px;
+  margin-bottom: 30px;
 }
 
 .adopt-title {
@@ -379,14 +152,14 @@ body.mode-mobile .adopt-header {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 18px;
+  padding: 7px 16px;
   border-radius: 999px;
   background: var(--card-white);
   color: var(--ink-brown);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 800;
   border: 1.5px solid var(--border-warm);
-  box-shadow: 0 4px 14px rgba(107, 74, 43, 0.07);
+  box-shadow: 0 4px 12px rgba(107, 74, 43, 0.07);
   transition: transform 180ms var(--ease), border-color 180ms var(--ease);
   white-space: nowrap;
 }
@@ -579,7 +352,7 @@ body.mode-mobile .adopt-header {
 
 /* Info Footnote Strip */
 .adopt-note-strip {
-  margin-top: 28px;
+  margin-top: 26px;
   padding: 14px 20px;
   border-radius: 18px;
   background: var(--sub-sage);
@@ -605,83 +378,30 @@ body.mode-mobile .adopt-header {
   font-weight: 800;
 }
 
-/* Footer Wave (harmonized with 圖三 grass green #6EA83B) */
-.adopt-footer {
-  position: relative;
-  background: var(--assist-green);
-  color: #FFFFFF;
-  padding: 20px 28px 22px;
-  margin-top: 34px;
-}
-
-.footer-wave {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -36px;
-  width: 100%;
-  height: 38px;
-  pointer-events: none;
-}
-
-.adopt-footer-inner {
-  max-width: 920px;
-  margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 20px;
-  font-size: 12.5px;
-  line-height: 1.6;
-}
-
-.adopt-footer-inner a {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-/* =========================================================
-   Mobile Layout (.mode-mobile AND native <= 767px)
-   ========================================================= */
-body.mode-mobile .adopt-header-inner {
-  min-height: 54px;
-  padding: 0 14px;
-  gap: 8px;
-}
-
-body.mode-mobile .adopt-brand {
-  font-size: 14px;
-  gap: 7px;
-}
-
-body.mode-mobile .adopt-brand-logo {
-  width: 30px;
-  height: 30px;
-}
-
-body.mode-mobile .adopt-nav {
-  font-size: 12px;
-  gap: 2px;
-}
-
-body.mode-mobile .adopt-nav-link {
-  padding: 5px 8px;
-}
-
+/* Mobile Layout (.mode-mobile AND native <= 767px) */
 body.mode-mobile .adopt-main {
-  padding: 22px 14px 30px;
+  padding: 20px 14px 72px;
+}
+
+body.mode-mobile .adopt-crumb-row {
+  margin-bottom: 12px;
+}
+
+body.mode-mobile .adopt-breadcrumb {
+  font-size: 11.5px;
+}
+
+body.mode-mobile .back-home-pill {
+  font-size: 11.5px;
+  padding: 5px 12px;
 }
 
 body.mode-mobile .adopt-title-block {
-  flex-direction: column;
-  align-items: flex-start;
-  margin-bottom: 20px;
-  gap: 12px;
+  margin-bottom: 18px;
 }
 
 body.mode-mobile .adopt-title {
-  font-size: 27px;
+  font-size: 26px;
 }
 
 body.mode-mobile .adopt-title-bar {
@@ -691,22 +411,17 @@ body.mode-mobile .adopt-title-bar {
 }
 
 body.mode-mobile .adopt-subtitle {
-  font-size: 13px;
+  font-size: 12.5px;
   margin-top: 8px;
-}
-
-body.mode-mobile .back-home-pill {
-  font-size: 12px;
-  padding: 7px 14px;
 }
 
 body.mode-mobile .choice-grid {
   grid-template-columns: 1fr;
-  gap: 18px;
+  gap: 16px;
 }
 
 body.mode-mobile .choice-card {
-  padding: 14px;
+  padding: 13px;
   border-radius: 22px;
 }
 
@@ -716,19 +431,19 @@ body.mode-mobile .card-stage {
 }
 
 body.mode-mobile .rehome-options-layer {
-  padding: 18px;
-  gap: 14px;
+  padding: 16px;
+  gap: 12px;
 }
 
 body.mode-mobile .sub-action-btn {
-  min-height: 58px;
-  font-size: 20px;
+  min-height: 56px;
+  font-size: 19px;
   border-radius: 16px;
 }
 
 body.mode-mobile .card-cta-btn {
   min-height: 54px;
-  font-size: 20px;
+  font-size: 19px;
 }
 
 body.mode-mobile .card-helper {
@@ -740,28 +455,20 @@ body.mode-mobile .adopt-note-strip {
   font-size: 12px;
 }
 
-body.mode-mobile .adopt-footer {
-  padding: 16px 16px 20px;
-}
-
 @media (max-width: 767px) {
-  .studio-toolbar { display: none; }
-  .adopt-header { top: 0; }
-  .adopt-header-inner { min-height: 54px; padding: 0 14px; gap: 8px; }
-  .adopt-brand { font-size: 14px; gap: 7px; }
-  .adopt-brand-logo { width: 30px; height: 30px; }
-  .adopt-nav { font-size: 12px; gap: 2px; }
-  .adopt-nav-link { padding: 5px 8px; }
-  .adopt-main { padding: 22px 14px 30px; }
-  .adopt-title-block { flex-direction: column; align-items: flex-start; margin-bottom: 20px; gap: 12px; }
-  .adopt-title { font-size: 27px; }
+  .adopt-main { padding: 20px 14px 72px; }
+  .adopt-crumb-row { margin-bottom: 12px; }
+  .adopt-breadcrumb { font-size: 11.5px; }
+  .back-home-pill { font-size: 11.5px; padding: 5px 12px; }
+  .adopt-title-block { margin-bottom: 18px; }
+  .adopt-title { font-size: 26px; }
   .adopt-title-bar { width: 72px; height: 5px; margin-top: 7px; }
-  .adopt-subtitle { font-size: 13px; margin-top: 8px; }
-  .choice-grid { grid-template-columns: 1fr; gap: 18px; }
-  .choice-card { padding: 14px; border-radius: 22px; }
+  .adopt-subtitle { font-size: 12.5px; margin-top: 8px; }
+  .choice-grid { grid-template-columns: 1fr; gap: 16px; }
+  .choice-card { padding: 13px; border-radius: 22px; }
   .card-stage { margin-bottom: 12px; border-radius: 18px; }
-  .rehome-options-layer { padding: 18px; gap: 14px; }
-  .sub-action-btn { min-height: 58px; font-size: 20px; border-radius: 16px; }
-  .card-cta-btn { min-height: 54px; font-size: 20px; }
-  .adopt-footer { padding: 16px 16px 20px; }
+  .rehome-options-layer { padding: 16px; gap: 12px; }
+  .sub-action-btn { min-height: 56px; font-size: 19px; border-radius: 16px; }
+  .card-cta-btn { min-height: 54px; font-size: 19px; }
+  .adopt-note-strip { padding: 12px 14px; font-size: 12px; }
 }
