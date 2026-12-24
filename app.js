@@ -47,6 +47,9 @@
   const newsNextBtn = document.getElementById("newsNextBtn");
   const openSitemapBtn = document.getElementById("openSitemapBtn");
   const footerSitemapBtn = document.getElementById("footerSitemapBtn");
+  const sitemapPageOverlay = document.getElementById("sitemapPageOverlay");
+  const sitemapPageBody = document.getElementById("sitemapPageBody");
+  const sitemapBackBtn = document.getElementById("sitemapBackBtn");
   const openSearchBtn = document.getElementById("openSearchBtn");
   const contrastToggleBtn = document.getElementById("contrastToggleBtn");
   const autoPlayToggleBtn = document.getElementById("autoPlayToggleBtn");
@@ -536,53 +539,98 @@
   });
 
   /* ---------------------------------------------------------
-     4d. 網站導覽 (WCAG AA Sitemap) & 全站關鍵字搜尋
+     4d. 網站導覽獨立頁面（參考政府網站 圖三格式）& 全站關鍵字搜尋
      --------------------------------------------------------- */
   function openSitemapModal() {
-    showModal(`
-      <span class="modal-badge">WCAG 2.1 AA 友善設計</span>
-      <h3 class="modal-title" id="modalTitle">網站導覽與無障礙快速鍵</h3>
-      <p class="modal-lead">本原型依循無障礙 AA 等級對比度、鍵盤導覽與導盲磚定位設計（註：此為專題設計參考，非正式核發之政府標章）。</p>
-      <div class="modal-info-box is-yellow" style="margin-bottom:14px">
-        <h4>快速鍵（Accesskey）說明</h4>
-        <p><code>Alt+U</code> 上方功能與工具列 ｜ <code>Alt+C</code> 主要內容區 ｜ <code>Alt+S</code> 全站搜尋 ｜ <code>Alt+Z</code> 下方園區資訊區</p>
+    closeModal();
+    closeMobileMenu();
+    sitemapPageBody.innerHTML = `
+      <h2 class="sm-section-title" id="sitemapPageTitle">無障礙導覽說明</h2>
+      <p class="sm-desc">
+        本網站設計符合無障礙的標準，並提供便捷鍵（Access Key）的設定，以幫助障礙人士使用。<br />
+        本網站依無障礙網頁設計原則而建置，分別依網頁佈局方向來設置便捷鍵，方便鍵盤與輔具使用者快速瀏覽本網站的主要功能。
+      </p>
+      <h3 class="sm-subtitle">便捷鍵（AccessKey）設定說明</h3>
+      <p class="sm-desc">
+        不同瀏覽器啟用便捷鍵方式略有不同：Chrome／Edge（Windows）：<code>Alt + 快速鍵</code>；Firefox（Windows）：<code>Alt + Shift + 快速鍵</code>；Chrome／Safari（Mac）：<code>Ctrl + Option + 快速鍵</code>
+      </p>
+      <ul class="sm-keys">
+        <li>快速鍵 <strong>U</strong>：跳至上方功能區塊（含網站導覽、字級與高對比工具列）</li>
+        <li>快速鍵 <strong>C</strong>：跳至中央主要內容區</li>
+        <li>快速鍵 <strong>S</strong>：開啟全站搜尋視窗</li>
+        <li>快速鍵 <strong>B</strong>：跳至頁尾資訊區塊（雙園區地址與電話）</li>
+      </ul>
+      <div class="sm-divider" aria-hidden="true"></div>
+
+      <div class="sm-columns">
+        <div>
+          <div class="sm-col-header">佈告欄</div>
+          <div class="sm-col-list">
+            <button type="button" class="sm-link-btn" data-sm-action="scroll" data-sm-target="#top">首頁重點公告橫幅</button>
+            <button type="button" class="sm-link-btn" data-sm-action="scroll" data-sm-target="#news-section">最新消息專區</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="volunteer">志工招募資訊</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="dog-report">流浪犬精準捕捉須知</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="surrender">不擬續養 60 日媒合提醒</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="welfare">管理策略及動物福利指標</button>
+          </div>
+        </div>
+        <div>
+          <div class="sm-col-header">認養與協尋</div>
+          <div class="sm-col-list">
+            <button type="button" class="sm-link-btn" data-sm-action="scroll" data-sm-target="#lost-section">走失協尋專區（犬貓混排）</button>
+            <button type="button" class="sm-link-btn" data-sm-action="scroll" data-sm-target="#adoption-section">動物認養專區（狗／貓／其他）</button>
+            <button type="button" class="sm-link-btn" data-sm-action="scroll" data-sm-target="#process-section">認養流程說明</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-adopt">認領養前注意事項</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="go-happy">GO幸福送養專車服務</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="adopt-together">「益起認養吧」計畫</button>
+          </div>
+        </div>
+        <div>
+          <div class="sm-col-header">為民服務</div>
+          <div class="sm-col-list">
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="emergency">動物急難救助通報</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="dog-report">遊蕩犬（捕犬）通報</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-adopt">領養與送養服務</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-lost">寵物走失與拾獲</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-visit">園區參觀與預約導覽</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-remains">寵物遺體火化與植存</button>
+          </div>
+        </div>
+        <div>
+          <div class="sm-col-header">園區與相關連結</div>
+          <div class="sm-col-list">
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-visit">南屯園區（中台路 601 號）</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-visit">后里園區（堤防路 370 號）</button>
+            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="volunteer">志工專區</button>
+            <a class="sm-link-btn" href="https://www.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">臺中市政府全球資訊網 ↗</a>
+            <a class="sm-link-btn" href="https://www.animal.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">臺中市動物保護防疫處 ↗</a>
+            <a class="sm-link-btn" href="https://www.animal.taichung.gov.tw/1521448/1521481" target="_blank" rel="noopener noreferrer">常見問答與原官網 ↗</a>
+          </div>
+        </div>
       </div>
-      <div class="sitemap-grid">
-        <div class="sitemap-group">
-          <h4>1. 首頁與重點專區</h4>
-          <button type="button" data-sm-action="scroll" data-sm-target="#top">1-1 首頁公告輪播橫幅</button>
-          <button type="button" data-sm-action="scroll" data-sm-target="#services-section">1-2 民眾服務快捷區</button>
-        </div>
-        <div class="sitemap-group">
-          <h4>2. 走失協尋與認養</h4>
-          <button type="button" data-sm-action="scroll" data-sm-target="#lost-section">2-1 走失協尋專區（犬貓混排）</button>
-          <button type="button" data-sm-action="scroll" data-sm-target="#adoption-section">2-2 動物認養專區（狗／貓／其他）</button>
-          <button type="button" data-sm-action="scroll" data-sm-target="#process-section">2-3 認養流程說明</button>
-        </div>
-        <div class="sitemap-group">
-          <h4>3. 通報與便民服務</h4>
-          <button type="button" data-sm-action="modal" data-sm-target="emergency">3-1 動物急難救助（04-23850949）</button>
-          <button type="button" data-sm-action="modal" data-sm-target="dog-report">3-2 遊蕩犬通報（04-23814978）</button>
-          <button type="button" data-sm-action="modal" data-sm-target="service-adopt">3-3 領養與送養／不擬續養</button>
-          <button type="button" data-sm-action="modal" data-sm-target="service-lost">3-4 寵物走失與拾獲</button>
-          <button type="button" data-sm-action="modal" data-sm-target="service-remains">3-5 寵物遺體火化與植存</button>
-        </div>
-        <div class="sitemap-group">
-          <h4>4. 園區資訊與公告</h4>
-          <button type="button" data-sm-action="scroll" data-sm-target="#news-section">4-1 最新消息列表</button>
-          <button type="button" data-sm-action="modal" data-sm-target="service-visit">4-2 雙園區參觀與預約導覽</button>
-          <button type="button" data-sm-action="modal" data-sm-target="volunteer">4-3 志工專區招募</button>
-          <button type="button" data-sm-action="modal" data-sm-target="welfare">4-4 管理策略及動物福利指標</button>
-        </div>
-      </div>
-    `);
-    modalContent.querySelectorAll("[data-sm-action]").forEach((b) => {
+
+      <p class="sm-footer-note">※ 本頁面依循 WCAG 2.1 AA 無障礙對比度與鍵盤導覽規範設計，為專題原型參考畫面，非正式核發之政府無障礙標章。</p>
+    `;
+
+    sitemapPageBody.querySelectorAll("[data-sm-action]").forEach((b) => {
       b.addEventListener("click", () => {
-        closeModal();
+        closeSitemapPage();
         runAction(b.dataset.smAction, b.dataset.smTarget);
       });
     });
+
+    sitemapPageOverlay.classList.add("is-open");
+    sitemapPageOverlay.setAttribute("aria-hidden", "false");
+    sitemapPageOverlay.scrollTop = 0;
+    setTimeout(() => sitemapBackBtn.focus(), 50);
   }
+
+  function closeSitemapPage() {
+    sitemapPageOverlay.classList.remove("is-open");
+    sitemapPageOverlay.setAttribute("aria-hidden", "true");
+  }
+
+  sitemapBackBtn.addEventListener("click", closeSitemapPage);
 
   function buildSearchIndex() {
     const idx = [];
@@ -800,6 +848,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeModal();
+      closeSitemapPage();
       closeMobileMenu();
     }
   });
