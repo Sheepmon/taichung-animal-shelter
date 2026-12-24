@@ -25,6 +25,23 @@
   const siteScroll = document.getElementById("siteScroll");
   const deviceBtns = document.querySelectorAll("[data-device]");
 
+  const heroSection = document.getElementById("heroSection");
+  const heroCenter = document.getElementById("heroCenter");
+  const heroTitle = document.getElementById("heroTitle");
+  const heroRibbon = document.getElementById("heroRibbon");
+  const heroCtaBtn = document.getElementById("heroCtaBtn");
+  const heroCtaDesktop = document.getElementById("heroCtaDesktop");
+  const heroCtaMobile = document.getElementById("heroCtaMobile");
+  const heroDots = document.getElementById("heroDots");
+  const heroPrevBtn = document.getElementById("heroPrevBtn");
+  const heroNextBtn = document.getElementById("heroNextBtn");
+  const petPrevBtn = document.getElementById("petPrevBtn");
+  const petNextBtn = document.getElementById("petNextBtn");
+  const newsPrevBtn = document.getElementById("newsPrevBtn");
+  const newsNextBtn = document.getElementById("newsNextBtn");
+
+  let heroIdx = 0;
+
   const esc = (s) =>
     String(s)
       .replaceAll("&", "&amp;")
@@ -158,7 +175,47 @@
   });
 
   /* ---------------------------------------------------------
-     2. Marquee Announcement Banner (duplicated track for seamless loop)
+     2. Hero Banner Carousel (‹ › arrows & indicator dots)
+     --------------------------------------------------------- */
+  function renderHeroSlide(idx) {
+    const slides = D.heroSlides || [];
+    if (!slides.length) return;
+    heroIdx = (idx + slides.length) % slides.length;
+    const s = slides[heroIdx];
+
+    heroSection.classList.remove("theme-default", "theme-van", "theme-together");
+    heroSection.classList.add(`theme-${s.theme}`);
+    heroTitle.textContent = s.title;
+    heroRibbon.textContent = s.ribbon;
+    heroCtaDesktop.textContent = s.ctaDesktop;
+    heroCtaMobile.textContent = s.ctaMobile;
+
+    heroCenter.classList.remove("is-animating");
+    void heroCenter.offsetWidth;
+    heroCenter.classList.add("is-animating");
+
+    heroDots.innerHTML = "";
+    slides.forEach((sl, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = `hero-dot ${i === heroIdx ? "is-active" : ""}`;
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-selected", String(i === heroIdx));
+      dot.setAttribute("aria-label", sl.title);
+      dot.addEventListener("click", () => renderHeroSlide(i));
+      heroDots.appendChild(dot);
+    });
+  }
+
+  heroPrevBtn.addEventListener("click", () => renderHeroSlide(heroIdx - 1));
+  heroNextBtn.addEventListener("click", () => renderHeroSlide(heroIdx + 1));
+  heroCtaBtn.addEventListener("click", () => {
+    const s = D.heroSlides[heroIdx];
+    if (s) runAction(s.action, s.target);
+  });
+
+  /* ---------------------------------------------------------
+     2b. Marquee Announcement Banner (duplicated track for seamless loop)
      --------------------------------------------------------- */
   function renderMarquee() {
     const items = [...D.marqueeItems, ...D.marqueeItems];
@@ -200,6 +257,10 @@
     petGrid.className = `pet-grid ${list.length === 0 ? "is-empty-state" : type === "other" ? "is-other-grid" : ""}`;
     petGrid.innerHTML = "";
     carouselDots.innerHTML = "";
+
+    const hasMultiple = list.length > 1;
+    petPrevBtn.style.visibility = hasMultiple ? "visible" : "hidden";
+    petNextBtn.style.visibility = hasMultiple ? "visible" : "hidden";
 
     if (list.length === 0) {
       petGrid.innerHTML = `
@@ -256,6 +317,47 @@
     dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
   });
 
+  // Pet Carousel ‹ › Buttons (circularly shifts card order when at edge so arrows ALWAYS feel responsive!)
+  let currentPetTab = "dog";
+  petPrevBtn.addEventListener("click", () => {
+    const list = D.pets[currentPetTab] || [];
+    if (list.length <= 1) return;
+    if (petGrid.scrollLeft > 10) {
+      petGrid.scrollBy({ left: -290, behavior: "smooth" });
+    } else {
+      list.unshift(list.pop());
+      renderPets(currentPetTab);
+    }
+  });
+  petNextBtn.addEventListener("click", () => {
+    const list = D.pets[currentPetTab] || [];
+    if (list.length <= 1) return;
+    const maxScroll = petGrid.scrollWidth - petGrid.clientWidth - 8;
+    if (maxScroll > 10 && petGrid.scrollLeft < maxScroll) {
+      petGrid.scrollBy({ left: 290, behavior: "smooth" });
+    } else {
+      list.push(list.shift());
+      renderPets(currentPetTab);
+    }
+  });
+
+  // News Carousel ‹ › Buttons (smooth horizontal scroll through 5 real-content cards!)
+  newsPrevBtn.addEventListener("click", () => {
+    if (newsGrid.scrollLeft > 10) {
+      newsGrid.scrollBy({ left: -390, behavior: "smooth" });
+    } else {
+      newsGrid.scrollTo({ left: newsGrid.scrollWidth, behavior: "smooth" });
+    }
+  });
+  newsNextBtn.addEventListener("click", () => {
+    const maxScroll = newsGrid.scrollWidth - newsGrid.clientWidth - 10;
+    if (newsGrid.scrollLeft < maxScroll) {
+      newsGrid.scrollBy({ left: 390, behavior: "smooth" });
+    } else {
+      newsGrid.scrollTo({ left: 0, behavior: "smooth" });
+    }
+  });
+
   document.querySelectorAll("[data-pet-tab]").forEach((tab) => {
     tab.addEventListener("click", () => {
       document.querySelectorAll("[data-pet-tab]").forEach((t) => {
@@ -263,7 +365,8 @@
         t.classList.toggle("is-active", active);
         t.setAttribute("aria-selected", String(active));
       });
-      renderPets(tab.dataset.petTab);
+      currentPetTab = tab.dataset.petTab;
+      renderPets(currentPetTab);
     });
   });
 
@@ -418,6 +521,7 @@
 
   // Boot
   renderNav();
+  renderHeroSlide(0);
   renderMarquee();
   renderServices();
   renderPets("dog");

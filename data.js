@@ -4,6 +4,40 @@
    ========================================================= */
 
 window.V2_DATA = {
+  // Hero 輪播橫幅（支援左右 ‹ › 箭頭切換）
+  heroSlides: [
+    {
+      id: "hero-home",
+      title: "給牠一個家",
+      ribbon: "認養，給牠第二次的幸福",
+      ctaDesktop: "查看待領養犬貓 ›",
+      ctaMobile: "立即認養 ›",
+      action: "scroll",
+      target: "#adoption-section",
+      theme: "default"
+    },
+    {
+      id: "hero-van",
+      title: "GO幸福送養專車",
+      ribbon: "中大型犬優先免費送愛到家",
+      ctaDesktop: "了解專車服務 ›",
+      ctaMobile: "查看服務 ›",
+      action: "modal",
+      target: "go-happy",
+      theme: "van"
+    },
+    {
+      id: "hero-together",
+      title: "益起認養吧計畫",
+      ribbon: "逾 60 家友善商家成為認養站",
+      ctaDesktop: "查看合作資訊 ›",
+      ctaMobile: "了解更多 ›",
+      action: "modal",
+      target: "adopt-together",
+      theme: "together"
+    }
+  ],
+
   // 跑馬燈公告橫幅資料（點擊可查看完整公告）
   marqueeItems: [
     {
@@ -267,6 +301,34 @@ window.V2_DATA = {
         "服務項目包含犬貓社會化互動、環境維護協助、認養推廣與團體導覽支援。詳細招募時程請至臺中市動物保護防疫處官網查詢或電洽南屯／后里園區。"
       ],
       url: "https://www.animal.taichung.gov.tw/1521448/1521481"
+    },
+    {
+      id: "news-4",
+      tag: "通報須知",
+      tagStyle: "green",
+      date: "2026-12-06",
+      title: "【宣導】流浪犬精準捕捉通報須知",
+      summary: "依人道捕犬 SOP 採具名舉報制（不受理匿名），上班時間請撥 04-23814978、非上班時間撥 1999。",
+      img: "./assets/dog-xiaoju.jpg",
+      body: [
+        "優先捕捉兇猛具攻擊性、病重犬隻及未絕育母犬，並針對群聚熱點進行處理。",
+        "通報人須提供真實姓名並配合現場協助指認問題犬隻；另設籍臺中市且無違反動保法紀錄之市民可免費借用誘捕籠 1 具（借期 1 週）。"
+      ],
+      url: "https://www.animal.taichung.gov.tw/1521503/Nodelist"
+    },
+    {
+      id: "news-5",
+      tag: "法規提醒",
+      tagStyle: "orange",
+      date: "2026-12-01",
+      title: "【提醒】不擬續養須完成 60 日媒合",
+      summary: "僅受理設籍臺中市市民且登記滿 60 日，並須先於「寵物送領養佈告欄」刊登媒合公告滿 60 日。",
+      img: "./assets/cat-zhima.jpg",
+      body: [
+        "送交前須自費完成寵物登記、絕育及狂犬病疫苗注射，並攜帶身分證正本及影本至園區辦理（規費 6,000 元）。",
+        "依《動物保護法》第 33-1 條規定，完成不擬續養手續後將列入禁止飼養名單，請飼主審慎評估。"
+      ],
+      url: "https://www.animal.taichung.gov.tw/1521495/Nodelist"
     }
   ],
 
