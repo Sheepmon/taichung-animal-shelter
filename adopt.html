@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>領養與送養 — 臺中市動物之家</title>
+  <meta name="description" content="臺中市動物之家「領養與送養」服務專頁，提供我要認養與無法續養協助（刊登送養、申請不擬續養）入口。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./adopt.css" />
+</head>
+<body class="mode-desktop">
+  <!-- Studio Preview Bar (matches main site, zero overlap!) -->
+  <div class="studio-toolbar" role="region" aria-label="原型預覽切換列">
+    <div class="studio-toolbar-inner">
+      <div class="studio-label">
+        <span class="studio-dot" aria-hidden="true"></span>
+        <span>臺中市動物之家 · 領養與送養</span>
+      </div>
+      <div class="device-toggle" role="tablist" aria-label="裝置尺寸切換">
+        <button type="button" class="toggle-btn is-active" data-device="desktop" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>桌機 1440</span>
+        </button>
+        <button type="button" class="toggle-btn" data-device="mobile" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+          <span>手機 390×844</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Device Preview Frame -->
+  <div class="viewport-shell">
+    <div class="device-frame">
+      <div class="phone-notch" aria-hidden="true"><span></span></div>
+
+      <div class="page-scroll">
+        <!-- Top Header (Layout from 圖二, Color #6EA83B from 圖三) -->
+        <header class="adopt-header">
+          <div class="adopt-header-inner">
+            <a class="adopt-brand" href="./index.html" data-home-link>
+              <img class="adopt-brand-logo" src="./assets/logo-footer.png" alt="臺中市動物之家官方 LOGO" />
+              <span>臺中動物之家</span>
+              <span class="adopt-brand-sep" aria-hidden="true">｜</span>
+              <span>領養與送養</span>
+            </a>
+            <nav class="adopt-nav" aria-label="頁面路徑導覽">
+              <a class="adopt-nav-link" href="./index.html" data-home-link>首頁</a>
+              <span class="adopt-nav-link is-current" aria-current="page">領養與送養</span>
+            </nav>
+          </div>
+        </header>
+
+        <!-- Main Body -->
+        <main class="adopt-main">
+          <!-- Soft Background Decorations (圖三 style) -->
+          <div class="bg-deco-blob is-green" aria-hidden="true"></div>
+          <div class="bg-deco-blob is-orange" aria-hidden="true"></div>
+          <svg class="bg-deco-paw p1" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+          <svg class="bg-deco-paw p2" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+
+          <div class="adopt-container">
+            <div class="adopt-title-block">
+              <div>
+                <h1 class="adopt-title">領養與送養</h1>
+                <span class="adopt-title-bar" aria-hidden="true"></span>
+                <p class="adopt-subtitle">選擇您需要的服務項目，一起給毛孩一個溫暖的歸宿。</p>
+              </div>
+              <a class="back-home-pill" href="./index.html" data-home-link>← 返回首頁</a>
+            </div>
+
+            <!-- Two Side-by-Side Choice Cards -->
+            <div class="choice-grid">
+              <!-- Card 1: 我要認養 -->
+              <article class="choice-card">
+                <div class="card-stage is-adopt">
+                  <img class="card-illu" src="./assets/adopt-illu-adopt.svg" alt="開心的微笑狗狗與虎斑貓插畫" />
+                </div>
+                <a
+                  class="card-cta-btn is-green"
+                  href="https://www.animal.taichung.gov.tw/1521490/Lpsimplelist"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 64 64" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                  <span>我要認養</span>
+                </a>
+                <p class="card-helper">點擊後將於新分頁開啟臺中市動物之家原官方認養頁面。</p>
+              </article>
+
+              <!-- Card 2: 無法續養協助 (Click toggles illustration -> 2 buttons per 圖四!) -->
+              <article class="choice-card" id="rehomeCard">
+                <div class="card-stage is-rehome">
+                  <img class="card-illu" id="rehomeIllu" src="./assets/adopt-illu-rehome.svg" alt="狗狗與貓咪仰望溫暖愛心小屋插畫" />
+                  <div class="rehome-options-layer" id="rehomeOptionsLayer" aria-hidden="true">
+                    <a
+                      class="sub-action-btn is-green"
+                      href="https://www.animal.taichung.gov.tw/1521490/Lpsimplelist"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      tabindex="-1"
+                    >
+                      <span>刊登送養</span>
+                    </a>
+                    <a
+                      class="sub-action-btn is-orange"
+                      href="https://www.animal.taichung.gov.tw/1521490/Lpsimplelist"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      tabindex="-1"
+                    >
+                      <span>申請不擬續養</span>
+                    </a>
+                    <button type="button" class="rehome-reset-btn" id="rehomeResetBtn" tabindex="-1">↺ 返回圖示</button>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="card-cta-btn is-orange"
+                  id="rehomeToggleBtn"
+                  aria-expanded="false"
+                  aria-controls="rehomeOptionsLayer"
+                >
+                  <span>無法續養協助</span>
+                  <span class="cta-arrow" aria-hidden="true">⌄</span>
+                </button>
+                <p class="card-helper" id="rehomeHelper">點擊後展開「刊登送養」與「申請不擬續養」兩項服務入口。</p>
+              </article>
+            </div>
+
+            <div class="adopt-note-strip" role="note">
+              <span class="adopt-note-dot" aria-hidden="true">i</span>
+              <span>原型說明：「我要認養」、「刊登送養」與「申請不擬續養」目前均會另開新分頁前往臺中市動物之家原官方認養頁面（後續可再各自接上獨立子頁內容）。</span>
+            </div>
+          </div>
+        </main>
+
+        <!-- Wave Footer (圖三 grass green #6EA83B) -->
+        <footer class="adopt-footer">
+          <svg class="footer-wave" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 24 C280 0, 560 44, 900 18 C1140 2, 1300 32, 1440 14 L1440 50 L0 50 Z" fill="#6EA83B"/>
+          </svg>
+          <div class="adopt-footer-inner">
+            <span><strong>南屯園區：</strong>臺中市南屯區中台路 601 號｜<a href="tel:04-23850949">04-23850949</a></span>
+            <span><strong>后里園區：</strong>臺中市后里區堤防路 370 號｜<a href="tel:04-25588024">04-25588024</a></span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const rehomeCard = document.getElementById("rehomeCard");
+      const rehomeToggleBtn = document.getElementById("rehomeToggleBtn");
+      const rehomeOptionsLayer = document.getElementById("rehomeOptionsLayer");
+      const rehomeResetBtn = document.getElementById("rehomeResetBtn");
+      const rehomeHelper = document.getElementById("rehomeHelper");
+      const deviceBtns = document.querySelectorAll("[data-device]");
+      const homeLinks = document.querySelectorAll("[data-home-link]");
+
+      function setRehomeExpanded(expanded) {
+        rehomeCard.classList.toggle("is-revealed", expanded);
+        rehomeToggleBtn.setAttribute("aria-expanded", String(expanded));
+        rehomeOptionsLayer.setAttribute("aria-hidden", String(!expanded));
+        rehomeOptionsLayer.querySelectorAll("a, button").forEach((el) => {
+          el.setAttribute("tabindex", expanded ? "0" : "-1");
+        });
+        rehomeHelper.textContent = expanded
+          ? "點擊「刊登送養」或「申請不擬續養」將於新分頁前往原官網認養頁面。"
+          : "點擊後展開「刊登送養」與「申請不擬續養」兩項服務入口。";
+        if (expanded) {
+          const firstLink = rehomeOptionsLayer.querySelector("a");
+          if (firstLink) setTimeout(() => firstLink.focus(), 120);
+        }
+      }
+
+      rehomeToggleBtn.addEventListener("click", () => {
+        setRehomeExpanded(!rehomeCard.classList.contains("is-revealed"));
+      });
+
+      rehomeResetBtn.addEventListener("click", () => {
+        setRehomeExpanded(false);
+        rehomeToggleBtn.focus();
+      });
+
+      // Keep desktop / mobile 390×844 preview synced across pages
+      function syncHomeLinks(isMobile) {
+        homeLinks.forEach((a) => {
+          a.setAttribute("href", isMobile ? "./index.html?mode=mobile" : "./index.html");
+        });
+      }
+
+      function updateMobileFrameScale() {
+        if (!document.body.classList.contains("mode-mobile")) {
+          document.documentElement.style.removeProperty("--mobile-scale");
+          return;
+        }
+        const availH = Math.max(360, window.innerHeight - 84);
+        const availW = Math.max(260, window.innerWidth - 32);
+        const scale = Math.min(1, availH / 844, availW / 390);
+        document.documentElement.style.setProperty("--mobile-scale", scale.toFixed(4));
+      }
+
+      function applyMode(mode) {
+        const isMobile = mode === "mobile";
+        deviceBtns.forEach((b) => {
+          const active = b.dataset.device === mode;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        document.body.classList.toggle("mode-mobile", isMobile);
+        document.body.classList.toggle("mode-desktop", !isMobile);
+        syncHomeLinks(isMobile);
+        updateMobileFrameScale();
+      }
+
+      deviceBtns.forEach((btn) => {
+        btn.addEventListener("click", () => applyMode(btn.dataset.device));
+      });
+
+      window.addEventListener("resize", updateMobileFrameScale);
+
+      // Initialize from URL query ?mode=mobile
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("mode") === "mobile") applyMode("mobile");
+    })();
+  </script>
+</body>
+</html>

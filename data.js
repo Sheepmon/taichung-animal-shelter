@@ -112,7 +112,8 @@ window.V2_DATA = {
       id: "service-adopt",
       label: "領養與送養",
       theme: "peach",
-      icon: "house-paw"
+      icon: "house-paw",
+      href: "./adopt.html"
     },
     {
       id: "service-lost",

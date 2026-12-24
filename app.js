@@ -95,6 +95,9 @@
           target.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       }
+    } else if (action === "link" && keyOrTarget) {
+      const isMobile = document.body.classList.contains("mode-mobile");
+      window.location.href = isMobile ? `${keyOrTarget}?mode=mobile` : keyOrTarget;
     } else if (action === "modal" && D.modals[keyOrTarget]) {
       openInfoModal(D.modals[keyOrTarget]);
     }
@@ -265,7 +268,10 @@
         <span class="service-circle is-${esc(svc.theme)}">${SERVICE_ICONS[svc.icon]}</span>
         <span class="service-label">${esc(svc.label)}</span>
       `;
-      btn.addEventListener("click", () => runAction("modal", svc.id));
+      btn.addEventListener("click", () => {
+        if (svc.href) runAction("link", svc.href);
+        else runAction("modal", svc.id);
+      });
       servicesGrid.appendChild(btn);
     });
   }
@@ -590,7 +596,7 @@
           <div class="sm-col-list">
             <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="emergency">動物急難救助通報</button>
             <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="dog-report">遊蕩犬（捕犬）通報</button>
-            <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-adopt">領養與送養服務</button>
+            <button type="button" class="sm-link-btn" data-sm-action="link" data-sm-target="./adopt.html">領養與送養服務專頁</button>
             <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-lost">寵物走失與拾獲</button>
             <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-visit">園區參觀與預約導覽</button>
             <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-remains">寵物遺體火化與植存</button>
@@ -886,6 +892,16 @@
   window.addEventListener("resize", updateMobileFrameScale);
 
   // Boot
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get("mode") === "mobile") {
+    deviceBtns.forEach((b) => {
+      const active = b.dataset.device === "mobile";
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    document.body.classList.add("mode-mobile");
+    document.body.classList.remove("mode-desktop");
+  }
   renderNav();
   renderHeroSlide(0);
   renderMarquee();

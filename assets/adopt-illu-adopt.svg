@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-label="開心的微笑狗狗與虎斑貓">
+  <!-- Soft Sage Green Background -->
+  <rect width="360" height="300" rx="24" fill="#E7F3D1"/>
+  <!-- Soft Organic Ground & Decorative Sparkles -->
+  <ellipse cx="182" cy="264" rx="146" ry="22" fill="#D5E8B3"/>
+  <g fill="none" stroke="#6B4A2B" stroke-width="4.5" stroke-linecap="round">
+    <path d="M236 62 L231 38"/>
+    <path d="M258 67 L270 46"/>
+    <path d="M273 84 L293 74"/>
+  </g>
+  <!-- Tiny Floating Leaf & Heart Accent -->
+  <path d="M62 74 C52 62, 68 50, 76 62 C84 50, 100 62, 90 74 L76 86 Z" fill="#F57C28" opacity="0.24"/>
+  <circle cx="305" cy="148" r="5" fill="#6EA83B" opacity="0.35"/>
+  <circle cx="52" cy="166" r="4" fill="#F57C28" opacity="0.3"/>
+
+  <!-- === Happy Golden-Brown Dog (Left) === -->
+  <g transform="translate(26, 20)">
+    <!-- Wagging Tail -->
+    <path d="M36 210 C12 192, 10 156, 24 142 C34 132, 46 146, 39 164 C35 174, 38 190, 52 200 Z" fill="#E09D58" stroke="#6B4A2B" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Body -->
+    <path d="M52 248 C50 186, 68 150, 106 150 C144 150, 162 186, 160 248 Z" fill="#FBF5EC" stroke="#6B4A2B" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M56 196 C58 170, 72 154, 88 152 C74 176, 70 212, 70 246 L52 246 Z" fill="#E09D58"/>
+    <path d="M156 196 C154 170, 140 154, 124 152 C138 176, 142 212, 142 246 L160 246 Z" fill="#E09D58"/>
+    <!-- Grass Green Collar + Orange Tag -->
+    <path d="M71 158 C88 170, 124 170, 141 158 L143 171 C124 184, 88 184, 69 171 Z" fill="#6EA83B" stroke="#6B4A2B" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="106" cy="184" r="9" fill="#F57C28" stroke="#6B4A2B" stroke-width="2.8"/>
+    <circle cx="106" cy="184" r="3" fill="#FFF7EC"/>
+    <!-- Front Paws -->
+    <rect x="74" y="232" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#6B4A2B" stroke-width="3.2"/>
+    <rect x="114" y="232" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#6B4A2B" stroke-width="3.2"/>
+    <!-- Floppy Ears -->
+    <path d="M68 82 C36 74, 20 112, 28 144 C34 166, 56 156, 62 128 Z" fill="#C97E3E" stroke="#6B4A2B" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M144 82 C176 74, 192 112, 184 144 C178 166, 156 156, 150 128 Z" fill="#C97E3E" stroke="#6B4A2B" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Head -->
+    <path d="M52 118 C52 72, 74 52, 106 52 C138 52, 160 72, 160 118 C160 152, 138 168, 106 168 C74 168, 52 152, 52 118 Z" fill="#E3A35F" stroke="#6B4A2B" stroke-width="3.5"/>
+    <!-- White Face Blaze & Snout -->
+    <path d="M98 62 C102 54, 110 54, 114 62 L120 110 C138 112, 150 126, 148 144 C146 158, 128 166, 106 166 C84 166, 66 158, 64 144 C62 126, 74 112, 92 110 Z" fill="#FFFDF9"/>
+    <!-- Forehead Tuft -->
+    <path d="M96 54 C98 44, 108 42, 112 52 C116 46, 122 50, 118 58" fill="#E3A35F" stroke="#6B4A2B" stroke-width="3" stroke-linecap="round"/>
+    <!-- Happy Closed Smiling Eyes -->
+    <path d="M77 104 Q86 92, 95 104" fill="none" stroke="#6B4A2B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M117 104 Q126 92, 135 104" fill="none" stroke="#6B4A2B" stroke-width="4" stroke-linecap="round"/>
+    <!-- Rosy Cheeks -->
+    <ellipse cx="70" cy="122" rx="9" ry="5.5" fill="#F57C28" opacity="0.28"/>
+    <ellipse cx="142" cy="122" rx="9" ry="5.5" fill="#F57C28" opacity="0.28"/>
+    <!-- Nose & Happy Open Mouth + Tongue -->
+    <ellipse cx="106" cy="122" rx="9" ry="6.5" fill="#6B4A2B"/>
+    <ellipse cx="103" cy="120" rx="2.5" ry="1.6" fill="#FFFFFF" opacity="0.65"/>
+    <path d="M90 134 Q106 152, 122 134" fill="#A14E3A" stroke="#6B4A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M97 141 C98 156, 114 156, 115 141 Z" fill="#F0806D" stroke="#6B4A2B" stroke-width="2.4"/>
+  </g>
+
+  <!-- === Cheerful Gray Tabby Cat (Right) === -->
+  <g transform="translate(182, 86)">
+    <!-- Curled Tail -->
+    <path d="M116 168 C142 162, 152 138, 140 124 C132 114, 122 122, 128 134" fill="none" stroke="#85898E" stroke-width="14" stroke-linecap="round"/>
+    <path d="M116 168 C142 162, 152 138, 140 124 C132 114, 122 122, 128 134" fill="none" stroke="#6B4A2B" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Body -->
+    <path d="M24 186 C20 138, 36 108, 72 108 C108 108, 124 138, 120 186 Z" fill="#9FA4A8" stroke="#6B4A2B" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- White Chest Bib -->
+    <path d="M46 184 C44 146, 54 126, 72 126 C90 126, 100 146, 98 184 Z" fill="#FFFFFF"/>
+    <!-- Paws -->
+    <rect x="40" y="172" width="22" height="16" rx="8" fill="#FFFFFF" stroke="#6B4A2B" stroke-width="3"/>
+    <rect x="82" y="172" width="22" height="16" rx="8" fill="#FFFFFF" stroke="#6B4A2B" stroke-width="3"/>
+    <!-- Pointy Ears -->
+    <path d="M22 60 L16 14 L54 38 Z" fill="#9FA4A8" stroke="#6B4A2B" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M28 52 L24 26 L46 41 Z" fill="#F2B9A8"/>
+    <path d="M122 60 L128 14 L90 38 Z" fill="#9FA4A8" stroke="#6B4A2B" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M116 52 L120 26 L98 41 Z" fill="#F2B9A8"/>
+    <!-- Head -->
+    <ellipse cx="72" cy="76" rx="54" ry="45" fill="#A6AAAE" stroke="#6B4A2B" stroke-width="3.5"/>
+    <!-- Tabby Forehead & Cheek Stripes -->
+    <g fill="none" stroke="#6E7378" stroke-width="4.5" stroke-linecap="round">
+      <path d="M72 34 L72 52"/>
+      <path d="M58 38 L61 52"/>
+      <path d="M86 38 L83 52"/>
+      <path d="M22 72 L36 74"/>
+      <path d="M24 85 L37 83"/>
+      <path d="M122 72 L108 74"/>
+      <path d="M120 85 L107 83"/>
+    </g>
+    <!-- Soft White Muzzle -->
+    <ellipse cx="72" cy="96" rx="26" ry="18" fill="#FFFFFF"/>
+    <!-- Smiling Eyes -->
+    <path d="M44 76 Q52 65, 60 76" fill="none" stroke="#6B4A2B" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M84 76 Q92 65, 100 76" fill="none" stroke="#6B4A2B" stroke-width="3.8" stroke-linecap="round"/>
+    <!-- Rosy Cheeks -->
+    <ellipse cx="40" cy="88" rx="8" ry="4.5" fill="#F57C28" opacity="0.28"/>
+    <ellipse cx="104" cy="88" rx="8" ry="4.5" fill="#F57C28" opacity="0.28"/>
+    <!-- Tiny Pink Nose & Happy Cat Mouth -->
+    <path d="M67 89 L77 89 L72 95 Z" fill="#EC8B7A"/>
+    <path d="M62 98 Q67 104, 72 98 Q77 104, 82 98" fill="none" stroke="#6B4A2B" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Whiskers -->
+    <g stroke="#6B4A2B" stroke-width="2" stroke-linecap="round" opacity="0.7">
+      <path d="M42 92 L24 90"/>
+      <path d="M42 97 L25 101"/>
+      <path d="M102 92 L120 90"/>
+      <path d="M102 97 L119 101"/>
+    </g>
+  </g>
+</svg>
