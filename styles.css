@@ -648,20 +648,31 @@ body.mode-mobile .site-header {
 
 .hero-section {
   position: relative;
-  background: var(--cream-50);
-  overflow: hidden;
-  min-height: 312px;
+  background: #fffdf7;
+  overflow: visible;
+  min-height: 266px;
   display: flex;
   align-items: flex-end;
   transition: background 320ms var(--ease);
 }
 
-.hero-section.theme-van {
-  background: linear-gradient(180deg, #fffdf4 0%, #f7f4e4 100%);
+.hero-wave-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44px;
+  bottom: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.hero-section.theme-together {
-  background: linear-gradient(180deg, #fffaf0 0%, #fff0dc 100%);
+.hero-section.theme-van .hero-wave-band rect {
+  fill: #faf7e8;
+}
+
+.hero-section.theme-together .hero-wave-band rect {
+  fill: #fff6e6;
 }
 
 .hero-waves {
@@ -669,7 +680,6 @@ body.mode-mobile .site-header {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 1;
   pointer-events: none;
 }
 
@@ -681,10 +691,10 @@ body.mode-mobile .site-header {
   z-index: 3;
 }
 
-.hero-paw-1 { left: 5%; top: 44%; fill: #ef7828; transform: rotate(-18deg); width: 32px; }
-.hero-paw-2 { left: 13%; top: 15%; fill: #84b644; transform: rotate(12deg); width: 28px; }
-.hero-paw-3 { right: 12%; top: 16%; fill: #f3bc34; transform: rotate(18deg); width: 28px; }
-.hero-paw-4 { right: 6%; top: 42%; fill: #84b644; transform: rotate(-14deg); width: 30px; }
+.hero-paw-1 { left: 4.5%; top: 52%; fill: #ef7828; transform: rotate(-18deg); width: 32px; }
+.hero-paw-2 { left: 10.2%; top: 28%; fill: #84b644; transform: rotate(12deg); width: 26px; }
+.hero-paw-3 { right: 11.2%; top: 27%; fill: #f3bc34; transform: rotate(18deg); width: 26px; }
+.hero-paw-4 { right: 6.2%; top: 48%; fill: #84b644; transform: rotate(-14deg); width: 28px; }
 
 .deco-tuft {
   position: absolute;
@@ -693,65 +703,73 @@ body.mode-mobile .site-header {
   z-index: 4;
   pointer-events: none;
 }
-.hero-tuft-l { left: 9%; bottom: 18px; }
-.hero-tuft-r { right: 8%; bottom: 16px; }
+.hero-tuft-l { left: 8%; bottom: 14px; }
+.hero-tuft-r { right: 7%; bottom: 12px; }
 
 .hero-inner {
   position: relative;
   z-index: 5;
   display: grid;
-  grid-template-columns: 310px 1fr 310px;
+  grid-template-columns: 1fr minmax(360px, 460px) 1fr;
   align-items: end;
   gap: 8px;
-  padding-top: 18px;
-  min-height: 312px;
+  padding-top: 8px;
+  min-height: 266px;
 }
 
 .hero-pet {
   display: flex;
   align-items: flex-end;
-  justify-content: center;
   position: relative;
-  z-index: 6;
-  height: 294px;
-  overflow: hidden;
+  z-index: 8;
+  overflow: visible;
 }
 
-/* Close-up commercial photography framing matching 圖二 */
+.hero-pet-dog {
+  justify-content: flex-end;
+  padding-right: 12px;
+}
+
+.hero-pet-cat {
+  justify-content: flex-start;
+  padding-left: 12px;
+}
+
+/* Break-out exact original extracted dog & cat (zero box clipping!) */
 .hero-pet-dog img {
-  width: 288px;
-  height: 368px;
-  object-fit: cover;
-  object-position: center 8%;
-  transform: translateY(74px);
-  filter: drop-shadow(0 6px 14px rgba(40, 68, 22, 0.14));
+  width: clamp(220px, 19.5vw, 266px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  margin-top: -12px;
+  filter: drop-shadow(0 6px 12px rgba(40, 68, 22, 0.12));
 }
 
 .hero-pet-cat img {
-  width: 296px;
-  height: 256px;
-  object-fit: cover;
-  object-position: center 22%;
-  transform: translateY(18px);
-  filter: drop-shadow(0 6px 14px rgba(40, 68, 22, 0.14));
+  width: clamp(202px, 17.8vw, 246px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  margin-top: -10px;
+  filter: drop-shadow(0 6px 12px rgba(40, 68, 22, 0.12));
 }
 
 .hero-swirl-left,
 .hero-swirl-right {
   position: absolute;
-  bottom: 18px;
-  width: 188px;
-  height: 100px;
+  bottom: 14px;
+  width: 196px;
+  height: 98px;
   z-index: 4;
   pointer-events: none;
 }
 
 .hero-swirl-left {
-  left: 258px;
+  left: calc(50% - 318px);
 }
 
 .hero-swirl-right {
-  right: 258px;
+  right: calc(50% - 318px);
 }
 
 @keyframes heroFade {
@@ -1851,32 +1869,35 @@ body.mode-mobile .carousel-nav-btn.is-section.is-prev { left: 0px; }
 body.mode-mobile .carousel-nav-btn.is-section.is-next { right: 0px; }
 
 body.mode-mobile .hero-section {
-  min-height: 214px;
+  min-height: 174px;
+}
+
+body.mode-mobile .hero-wave-band {
+  top: 24px;
 }
 
 body.mode-mobile .hero-inner {
-  grid-template-columns: 108px 1fr 108px;
+  grid-template-columns: 98px 1fr 94px;
   gap: 2px;
-  min-height: 214px;
-  padding-top: 10px;
+  min-height: 174px;
+  padding-top: 6px;
 }
 
 body.mode-mobile .hero-pet {
-  height: 196px;
+  padding: 0;
+  justify-content: center;
 }
 
 body.mode-mobile .hero-pet-dog img {
-  width: 112px;
-  height: 170px;
-  object-position: center 10%;
-  transform: translateY(28px);
+  width: 102px;
+  height: auto;
+  margin-top: -6px;
 }
 
 body.mode-mobile .hero-pet-cat img {
-  width: 114px;
-  height: 132px;
-  object-position: center 22%;
-  transform: translateY(10px);
+  width: 96px;
+  height: auto;
+  margin-top: -6px;
 }
 
 body.mode-mobile .hero-swirl-left,
@@ -2128,10 +2149,12 @@ body.mode-mobile .modal-cards {
   .carousel-nav-btn { width: 30px; height: 30px; font-size: 20px; }
   .carousel-nav-btn.is-hero.is-prev { left: 6px; }
   .carousel-nav-btn.is-hero.is-next { right: 6px; }
-  .hero-inner { grid-template-columns: 108px 1fr 108px; min-height: 214px; }
-  .hero-pet { height: 196px; }
-  .hero-pet-dog img { width: 112px; height: 170px; object-position: center 10%; transform: translateY(28px); }
-  .hero-pet-cat img { width: 114px; height: 132px; object-position: center 22%; transform: translateY(10px); }
+  .hero-section { min-height: 174px; }
+  .hero-wave-band { top: 24px; }
+  .hero-inner { grid-template-columns: 98px 1fr 94px; min-height: 174px; padding-top: 6px; }
+  .hero-pet { padding: 0; justify-content: center; }
+  .hero-pet-dog img { width: 102px; height: auto; margin-top: -6px; }
+  .hero-pet-cat img { width: 96px; height: auto; margin-top: -6px; }
   .hero-title { font-size: 27px; }
   .hero-cta { padding: 8px 16px; font-size: 13px; background: linear-gradient(180deg, #f37d2b, #e06111); }
   .services-grid { gap: 8px; }

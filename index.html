@@ -94,12 +94,15 @@
           <main>
             <!-- 4. Hero Banner Carousel (Commercial close-up framing + ‹ › arrows) -->
             <section class="hero-section" id="heroSection" aria-label="重點公告輪播橫幅">
-              <!-- Playful wavy cream/yellow/green hillside backdrop -->
-              <svg class="hero-waves" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 110 C220 40, 420 180, 720 120 C1020 60, 1220 140, 1440 90 L1440 340 L0 340 Z" fill="#FCEEC8" opacity="0.72"/>
-                <path d="M0 240 C260 150, 520 300, 860 220 C1120 160, 1300 220, 1440 190 L1440 340 L0 340 Z" fill="#A6CE63"/>
-                <path d="M0 268 C310 210, 620 320, 980 250 C1220 205, 1360 250, 1440 236 L1440 340 L0 340 Z" fill="#77AC38"/>
-              </svg>
+              <!-- Playful wavy cream/yellow/green hillside backdrop (starts below upper cream band so ears break out!) -->
+              <div class="hero-wave-band" aria-hidden="true">
+                <svg class="hero-waves" viewBox="0 0 1440 240" preserveAspectRatio="none">
+                  <rect x="0" y="0" width="1440" height="240" fill="#FFFDF4"/>
+                  <path d="M0 32 C220 -18, 420 112, 720 62 C1020 12, 1220 96, 1440 42 L1440 240 L0 240 Z" fill="#FCEEC8"/>
+                  <path d="M0 158 C260 88, 520 212, 860 150 C1120 100, 1300 154, 1440 126 L1440 240 L0 240 Z" fill="#A6CE63"/>
+                  <path d="M0 184 C310 132, 620 226, 980 174 C1220 138, 1360 174, 1440 162 L1440 240 L0 240 Z" fill="#77AC38"/>
+                </svg>
+              </div>
 
               <!-- Floating Decorative Paw Prints -->
               <svg class="deco-paw hero-paw-1" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
@@ -116,9 +119,9 @@
               <button type="button" class="carousel-nav-btn is-hero is-next" id="heroNextBtn" aria-label="下一則重點橫幅">›</button>
 
               <div class="container hero-inner">
-                <!-- Left Dog Commercial Close-Up Cutout -->
+                <!-- Left Dog Exact Extracted Cutout (breaks out above yellow wave!) -->
                 <div class="hero-pet hero-pet-dog">
-                  <img src="./assets/hero-dog.png" alt="微笑的棕色米克斯犬商業攝影" />
+                  <img src="./assets/hero-dog-orig.png" alt="原圖裁切微笑米克斯犬（含藍綠項圈與骨頭吊牌）" />
                 </div>
 
                 <!-- Heart Swirl Curves connecting pets & center CTA -->
@@ -147,9 +150,9 @@
                   </button>
                 </div>
 
-                <!-- Right Cat Commercial Close-Up Cutout -->
+                <!-- Right Cat Exact Extracted Cutout (breaks out above yellow wave!) -->
                 <div class="hero-pet hero-pet-cat">
-                  <img src="./assets/hero-cat.png" alt="睜大雙眼的可愛虎斑貓商業攝影" />
+                  <img src="./assets/hero-cat-orig.png" alt="原圖裁切趴姿虎斑貓" />
                 </div>
               </div>
 
