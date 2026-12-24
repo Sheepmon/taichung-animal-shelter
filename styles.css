@@ -497,8 +497,17 @@ body.is-high-contrast .site-footer {
    Lost & Found Section (Same spec as Adoption!)
    ========================================================= */
 
+@keyframes cardRefreshFade {
+  from { opacity: 0.45; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pet-grid.is-refreshing > .pet-card {
+  animation: cardRefreshFade 360ms var(--ease);
+}
+
 .lost-section {
-  background: linear-gradient(180deg, var(--cream-100) 0%, #fff8e8 50%, var(--cream-100) 100%);
+  background: linear-gradient(180deg, #fff9ec 0%, var(--cream-100) 100%);
   overflow: hidden;
   padding-top: 26px;
 }
@@ -516,9 +525,23 @@ body.is-high-contrast .site-footer {
   box-shadow: 0 6px 14px rgba(56, 102, 23, 0.24);
 }
 
-/* =========================================================
-   Photo Marquee Showcase (園區毛孩寫真)
-   ========================================================= */
+/* Small species pill inside mixed Lost & Found cards */
+.species-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  margin-left: 5px;
+  background: var(--orange-100);
+  color: var(--orange-600);
+  vertical-align: middle;
+}
+
+.species-tag.is-cat {
+  background: var(--green-100);
+  color: var(--green-800);
+}
 
 .gallery-section {
   background: var(--cream-100);

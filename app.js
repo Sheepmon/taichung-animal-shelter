@@ -37,22 +37,28 @@
   const heroNextBtn = document.getElementById("heroNextBtn");
   const petPrevBtn = document.getElementById("petPrevBtn");
   const petNextBtn = document.getElementById("petNextBtn");
+  const petCarouselWrap = document.getElementById("petCarouselWrap");
   const lostGrid = document.getElementById("lostGrid");
   const lostDots = document.getElementById("lostDots");
   const lostPrevBtn = document.getElementById("lostPrevBtn");
   const lostNextBtn = document.getElementById("lostNextBtn");
+  const lostCarouselWrap = document.getElementById("lostCarouselWrap");
   const newsPrevBtn = document.getElementById("newsPrevBtn");
   const newsNextBtn = document.getElementById("newsNextBtn");
-  const photoMarqueeTrack = document.getElementById("photoMarqueeTrack");
-  const photoMarqueeViewport = document.getElementById("photoMarqueeViewport");
-  const galleryToggleBtn = document.getElementById("galleryToggleBtn");
   const openSitemapBtn = document.getElementById("openSitemapBtn");
   const footerSitemapBtn = document.getElementById("footerSitemapBtn");
   const openSearchBtn = document.getElementById("openSearchBtn");
   const contrastToggleBtn = document.getElementById("contrastToggleBtn");
+  const autoPlayToggleBtn = document.getElementById("autoPlayToggleBtn");
 
   let heroIdx = 0;
-  let currentLostTab = "dog";
+  let autoPlayEnabled = true;
+  let heroHovered = false;
+  let lostHovered = false;
+  let petHovered = false;
+  let heroTimer = null;
+  let lostTimer = null;
+  let petTimer = null;
 
   const esc = (s) =>
     String(s)
@@ -219,8 +225,8 @@
     });
   }
 
-  heroPrevBtn.addEventListener("click", () => renderHeroSlide(heroIdx - 1));
-  heroNextBtn.addEventListener("click", () => renderHeroSlide(heroIdx + 1));
+  heroPrevBtn.addEventListener("click", () => { renderHeroSlide(heroIdx - 1); restartAutoTimers(); });
+  heroNextBtn.addEventListener("click", () => { renderHeroSlide(heroIdx + 1); restartAutoTimers(); });
   heroCtaBtn.addEventListener("click", () => {
     const s = D.heroSlides[heroIdx];
     if (s) runAction(s.action, s.target);
@@ -337,9 +343,9 @@
     if (petGrid.scrollLeft > 10) {
       petGrid.scrollBy({ left: -290, behavior: "smooth" });
     } else {
-      list.unshift(list.pop());
-      renderPets(currentPetTab);
+      advancePets(-1);
     }
+    restartAutoTimers();
   });
   petNextBtn.addEventListener("click", () => {
     const list = D.pets[currentPetTab] || [];
@@ -348,9 +354,9 @@
     if (maxScroll > 10 && petGrid.scrollLeft < maxScroll) {
       petGrid.scrollBy({ left: 290, behavior: "smooth" });
     } else {
-      list.push(list.shift());
-      renderPets(currentPetTab);
+      advancePets(1);
     }
+    restartAutoTimers();
   });
 
   // News Carousel ‹ › Buttons (smooth horizontal scroll through 5 real-content cards!)
@@ -383,11 +389,11 @@
   });
 
   /* ---------------------------------------------------------
-     4b. 走失協尋專區 (同認養專區規格)
+     4b. 走失協尋專區 (置於認養上方、犬貓混排、不分頁籤、自動輪替刷新)
      --------------------------------------------------------- */
-  function renderLostPets(type) {
-    const list = (D.lostPets && D.lostPets[type]) || [];
-    lostGrid.className = `pet-grid ${list.length === 0 ? "is-empty-state" : ""}`;
+  function renderLostPets(animate = false) {
+    const list = Array.isArray(D.lostPets) ? D.lostPets : [];
+    lostGrid.className = "pet-grid";
     lostGrid.innerHTML = "";
     lostDots.innerHTML = "";
 
@@ -395,27 +401,12 @@
     lostPrevBtn.style.visibility = hasMultiple ? "visible" : "hidden";
     lostNextBtn.style.visibility = hasMultiple ? "visible" : "hidden";
 
-    if (list.length === 0) {
-      lostGrid.innerHTML = `
-        <div class="pet-empty-card">
-          <div class="pet-empty-paws" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="24" height="24" fill="#f3bc34" style="transform:rotate(-16deg)"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-            <svg viewBox="0 0 64 64" width="38" height="38" fill="#4f8822"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-            <svg viewBox="0 0 64 64" width="24" height="24" fill="#ec6d1f" style="transform:rotate(18deg)"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-          </div>
-          <h3>目前暫無其他動物走失協尋案件</h3>
-          <p>若拾獲或走失兔類等小動物，請撥打 04-23850949 聯繫動物之家或至官網查詢收容公告。</p>
-          <a class="modal-cta" href="https://www.animal.taichung.gov.tw/1521494/Lpsimplelist" target="_blank" rel="noopener noreferrer">前往官網收容公告 ↗</a>
-        </div>
-      `;
-      return;
-    }
-
     list.forEach((pet, i) => {
       const card = document.createElement("button");
       card.type = "button";
       card.className = `pet-card border-${esc(pet.border)}`;
       const isFound = pet.status.includes("已拾獲");
+      const isCat = pet.species === "貓";
       card.innerHTML = `
         <span class="pet-thumb-wrap">
           <img src="${esc(pet.img)}" alt="${esc(pet.name)}" />
@@ -423,13 +414,13 @@
         </span>
         <svg class="pet-card-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
         <div class="pet-info pet-info-desktop">
-          <strong>名稱：${esc(pet.name)}</strong>
+          <strong>名稱：${esc(pet.name)}<span class="species-tag ${isCat ? "is-cat" : ""}">${esc(pet.species)}</span></strong>
           <span>地區：${esc(pet.area.split("・")[0])}</span>
           <span>日期：${esc(pet.date)}</span>
           <span class="pet-status-text ${isFound ? "" : "is-care"}">狀態：${esc(pet.status)}</span>
         </div>
         <div class="pet-meta-mobile">
-          <strong>${esc(pet.name)}</strong>
+          <strong>${esc(pet.name)}<span class="species-tag ${isCat ? "is-cat" : ""}">${esc(pet.species)}</span></strong>
           <span>${esc(pet.area.split("・")[0])} ｜ ${esc(pet.date)}</span>
         </div>
       `;
@@ -441,6 +432,30 @@
       lostDots.appendChild(dot);
     });
     lostGrid.scrollLeft = 0;
+
+    if (animate) {
+      void lostGrid.offsetWidth;
+      lostGrid.classList.add("is-refreshing");
+    }
+  }
+
+  function advanceLost(dir = 1) {
+    const list = Array.isArray(D.lostPets) ? D.lostPets : [];
+    if (list.length <= 1) return;
+    if (dir > 0) list.push(list.shift());
+    else list.unshift(list.pop());
+    renderLostPets(true);
+  }
+
+  function advancePets(dir = 1) {
+    const list = D.pets[currentPetTab] || [];
+    if (list.length <= 1) return;
+    if (dir > 0) list.push(list.shift());
+    else list.unshift(list.pop());
+    renderPets(currentPetTab);
+    petGrid.classList.remove("is-refreshing");
+    void petGrid.offsetWidth;
+    petGrid.classList.add("is-refreshing");
   }
 
   lostGrid.addEventListener("scroll", () => {
@@ -450,36 +465,14 @@
     dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
   });
 
-  lostPrevBtn.addEventListener("click", () => {
-    const list = (D.lostPets && D.lostPets[currentLostTab]) || [];
-    if (list.length <= 1) return;
-    if (lostGrid.scrollLeft > 10) lostGrid.scrollBy({ left: -290, behavior: "smooth" });
-    else { list.unshift(list.pop()); renderLostPets(currentLostTab); }
-  });
-  lostNextBtn.addEventListener("click", () => {
-    const list = (D.lostPets && D.lostPets[currentLostTab]) || [];
-    if (list.length <= 1) return;
-    const maxScroll = lostGrid.scrollWidth - lostGrid.clientWidth - 8;
-    if (maxScroll > 10 && lostGrid.scrollLeft < maxScroll) lostGrid.scrollBy({ left: 290, behavior: "smooth" });
-    else { list.push(list.shift()); renderLostPets(currentLostTab); }
-  });
-  document.querySelectorAll("[data-lost-tab]").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      document.querySelectorAll("[data-lost-tab]").forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
-      currentLostTab = tab.dataset.lostTab;
-      renderLostPets(currentLostTab);
-    });
-  });
+  lostPrevBtn.addEventListener("click", () => { advanceLost(-1); restartAutoTimers(); });
+  lostNextBtn.addEventListener("click", () => { advanceLost(1); restartAutoTimers(); });
 
   function openLostModal(pet) {
     const isFound = pet.status.includes("已拾獲");
     showModal(`
       <img class="modal-hero-img" src="${esc(pet.img)}" alt="${esc(pet.name)}" />
-      <span class="modal-badge ${isFound ? "" : "is-orange"}">${esc(pet.status)} · ${esc(pet.date)}</span>
+      <span class="modal-badge ${isFound ? "" : "is-orange"}">${esc(pet.species)} · ${esc(pet.status)} · ${esc(pet.date)}</span>
       <h3 class="modal-title" id="modalTitle">${esc(pet.name)}</h3>
       <p class="modal-lead">${esc(pet.desc)}</p>
       <div class="modal-cards">
@@ -491,33 +484,55 @@
   }
 
   /* ---------------------------------------------------------
-     4c. 照片跑馬燈展示 (WCAG AA 支援暫停 / 播放 + Lightbox)
+     4c. Auto-Rotation Controller (Hero + Lost + Adoption)
      --------------------------------------------------------- */
-  function renderPhotoMarquee() {
-    const photos = D.photoGallery || [];
-    const doubled = [...photos, ...photos];
-    photoMarqueeTrack.innerHTML = "";
-    doubled.forEach((ph) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "photo-card";
-      btn.innerHTML = `<img src="${esc(ph.img)}" alt="${esc(ph.caption)}" /><span>${esc(ph.caption)}</span>`;
-      btn.addEventListener("click", () => {
-        showModal(`
-          <img class="modal-hero-img" style="height:300px" src="${esc(ph.img)}" alt="${esc(ph.caption)}" />
-          <h3 class="modal-title" id="modalTitle">${esc(ph.caption)}</h3>
-          <p class="modal-lead">臺中市動物之家園區毛孩寫真（原型示意照片）。歡迎於開放時間親臨南屯或后里園區與牠們相見！</p>
-        `);
-      });
-      photoMarqueeTrack.appendChild(btn);
-    });
+  function stopAutoTimers() {
+    clearInterval(heroTimer);
+    clearInterval(lostTimer);
+    clearInterval(petTimer);
   }
 
-  galleryToggleBtn.addEventListener("click", () => {
-    const paused = photoMarqueeViewport.classList.toggle("is-paused");
-    galleryToggleBtn.setAttribute("aria-pressed", String(paused));
-    galleryToggleBtn.setAttribute("aria-label", paused ? "播放照片跑馬燈" : "暫停照片跑馬燈");
-    galleryToggleBtn.textContent = paused ? "▶ 繼續輪播" : "⏸ 暫停輪播";
+  function restartAutoTimers() {
+    stopAutoTimers();
+    if (!autoPlayEnabled) return;
+    heroTimer = setInterval(() => {
+      if (!heroHovered && !modalBackdrop.classList.contains("is-open")) {
+        renderHeroSlide(heroIdx + 1);
+      }
+    }, 5500);
+    lostTimer = setInterval(() => {
+      if (!lostHovered && !modalBackdrop.classList.contains("is-open")) {
+        advanceLost(1);
+      }
+    }, 4800);
+    petTimer = setInterval(() => {
+      if (!petHovered && !modalBackdrop.classList.contains("is-open")) {
+        advancePets(1);
+      }
+    }, 5400);
+  }
+
+  heroSection.addEventListener("mouseenter", () => { heroHovered = true; });
+  heroSection.addEventListener("mouseleave", () => { heroHovered = false; });
+  heroSection.addEventListener("focusin", () => { heroHovered = true; });
+  heroSection.addEventListener("focusout", () => { heroHovered = false; });
+
+  lostCarouselWrap.addEventListener("mouseenter", () => { lostHovered = true; });
+  lostCarouselWrap.addEventListener("mouseleave", () => { lostHovered = false; });
+  lostCarouselWrap.addEventListener("focusin", () => { lostHovered = true; });
+  lostCarouselWrap.addEventListener("focusout", () => { lostHovered = false; });
+
+  petCarouselWrap.addEventListener("mouseenter", () => { petHovered = true; });
+  petCarouselWrap.addEventListener("mouseleave", () => { petHovered = false; });
+  petCarouselWrap.addEventListener("focusin", () => { petHovered = true; });
+  petCarouselWrap.addEventListener("focusout", () => { petHovered = false; });
+
+  autoPlayToggleBtn.addEventListener("click", () => {
+    autoPlayEnabled = !autoPlayEnabled;
+    autoPlayToggleBtn.setAttribute("aria-pressed", String(!autoPlayEnabled));
+    autoPlayToggleBtn.textContent = autoPlayEnabled ? "⏸ 輪播" : "▶ 輪播";
+    if (autoPlayEnabled) restartAutoTimers();
+    else stopAutoTimers();
   });
 
   /* ---------------------------------------------------------
@@ -535,14 +550,13 @@
       <div class="sitemap-grid">
         <div class="sitemap-group">
           <h4>1. 首頁與重點專區</h4>
-          <button type="button" data-sm-action="scroll" data-sm-target="#top">1-1 首頁主視覺橫幅</button>
+          <button type="button" data-sm-action="scroll" data-sm-target="#top">1-1 首頁公告輪播橫幅</button>
           <button type="button" data-sm-action="scroll" data-sm-target="#services-section">1-2 民眾服務快捷區</button>
-          <button type="button" data-sm-action="scroll" data-sm-target="#gallery-section">1-3 園區毛孩寫真</button>
         </div>
         <div class="sitemap-group">
-          <h4>2. 動物認養與協尋</h4>
-          <button type="button" data-sm-action="scroll" data-sm-target="#adoption-section">2-1 動物認養專區（狗／貓／其他）</button>
-          <button type="button" data-sm-action="scroll" data-sm-target="#lost-section">2-2 走失協尋專區（狗／貓／其他）</button>
+          <h4>2. 走失協尋與認養</h4>
+          <button type="button" data-sm-action="scroll" data-sm-target="#lost-section">2-1 走失協尋專區（犬貓混排）</button>
+          <button type="button" data-sm-action="scroll" data-sm-target="#adoption-section">2-2 動物認養專區（狗／貓／其他）</button>
           <button type="button" data-sm-action="scroll" data-sm-target="#process-section">2-3 認養流程說明</button>
         </div>
         <div class="sitemap-group">
@@ -585,9 +599,9 @@
       (D.pets[t] || []).forEach((p) => {
         idx.push({ type: "待認養", style: "orange", title: `${p.name}（${p.park}）`, snippet: `${p.age}・${p.sex}・${p.status}｜${p.desc}`, open: () => openPetModal(p) });
       });
-      ((D.lostPets && D.lostPets[t]) || []).forEach((p) => {
-        idx.push({ type: "走失協尋", style: "yellow", title: `${p.name}（${p.area}）`, snippet: `${p.status}・${p.date}｜${p.feature}`, open: () => openLostModal(p) });
-      });
+    });
+    (Array.isArray(D.lostPets) ? D.lostPets : []).forEach((p) => {
+      idx.push({ type: "走失協尋", style: "yellow", title: `${p.name}（${p.species}・${p.area}）`, snippet: `${p.status}・${p.date}｜${p.feature}`, open: () => openLostModal(p) });
     });
     return idx;
   }
@@ -827,9 +841,9 @@
   renderHeroSlide(0);
   renderMarquee();
   renderServices();
+  renderLostPets(false);
   renderPets("dog");
-  renderLostPets("dog");
   renderNews();
-  renderPhotoMarquee();
   updateMobileFrameScale();
+  restartAutoTimers();
 })();

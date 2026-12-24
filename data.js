@@ -97,7 +97,6 @@ window.V2_DATA = {
       id: "about",
       label: "關於我們",
       children: [
-        { label: "園區毛孩寫真", action: "scroll", target: "#gallery-section" },
         { label: "志工專區", action: "modal", key: "volunteer" },
         { label: "雙園區介紹與交通", action: "modal", key: "service-visit" },
         { label: "拾獲動物與收容公告", action: "modal", key: "service-lost" },
@@ -256,129 +255,120 @@ window.V2_DATA = {
     other: []
   },
 
-  // 走失協尋專區（與認養區塊同規格 — 示意資料）
-  lostPets: {
-    dog: [
-      {
-        id: "lost-d1",
-        name: "旺來",
-        area: "南屯區・文心森林公園",
-        date: "2026-12-21",
-        feature: "黃色米克斯・配戴藍色項圈",
-        status: "協尋中",
-        border: "orange",
-        img: "./assets/dog-xiaoju.jpg",
-        code: "示意協尋 L-D018",
-        phone: "04-23850949",
-        desc: "於南屯區文心森林公園附近走失，個性親人怕鞭炮聲。如有發現請聯繫南屯園區協助掃描晶片。"
-      },
-      {
-        id: "lost-d2",
-        name: "墨墨",
-        area: "西屯區・逢甲公園",
-        date: "2026-12-19",
-        feature: "全黑中型犬・胸前小白毛",
-        status: "協尋中",
-        border: "yellow",
-        img: "./assets/dog-heidou.jpg",
-        code: "示意協尋 L-D015",
-        phone: "04-23850949",
-        desc: "已植入晶片，晚間散步時受驚嚇掙脫牽繩，若發現請協助安撫並致電通報。"
-      },
-      {
-        id: "lost-d3",
-        name: "小花",
-        area: "后里區・泰安鐵道周邊",
-        date: "2026-12-17",
-        feature: "白底棕斑・垂耳溫馴",
-        status: "已拾獲待認領",
-        border: "green",
-        img: "./assets/dog-ake.jpg",
-        code: "示意收容 HL-F042",
-        phone: "04-25588024",
-        desc: "熱心市民於后里區拾獲送交園區暫置照護中，請飼主攜帶身分證正本至后里園區確認認領。"
-      },
-      {
-        id: "lost-d4",
-        name: "奶茶",
-        area: "北屯區・中央公園",
-        date: "2026-12-14",
-        feature: "奶油色中小型犬・捲尾",
-        status: "協尋中",
-        border: "orange",
-        img: "./assets/dog-doujiang.jpg",
-        code: "示意協尋 L-D009",
-        phone: "04-23850949",
-        desc: "非常溫柔親人，聽到自己名字會有反應。發現者請洽臺中市動物之家或撥打 1999。"
-      }
-    ],
-    cat: [
-      {
-        id: "lost-c1",
-        name: "橘子醬",
-        area: "西區・市民廣場附近",
-        date: "2026-12-22",
-        feature: "橘白虎斑・右耳小缺角",
-        status: "協尋中",
-        border: "orange",
-        img: "./assets/cat-nangua.jpg",
-        code: "示意協尋 L-C024",
-        phone: "04-23850949",
-        desc: "室內貓外出就醫途中受驚跑走，習慣躲藏於車輛底部或矮樹叢，發現請輕聲呼喚並聯繫。"
-      },
-      {
-        id: "lost-c2",
-        name: "球球",
-        area: "南區・興大園道",
-        date: "2026-12-18",
-        feature: "銀虎斑・綠眼小臉",
-        status: "已拾獲待認領",
-        border: "green",
-        img: "./assets/cat-mimi.jpg",
-        code: "示意收容 NT-F089",
-        phone: "04-23850949",
-        desc: "目前於南屯園區照護中，請原飼主攜帶身分證件及相關照片或晶片證明辦理領回。"
-      },
-      {
-        id: "lost-c3",
-        name: "泡芙",
-        area: "太平區・坪林森林公園",
-        date: "2026-12-15",
-        feature: "奶油色長毛・個性害羞",
-        status: "協尋中",
-        border: "yellow",
-        img: "./assets/cat-naiyou.jpg",
-        code: "示意協尋 L-C017",
-        phone: "04-23850949",
-        desc: "膽小怕生，建議勿大聲追逐，可先拍照記錄地點與時間並聯繫飼主或動物之家。"
-      },
-      {
-        id: "lost-c4",
-        name: "湯圓",
-        area: "大里區・纖維工藝館旁",
-        date: "2026-12-12",
-        feature: "三花母貓・粉紅鼻頭",
-        status: "協尋中",
-        border: "orange",
-        img: "./assets/cat-zhima.jpg",
-        code: "示意協尋 L-C011",
-        phone: "04-23850949",
-        desc: "已絕育並植入晶片，如有人目擊或協助安置，請立即聯繫園區。"
-      }
-    ],
-    other: []
-  },
-
-  // 照片跑馬燈展示（園區毛孩寫真）
-  photoGallery: [
-    { img: "./assets/news-shelter.jpg", caption: "陽光下的園區草地日常" },
-    { img: "./assets/dog-xiaoju.jpg", caption: "小橘 · 喜歡微笑的陽光女孩" },
-    { img: "./assets/cat-nangua.jpg", caption: "南瓜 · 午後暖陽小憩" },
-    { img: "./assets/dog-heidou.jpg", caption: "黑豆 · 快樂奔跑時光" },
-    { img: "./assets/cat-naiyou.jpg", caption: "奶油 · 溫柔陪伴日常" },
-    { img: "./assets/dog-ake.jpg", caption: "阿可 · 期待遇見新家人" },
-    { img: "./assets/cat-zhima.jpg", caption: "芝麻 · 好奇探頭看世界" },
-    { img: "./assets/dog-doujiang.jpg", caption: "豆漿 · 草原上的溫柔笑容" }
+  // 走失協尋專區（犬貓混排、不分頁籤 — 示意資料）
+  lostPets: [
+    {
+      id: "lost-d1",
+      species: "犬",
+      name: "旺來",
+      area: "南屯區・文心森林公園",
+      date: "2026-12-21",
+      feature: "黃色米克斯・配戴藍色項圈",
+      status: "協尋中",
+      border: "orange",
+      img: "./assets/dog-xiaoju.jpg",
+      code: "示意協尋 L-D018",
+      phone: "04-23850949",
+      desc: "於南屯區文心森林公園附近走失，個性親人怕鞭炮聲。如有發現請聯繫南屯園區協助掃描晶片。"
+    },
+    {
+      id: "lost-c1",
+      species: "貓",
+      name: "橘子醬",
+      area: "西區・市民廣場附近",
+      date: "2026-12-22",
+      feature: "橘白虎斑・右耳小缺角",
+      status: "協尋中",
+      border: "yellow",
+      img: "./assets/cat-nangua.jpg",
+      code: "示意協尋 L-C024",
+      phone: "04-23850949",
+      desc: "室內貓外出就醫途中受驚跑走，習慣躲藏於車輛底部或矮樹叢，發現請輕聲呼喚並聯繫。"
+    },
+    {
+      id: "lost-d2",
+      species: "犬",
+      name: "墨墨",
+      area: "西屯區・逢甲公園",
+      date: "2026-12-19",
+      feature: "全黑中型犬・胸前小白毛",
+      status: "協尋中",
+      border: "green",
+      img: "./assets/dog-heidou.jpg",
+      code: "示意協尋 L-D015",
+      phone: "04-23850949",
+      desc: "已植入晶片，晚間散步時受驚嚇掙脫牽繩，若發現請協助安撫並致電通報。"
+    },
+    {
+      id: "lost-c2",
+      species: "貓",
+      name: "球球",
+      area: "南區・興大園道",
+      date: "2026-12-18",
+      feature: "銀虎斑・綠眼小臉",
+      status: "已拾獲待認領",
+      border: "orange",
+      img: "./assets/cat-mimi.jpg",
+      code: "示意收容 NT-F089",
+      phone: "04-23850949",
+      desc: "目前於南屯園區照護中，請原飼主攜帶身分證件及相關照片或晶片證明辦理領回。"
+    },
+    {
+      id: "lost-d3",
+      species: "犬",
+      name: "小花",
+      area: "后里區・泰安鐵道周邊",
+      date: "2026-12-17",
+      feature: "白底棕斑・垂耳溫馴",
+      status: "已拾獲待認領",
+      border: "green",
+      img: "./assets/dog-ake.jpg",
+      code: "示意收容 HL-F042",
+      phone: "04-25588024",
+      desc: "熱心市民於后里區拾獲送交園區暫置照護中，請飼主攜帶身分證正本至后里園區確認認領。"
+    },
+    {
+      id: "lost-c3",
+      species: "貓",
+      name: "泡芙",
+      area: "太平區・坪林森林公園",
+      date: "2026-12-15",
+      feature: "奶油色長毛・個性害羞",
+      status: "協尋中",
+      border: "yellow",
+      img: "./assets/cat-naiyou.jpg",
+      code: "示意協尋 L-C017",
+      phone: "04-23850949",
+      desc: "膽小怕生，建議勿大聲追逐，可先拍照記錄地點與時間並聯繫飼主或動物之家。"
+    },
+    {
+      id: "lost-d4",
+      species: "犬",
+      name: "奶茶",
+      area: "北屯區・中央公園",
+      date: "2026-12-14",
+      feature: "奶油色中小型犬・捲尾",
+      status: "協尋中",
+      border: "orange",
+      img: "./assets/dog-doujiang.jpg",
+      code: "示意協尋 L-D009",
+      phone: "04-23850949",
+      desc: "非常溫柔親人，聽到自己名字會有反應。發現者請洽臺中市動物之家或撥打 1999。"
+    },
+    {
+      id: "lost-c4",
+      species: "貓",
+      name: "湯圓",
+      area: "大里區・纖維工藝館旁",
+      date: "2026-12-12",
+      feature: "三花母貓・粉紅鼻頭",
+      status: "協尋中",
+      border: "green",
+      img: "./assets/cat-zhima.jpg",
+      code: "示意協尋 L-C011",
+      phone: "04-23850949",
+      desc: "已絕育並植入晶片，如有人目擊或協助安置，請立即聯繫園區。"
+    }
   ],
 
   // 熱門搜尋關鍵字
