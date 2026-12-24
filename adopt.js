@@ -28,6 +28,8 @@
   const rehomeResetBtn = document.getElementById("rehomeResetBtn");
   const rehomeHelper = document.getElementById("rehomeHelper");
 
+  let lastFocusedEl = null;
+
   const esc = (s) =>
     String(s)
       .replaceAll("&", "&amp;")
@@ -70,6 +72,31 @@
     }
   }
 
+  function closeAllDesktopDropdowns() {
+    desktopNav.querySelectorAll(".nav-item").forEach((it) => {
+      it.classList.remove("is-open");
+      it.classList.add("is-dismissed");
+      const trig = it.querySelector(".nav-link[aria-expanded]");
+      if (trig) trig.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function trapFocus(container, e) {
+    if (e.key !== "Tab") return;
+    const focusables = [...container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex="0"]')]
+      .filter((el) => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   /* ---------------------------------------------------------
      1. Header Navigation (Identical to Homepage!)
      --------------------------------------------------------- */
@@ -87,10 +114,30 @@
       btn.type = "button";
       btn.className = `nav-link ${isAdoptGroup ? "is-active" : ""}`;
       btn.innerHTML = hasChildren
-        ? `<span>${esc(item.label)}</span><span style="font-size:11px;opacity:.7">▾</span>`
+        ? `<span>${esc(item.label)}</span><span style="font-size:11px;opacity:.75" aria-hidden="true">▾</span>`
         : `<span>${esc(item.label)}</span>`;
 
-      if (!hasChildren) {
+      if (hasChildren) {
+        btn.setAttribute("aria-haspopup", "menu");
+        btn.setAttribute("aria-expanded", "false");
+        btn.addEventListener("click", () => {
+          const willOpen = !wrap.classList.contains("is-open");
+          closeAllDesktopDropdowns();
+          wrap.classList.remove("is-dismissed");
+          if (willOpen) {
+            wrap.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+        wrap.addEventListener("mouseenter", () => {
+          wrap.classList.remove("is-dismissed");
+          btn.setAttribute("aria-expanded", "true");
+        });
+        wrap.addEventListener("mouseleave", () => {
+          wrap.classList.remove("is-open");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      } else {
         btn.addEventListener("click", () => runAction(item.action, item.target || item.key));
       }
       wrap.appendChild(btn);
@@ -103,8 +150,12 @@
           const sBtn = document.createElement("button");
           sBtn.type = "button";
           sBtn.className = "nav-drop-btn";
-          sBtn.innerHTML = `<span>${esc(sub.label)}</span><span style="opacity:.45">›</span>`;
-          sBtn.addEventListener("click", () => runAction(sub.action, sub.target || sub.key));
+          sBtn.setAttribute("role", "menuitem");
+          sBtn.innerHTML = `<span>${esc(sub.label)}</span><span style="opacity:.55" aria-hidden="true">›</span>`;
+          sBtn.addEventListener("click", () => {
+            closeAllDesktopDropdowns();
+            runAction(sub.action, sub.target || sub.key);
+          });
           drop.appendChild(sBtn);
         });
         wrap.appendChild(drop);
@@ -158,14 +209,23 @@
      2. Unified Modal & Search / Sitemap
      --------------------------------------------------------- */
   function showModal(html) {
+    if (!modalBackdrop.classList.contains("is-open")) {
+      lastFocusedEl = document.activeElement;
+    }
     modalContent.innerHTML = html;
     modalBackdrop.classList.add("is-open");
     modalBackdrop.setAttribute("aria-hidden", "false");
+    setTimeout(() => modalCloseBtn.focus(), 40);
   }
 
-  function closeModal() {
+  function closeModal(restoreFocus = true) {
+    if (!modalBackdrop.classList.contains("is-open")) return;
     modalBackdrop.classList.remove("is-open");
     modalBackdrop.setAttribute("aria-hidden", "true");
+    if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   function openInfoModal(m) {
@@ -192,7 +252,8 @@
   }
 
   function openSitemapModal() {
-    closeModal();
+    lastFocusedEl = document.activeElement;
+    closeModal(false);
     closeMobileMenu();
     sitemapPageBody.innerHTML = `
       <h2 class="sm-section-title" id="sitemapPageTitle">無障礙導覽說明</h2>
@@ -274,8 +335,13 @@
   }
 
   function closeSitemapPage() {
+    if (!sitemapPageOverlay.classList.contains("is-open")) return;
     sitemapPageOverlay.classList.remove("is-open");
     sitemapPageOverlay.setAttribute("aria-hidden", "true");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   function buildSearchIndex() {
@@ -316,7 +382,7 @@
       <div class="search-chips">
         ${(D.searchSuggestions || []).map((kw) => `<button type="button" class="search-chip" data-kw="${esc(kw)}">${esc(kw)}</button>`).join("")}
       </div>
-      <div id="searchCount" style="font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:8px"></div>
+      <div id="searchCount" aria-live="polite" style="font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:8px"></div>
       <div class="search-results" id="searchResults"></div>
     `);
 
@@ -401,6 +467,13 @@
       closeModal();
       closeSitemapPage();
       closeMobileMenu();
+      closeAllDesktopDropdowns();
+      return;
+    }
+    if (modalBackdrop.classList.contains("is-open")) {
+      trapFocus(modalBackdrop, e);
+    } else if (sitemapPageOverlay.classList.contains("is-open")) {
+      trapFocus(sitemapPageOverlay, e);
     }
   });
 

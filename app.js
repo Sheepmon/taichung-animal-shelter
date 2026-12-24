@@ -14,6 +14,7 @@
   const mobileAccordion = document.getElementById("mobileAccordion");
   const mobileAccordionList = document.getElementById("mobileAccordionList");
   const marqueeTrack = document.getElementById("marqueeTrack");
+  const marqueeBar = document.getElementById("marqueeBar");
   const marqueeMoreBtn = document.getElementById("marqueeMoreBtn");
   const servicesGrid = document.getElementById("servicesGrid");
   const petGrid = document.getElementById("petGrid");
@@ -63,6 +64,8 @@
   let lostTimer = null;
   let petTimer = null;
 
+  let lastFocusedEl = null;
+
   const esc = (s) =>
     String(s)
       .replaceAll("&", "&amp;")
@@ -103,6 +106,31 @@
     }
   }
 
+  function closeAllDesktopDropdowns() {
+    desktopNav.querySelectorAll(".nav-item").forEach((it) => {
+      it.classList.remove("is-open");
+      it.classList.add("is-dismissed");
+      const trig = it.querySelector(".nav-link[aria-expanded]");
+      if (trig) trig.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function trapFocus(container, e) {
+    if (e.key !== "Tab") return;
+    const focusables = [...container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex="0"]')]
+      .filter((el) => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   /* ---------------------------------------------------------
      1. Desktop Nav + Mobile Accordion Hamburger Menu
      --------------------------------------------------------- */
@@ -120,10 +148,30 @@
       btn.type = "button";
       btn.className = `nav-link ${idx === 0 ? "is-active" : ""}`;
       btn.innerHTML = hasChildren
-        ? `<span>${esc(item.label)}</span><span style="font-size:11px;opacity:.7">▾</span>`
+        ? `<span>${esc(item.label)}</span><span style="font-size:11px;opacity:.75" aria-hidden="true">▾</span>`
         : `<span>${esc(item.label)}</span>`;
 
-      if (!hasChildren) {
+      if (hasChildren) {
+        btn.setAttribute("aria-haspopup", "menu");
+        btn.setAttribute("aria-expanded", "false");
+        btn.addEventListener("click", () => {
+          const willOpen = !wrap.classList.contains("is-open");
+          closeAllDesktopDropdowns();
+          wrap.classList.remove("is-dismissed");
+          if (willOpen) {
+            wrap.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+        wrap.addEventListener("mouseenter", () => {
+          wrap.classList.remove("is-dismissed");
+          btn.setAttribute("aria-expanded", "true");
+        });
+        wrap.addEventListener("mouseleave", () => {
+          wrap.classList.remove("is-open");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      } else {
         btn.addEventListener("click", () => {
           desktopNav.querySelectorAll(".nav-link").forEach((n) => n.classList.remove("is-active"));
           btn.classList.add("is-active");
@@ -140,8 +188,12 @@
           const sBtn = document.createElement("button");
           sBtn.type = "button";
           sBtn.className = "nav-drop-btn";
-          sBtn.innerHTML = `<span>${esc(sub.label)}</span><span style="opacity:.45">›</span>`;
-          sBtn.addEventListener("click", () => runAction(sub.action, sub.target || sub.key));
+          sBtn.setAttribute("role", "menuitem");
+          sBtn.innerHTML = `<span>${esc(sub.label)}</span><span style="opacity:.55" aria-hidden="true">›</span>`;
+          sBtn.addEventListener("click", () => {
+            closeAllDesktopDropdowns();
+            runAction(sub.action, sub.target || sub.key);
+          });
           drop.appendChild(sBtn);
         });
         wrap.appendChild(drop);
@@ -223,9 +275,8 @@
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = `hero-dot ${i === heroIdx ? "is-active" : ""}`;
-      dot.setAttribute("role", "tab");
-      dot.setAttribute("aria-selected", String(i === heroIdx));
-      dot.setAttribute("aria-label", sl.title);
+      dot.setAttribute("aria-current", i === heroIdx ? "true" : "false");
+      dot.setAttribute("aria-label", `切換至橫幅 ${i + 1}：${sl.title}`);
       dot.addEventListener("click", () => renderHeroSlide(i));
       heroDots.appendChild(dot);
     });
@@ -242,12 +293,23 @@
      2b. Marquee Announcement Banner (duplicated track for seamless loop)
      --------------------------------------------------------- */
   function renderMarquee() {
-    const items = [...D.marqueeItems, ...D.marqueeItems];
     marqueeTrack.innerHTML = "";
-    items.forEach((ann) => {
+    // First copy: accessible & focusable
+    D.marqueeItems.forEach((ann) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "marquee-item";
+      btn.innerHTML = `<span class="marquee-dot" aria-hidden="true"></span><span>${esc(ann.text)}</span>`;
+      btn.addEventListener("click", () => openAnnouncementModal(ann));
+      marqueeTrack.appendChild(btn);
+    });
+    // Visual loop clone: hidden from screen readers & tab order (WCAG 2.4.3 / 4.1.2)
+    D.marqueeItems.forEach((ann) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "marquee-item";
+      btn.setAttribute("aria-hidden", "true");
+      btn.setAttribute("tabindex", "-1");
       btn.innerHTML = `<span class="marquee-dot" aria-hidden="true"></span><span>${esc(ann.text)}</span>`;
       btn.addEventListener("click", () => openAnnouncementModal(ann));
       marqueeTrack.appendChild(btn);
@@ -385,15 +447,26 @@
     }
   });
 
-  document.querySelectorAll("[data-pet-tab]").forEach((tab) => {
+  const petTabButtons = [...document.querySelectorAll("[data-pet-tab]")];
+  petTabButtons.forEach((tab, idx) => {
+    tab.setAttribute("aria-controls", "petCarouselWrap");
+    tab.setAttribute("tabindex", tab.classList.contains("is-active") ? "0" : "-1");
     tab.addEventListener("click", () => {
-      document.querySelectorAll("[data-pet-tab]").forEach((t) => {
+      petTabButtons.forEach((t) => {
         const active = t === tab;
         t.classList.toggle("is-active", active);
         t.setAttribute("aria-selected", String(active));
+        t.setAttribute("tabindex", active ? "0" : "-1");
       });
       currentPetTab = tab.dataset.petTab;
       renderPets(currentPetTab);
+    });
+    tab.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const nextIdx = (idx + (e.key === "ArrowRight" ? 1 : -1) + petTabButtons.length) % petTabButtons.length;
+      petTabButtons[nextIdx].click();
+      petTabButtons[nextIdx].focus();
     });
   });
 
@@ -540,6 +613,7 @@
     autoPlayEnabled = !autoPlayEnabled;
     autoPlayToggleBtn.setAttribute("aria-pressed", String(!autoPlayEnabled));
     autoPlayToggleBtn.textContent = autoPlayEnabled ? "⏸ 輪播" : "▶ 輪播";
+    if (marqueeBar) marqueeBar.classList.toggle("is-paused", !autoPlayEnabled);
     if (autoPlayEnabled) restartAutoTimers();
     else stopAutoTimers();
   });
@@ -548,7 +622,8 @@
      4d. 網站導覽獨立頁面（參考政府網站 圖三格式）& 全站關鍵字搜尋
      --------------------------------------------------------- */
   function openSitemapModal() {
-    closeModal();
+    lastFocusedEl = document.activeElement;
+    closeModal(false);
     closeMobileMenu();
     sitemapPageBody.innerHTML = `
       <h2 class="sm-section-title" id="sitemapPageTitle">無障礙導覽說明</h2>
@@ -632,8 +707,13 @@
   }
 
   function closeSitemapPage() {
+    if (!sitemapPageOverlay.classList.contains("is-open")) return;
     sitemapPageOverlay.classList.remove("is-open");
     sitemapPageOverlay.setAttribute("aria-hidden", "true");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   sitemapBackBtn.addEventListener("click", closeSitemapPage);
@@ -672,7 +752,7 @@
       <div class="search-chips">
         ${(D.searchSuggestions || []).map((kw) => `<button type="button" class="search-chip" data-kw="${esc(kw)}">${esc(kw)}</button>`).join("")}
       </div>
-      <div id="searchCount" style="font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:8px"></div>
+      <div id="searchCount" aria-live="polite" style="font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:8px"></div>
       <div class="search-results" id="searchResults"></div>
     `);
 
@@ -771,14 +851,23 @@
      6. Unified Modals
      --------------------------------------------------------- */
   function showModal(html) {
+    if (!modalBackdrop.classList.contains("is-open")) {
+      lastFocusedEl = document.activeElement;
+    }
     modalContent.innerHTML = html;
     modalBackdrop.classList.add("is-open");
     modalBackdrop.setAttribute("aria-hidden", "false");
+    setTimeout(() => modalCloseBtn.focus(), 40);
   }
 
-  function closeModal() {
+  function closeModal(restoreFocus = true) {
+    if (!modalBackdrop.classList.contains("is-open")) return;
     modalBackdrop.classList.remove("is-open");
     modalBackdrop.setAttribute("aria-hidden", "true");
+    if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   function openInfoModal(m) {
@@ -856,6 +945,13 @@
       closeModal();
       closeSitemapPage();
       closeMobileMenu();
+      closeAllDesktopDropdowns();
+      return;
+    }
+    if (modalBackdrop.classList.contains("is-open")) {
+      trapFocus(modalBackdrop, e);
+    } else if (sitemapPageOverlay.classList.contains("is-open")) {
+      trapFocus(sitemapPageOverlay, e);
     }
   });
 

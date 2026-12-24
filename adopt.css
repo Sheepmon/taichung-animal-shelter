@@ -36,14 +36,27 @@ body.is-high-contrast .adopt-main {
 }
 
 body.is-high-contrast .choice-card,
-body.is-high-contrast .back-home-pill {
+body.is-high-contrast .back-home-pill,
+body.is-high-contrast .adopt-note-strip,
+body.is-high-contrast .rehome-options-layer {
   background: #1d1d1d !important;
   border-color: #ffd83d !important;
   color: #ffffff !important;
 }
 
-body.is-high-contrast .adopt-title {
+body.is-high-contrast .adopt-title,
+body.is-high-contrast .adopt-breadcrumb a,
+body.is-high-contrast .adopt-breadcrumb strong,
+body.is-high-contrast .card-helper,
+body.is-high-contrast .adopt-subtitle {
   color: #ffe055 !important;
+}
+
+body.is-high-contrast .card-cta-btn,
+body.is-high-contrast .sub-action-btn,
+body.is-high-contrast .adopt-note-dot {
+  background: #ffd83d !important;
+  color: #111111 !important;
 }
 
 /* Subtle decorative blobs & paws inspired by 圖三 */
@@ -274,11 +287,13 @@ body.is-high-contrast .adopt-title {
 }
 
 .sub-action-btn.is-green {
-  background: linear-gradient(180deg, #79B444, #5D922E);
+  background: linear-gradient(180deg, #94CC56, #6EA83B);
+  color: #1B3309;
 }
 
 .sub-action-btn.is-orange {
-  background: linear-gradient(180deg, #FA8B3C, #E26916);
+  background: linear-gradient(180deg, #FFA25B, #F57C28);
+  color: #3B1E06;
 }
 
 .rehome-reset-btn {
@@ -323,13 +338,15 @@ body.is-high-contrast .adopt-title {
 }
 
 .card-cta-btn.is-green {
-  background: linear-gradient(180deg, #79B444, #5D922E);
-  box-shadow: 0 10px 22px rgba(93, 146, 46, 0.28);
+  background: linear-gradient(180deg, #94CC56, #6EA83B);
+  color: #1B3309;
+  box-shadow: 0 10px 22px rgba(93, 146, 46, 0.24);
 }
 
 .card-cta-btn.is-orange {
-  background: linear-gradient(180deg, #FA8B3C, #E26916);
-  box-shadow: 0 10px 22px rgba(226, 105, 22, 0.28);
+  background: linear-gradient(180deg, #FFA25B, #F57C28);
+  color: #3B1E06;
+  box-shadow: 0 10px 22px rgba(226, 105, 22, 0.24);
 }
 
 .cta-arrow {
@@ -370,8 +387,8 @@ body.is-high-contrast .adopt-title {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--assist-green);
-  color: #FFFFFF;
+  background: #8BC34A;
+  color: #182D08;
   display: grid;
   place-items: center;
   font-size: 13px;
