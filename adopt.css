@@ -228,7 +228,8 @@ body.is-high-contrast .adopt-note-dot {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center 28%;
   transition: opacity 280ms var(--ease), transform 300ms var(--ease);
 }
 
@@ -347,16 +348,6 @@ body.is-high-contrast .adopt-note-dot {
   background: linear-gradient(180deg, #FFA25B, #F57C28);
   color: #3B1E06;
   box-shadow: 0 10px 22px rgba(226, 105, 22, 0.24);
-}
-
-.cta-arrow {
-  display: inline-block;
-  font-size: 22px;
-  transition: transform 240ms var(--ease);
-}
-
-.choice-card.is-revealed .cta-arrow {
-  transform: rotate(180deg);
 }
 
 .card-helper {

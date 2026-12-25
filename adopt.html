@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <!-- 共用首頁樣式（導覽列、無障礙工具列、頁尾、彈窗、網站導覽完全一致） -->
-  <link rel="stylesheet" href="./styles.css?v=20261225-1" />
+  <link rel="stylesheet" href="./styles.css?v=20261225-2" />
   <!-- 領養與送養專頁內容樣式（圖三色票） -->
-  <link rel="stylesheet" href="./adopt.css?v=20261225-1" />
+  <link rel="stylesheet" href="./adopt.css?v=20261225-2" />
 </head>
 <body class="mode-desktop">
   <!-- Studio Preview Bar (identical to homepage!) -->
@@ -123,7 +123,7 @@
                 <!-- Card 1: 我要認養 -->
                 <article class="choice-card">
                   <div class="card-stage is-adopt">
-                    <img class="card-illu" src="./assets/adopt-illu-adopt.svg" alt="開心的微笑狗狗與虎斑貓插畫" />
+                    <img class="card-illu" src="./assets/adopt-photo-adopt.jpg?v=20261225-2" alt="微笑的金褐色米克斯犬與虎斑貓並肩坐著的棚拍照片" />
                   </div>
                   <a
                     class="card-cta-btn is-green"
@@ -140,7 +140,7 @@
                 <!-- Card 2: 無法續養協助 (Click toggles illustration -> 2 buttons per 圖四!) -->
                 <article class="choice-card" id="rehomeCard">
                   <div class="card-stage is-rehome">
-                    <img class="card-illu" id="rehomeIllu" src="./assets/adopt-illu-rehome.svg" alt="狗狗與貓咪仰望溫暖愛心小屋插畫" />
+                    <img class="card-illu" id="rehomeIllu" src="./assets/adopt-photo-rehome.jpg?v=20261225-2" alt="棕色白胸犬與灰白貓依偎在米白毛毯上的溫柔棚拍照片" />
                     <div class="rehome-options-layer" id="rehomeOptionsLayer" aria-hidden="true">
                       <a
                         class="sub-action-btn is-green"
@@ -160,7 +160,7 @@
                       >
                         <span>申請不擬續養</span>
                       </a>
-                      <button type="button" class="rehome-reset-btn" id="rehomeResetBtn" tabindex="-1">↺ 返回圖示</button>
+                      <button type="button" class="rehome-reset-btn" id="rehomeResetBtn" tabindex="-1">↺ 返回照片</button>
                     </div>
                   </div>
                   <button
@@ -171,7 +171,6 @@
                     aria-controls="rehomeOptionsLayer"
                   >
                     <span>無法續養協助</span>
-                    <span class="cta-arrow" aria-hidden="true">⌄</span>
                   </button>
                   <p class="card-helper" id="rehomeHelper" aria-live="polite">點擊後展開「刊登送養」與「申請不擬續養」兩項服務入口。</p>
                 </article>
