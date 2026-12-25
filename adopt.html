@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <!-- 共用首頁樣式（導覽列、無障礙工具列、頁尾、彈窗、網站導覽完全一致） -->
-  <link rel="stylesheet" href="./styles.css?v=20261225-3" />
+  <link rel="stylesheet" href="./styles.css?v=20261225-4" />
   <!-- 領養與送養專頁內容樣式（圖三色票） -->
-  <link rel="stylesheet" href="./adopt.css?v=20261225-3" />
+  <link rel="stylesheet" href="./adopt.css?v=20261225-4" />
 </head>
 <body class="mode-desktop">
   <!-- Studio Preview Bar (identical to homepage!) -->
@@ -123,7 +123,7 @@
                 <!-- Card 1: 我要認養 -->
                 <article class="choice-card">
                   <div class="card-stage is-adopt">
-                    <img class="card-illu" src="./assets/adopt-photo-adopt.jpg?v=20261225-3" alt="黃褐色米克斯犬在樹蔭灑落的公園草地上開心散步探索的自然紀錄照片" />
+                    <img class="card-illu" src="./assets/adopt-photo-adopt.jpg?v=20261225-4" alt="黃褐色米克斯犬在樹蔭灑落的公園草地上開心散步探索的自然紀錄照片" />
                   </div>
                   <a
                     class="card-cta-btn is-green"
@@ -137,48 +137,20 @@
                   <p class="card-helper">點擊後將於新分頁開啟臺中市動物之家原官方認養頁面。</p>
                 </article>
 
-                <!-- Card 2: 無法續養協助 (Click toggles illustration -> 2 buttons per 圖四!) -->
-                <article class="choice-card" id="rehomeCard">
+                <!-- Card 2: 無法續養協助 (direct link to dedicated rehome.html, same form as 我要認養!) -->
+                <article class="choice-card">
                   <div class="card-stage is-rehome">
-                    <img class="card-illu" id="rehomeIllu" src="./assets/adopt-photo-rehome.jpg?v=20261225-3" alt="灰白貓在陽光灑落的木造門廊階梯上休息，旁有溫暖輕撫的手的自然紀錄照片" />
-                    <div class="rehome-options-layer" id="rehomeOptionsLayer" aria-hidden="true">
-                      <a
-                        class="sub-action-btn is-green"
-                        href="https://www.animal.taichung.gov.tw/1521490/Lpsimplelist"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        tabindex="-1"
-                      >
-                        <span>刊登送養</span>
-                      </a>
-                      <a
-                        class="sub-action-btn is-orange"
-                        href="https://www.animal.taichung.gov.tw/1521490/Lpsimplelist"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        tabindex="-1"
-                      >
-                        <span>申請不擬續養</span>
-                      </a>
-                      <button type="button" class="rehome-reset-btn" id="rehomeResetBtn" tabindex="-1">↺ 返回照片</button>
-                    </div>
+                    <img class="card-illu" src="./assets/adopt-photo-rehome.jpg?v=20261225-4" alt="灰白貓在陽光灑落的木造門廊階梯上休息，旁有溫暖輕撫的手的自然紀錄照片" />
                   </div>
-                  <button
-                    type="button"
+                  <a
                     class="card-cta-btn is-orange"
-                    id="rehomeToggleBtn"
-                    aria-expanded="false"
-                    aria-controls="rehomeOptionsLayer"
+                    href="./rehome.html"
+                    data-rehome-link
                   >
                     <span>無法續養協助</span>
-                  </button>
-                  <p class="card-helper" id="rehomeHelper" aria-live="polite">點擊後展開「刊登送養」與「申請不擬續養」兩項服務入口。</p>
+                  </a>
+                  <p class="card-helper">前往查看市民不擬續養前置作業、規費、辦理流程與表單下載。</p>
                 </article>
-              </div>
-
-              <div class="adopt-note-strip" role="note">
-                <span class="adopt-note-dot" aria-hidden="true">i</span>
-                <span>原型說明：「我要認養」、「刊登送養」與「申請不擬續養」目前均會另開新分頁前往臺中市動物之家原官方認養頁面（後續可再各自接上獨立子頁內容）。</span>
               </div>
             </div>
           </main>
@@ -249,7 +221,7 @@
     </div>
   </div>
 
-  <script src="./data.js?v=20261225-1"></script>
-  <script src="./adopt.js?v=20261225-1"></script>
+  <script src="./data.js?v=20261225-4"></script>
+  <script src="./adopt.js?v=20261225-4"></script>
 </body>
 </html>

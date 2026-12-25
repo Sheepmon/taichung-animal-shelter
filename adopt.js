@@ -21,12 +21,7 @@
   const contrastToggleBtn = document.getElementById("contrastToggleBtn");
   const deviceBtns = document.querySelectorAll("[data-device]");
   const homeLinks = document.querySelectorAll("[data-home-link]");
-
-  const rehomeCard = document.getElementById("rehomeCard");
-  const rehomeToggleBtn = document.getElementById("rehomeToggleBtn");
-  const rehomeOptionsLayer = document.getElementById("rehomeOptionsLayer");
-  const rehomeResetBtn = document.getElementById("rehomeResetBtn");
-  const rehomeHelper = document.getElementById("rehomeHelper");
+  const rehomeLinks = document.querySelectorAll("[data-rehome-link]");
 
   let lastFocusedEl = null;
 
@@ -49,6 +44,9 @@
     homeLinks.forEach((a) => {
       const hash = a.dataset.homeHash || "";
       a.setAttribute("href", homeUrl(hash));
+    });
+    rehomeLinks.forEach((a) => {
+      a.setAttribute("href", isMobileMode() ? "./rehome.html?mode=mobile" : "./rehome.html");
     });
   }
 
@@ -301,6 +299,7 @@
             <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="emergency">動物急難救助通報</button>
             <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="dog-report">遊蕩犬（捕犬）通報</button>
             <button type="button" class="sm-link-btn" data-sm-action="link" data-sm-target="./adopt.html">領養與送養服務專頁</button>
+            <button type="button" class="sm-link-btn" data-sm-action="link" data-sm-target="./rehome.html">無法續養協助專頁</button>
             <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-lost">寵物走失與拾獲</button>
             <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-visit">園區參觀與預約導覽</button>
             <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-remains">寵物遺體火化與植存</button>
@@ -424,35 +423,7 @@
   }
 
   /* ---------------------------------------------------------
-     3. 無法續養協助 Toggle (Illustration -> 2 Action Buttons)
-     --------------------------------------------------------- */
-  function setRehomeExpanded(expanded) {
-    rehomeCard.classList.toggle("is-revealed", expanded);
-    rehomeToggleBtn.setAttribute("aria-expanded", String(expanded));
-    rehomeOptionsLayer.setAttribute("aria-hidden", String(!expanded));
-    rehomeOptionsLayer.querySelectorAll("a, button").forEach((el) => {
-      el.setAttribute("tabindex", expanded ? "0" : "-1");
-    });
-    rehomeHelper.textContent = expanded
-      ? "點擊「刊登送養」或「申請不擬續養」將於新分頁前往原官網認養頁面。"
-      : "點擊後展開「刊登送養」與「申請不擬續養」兩項服務入口。";
-    if (expanded) {
-      const firstLink = rehomeOptionsLayer.querySelector("a");
-      if (firstLink) setTimeout(() => firstLink.focus(), 120);
-    }
-  }
-
-  rehomeToggleBtn.addEventListener("click", () => {
-    setRehomeExpanded(!rehomeCard.classList.contains("is-revealed"));
-  });
-
-  rehomeResetBtn.addEventListener("click", () => {
-    setRehomeExpanded(false);
-    rehomeToggleBtn.focus();
-  });
-
-  /* ---------------------------------------------------------
-     4. A11y Controls & Desktop/Mobile Preview Switcher
+     3. A11y Controls & Desktop/Mobile Preview Switcher
      --------------------------------------------------------- */
   openSitemapBtn.addEventListener("click", openSitemapModal);
   footerSitemapBtn.addEventListener("click", openSitemapModal);
