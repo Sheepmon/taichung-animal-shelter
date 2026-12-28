@@ -102,8 +102,7 @@
       const wrap = document.createElement("div");
       wrap.className = "nav-item";
       const hasChildren = Array.isArray(item.children) && item.children.length > 0;
-      const isCurrentGuide = document.body.dataset.page === "adopt-guide";
-      const isActive = isCurrentGuide ? item.label === "認養流程" : item.label === "動物認養";
+      const isActive = item.label === "領養與送養";
 
       const btn = document.createElement("button");
       btn.type = "button";

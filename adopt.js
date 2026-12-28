@@ -110,7 +110,7 @@
       const wrap = document.createElement("div");
       wrap.className = "nav-item";
       const hasChildren = Array.isArray(item.children) && item.children.length > 0;
-      const isAdoptGroup = item.label === "動物認養";
+      const isAdoptGroup = item.label === "領養與送養";
 
       const btn = document.createElement("button");
       btn.type = "button";

@@ -76,44 +76,40 @@ window.V2_DATA = {
     }
   ],
 
-  // 導覽選單（桌面下拉選單 + 手機漢堡手風琴選單共用）
+  // 導覽選單（桌面下拉選單 + 手機漢堡手風琴選單共用 — 方案一：5 大主題零重複）
   navItems: [
     { id: "home", label: "首頁", action: "scroll", target: "#top" },
     {
-      id: "services",
-      label: "民眾服務",
-      children: [
-        { label: "領養與送養", action: "link", target: "./adopt.html" },
-        { label: "寵物走失與拾獲", action: "modal", key: "service-lost" },
-        { label: "園區參觀與導覽", action: "modal", key: "service-visit" },
-        { label: "寵物遺體處理", action: "modal", key: "service-remains" }
-      ]
-    },
-    {
       id: "adoption",
-      label: "動物認養",
+      label: "領養與送養",
       children: [
         { label: "待認養犬貓總覽", action: "scroll", target: "#adoption-section" },
-        { label: "認領養前注意事項與流程", action: "link", target: "./adopt-guide.html" },
-        { label: "GO幸福送養專車服務", action: "modal", key: "go-happy" },
-        { label: "「益起認養吧」計畫", action: "modal", key: "adopt-together" },
-        { label: "市民不擬續養與送養佈告欄", action: "link", target: "./rehome.html" }
+        { label: "領養與送養入口", action: "link", target: "./adopt.html" },
+        { label: "認養流程與規則", action: "link", target: "./adopt-guide.html" },
+        { label: "無法續養協助", action: "link", target: "./rehome.html" },
+        { label: "GO幸福送養專車", action: "modal", key: "go-happy" },
+        { label: "「益起認養吧」計畫", action: "modal", key: "adopt-together" }
       ]
     },
-    { id: "lost-found", label: "走失協尋", action: "scroll", target: "#lost-section" },
-    { id: "process", label: "認養流程", action: "link", target: "./adopt-guide.html" },
-    { id: "news", label: "最新消息", action: "scroll", target: "#news-section" },
     {
-      id: "about",
-      label: "關於我們",
+      id: "lost-found",
+      label: "走失與拾獲",
       children: [
-        { label: "志工專區", action: "modal", key: "volunteer" },
-        { label: "雙園區介紹與交通", action: "modal", key: "service-visit" },
-        { label: "拾獲動物與收容公告", action: "modal", key: "service-lost" },
+        { label: "走失協尋專區", action: "scroll", target: "#lost-section" },
+        { label: "拾獲動物辦理與領回", action: "modal", key: "service-lost" }
+      ]
+    },
+    {
+      id: "services",
+      label: "園區與服務",
+      children: [
+        { label: "雙園區參觀與交通", action: "modal", key: "service-visit" },
         { label: "寵物遺體火化與植存", action: "modal", key: "service-remains" },
+        { label: "志工專區", action: "modal", key: "volunteer" },
         { label: "管理策略及動物福利指標", action: "modal", key: "welfare" }
       ]
-    }
+    },
+    { id: "news", label: "最新消息", action: "scroll", target: "#news-section" }
   ],
 
   // 民眾服務（桌機與手機皆呈現四顆圓形入口）
