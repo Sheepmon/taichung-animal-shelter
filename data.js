@@ -80,6 +80,16 @@ window.V2_DATA = {
   navItems: [
     { id: "home", label: "首頁", action: "scroll", target: "#top" },
     {
+      id: "services",
+      label: "民眾服務",
+      children: [
+        { label: "領養與送養", action: "link", target: "./adopt.html" },
+        { label: "寵物走失與拾獲", action: "modal", key: "service-lost" },
+        { label: "園區參觀與導覽", action: "modal", key: "service-visit" },
+        { label: "寵物遺體處理", action: "modal", key: "service-remains" }
+      ]
+    },
+    {
       id: "adoption",
       label: "動物認養",
       children: [

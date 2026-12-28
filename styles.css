@@ -1187,7 +1187,7 @@ body.mode-mobile .site-header {
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .nav-item {
@@ -1198,8 +1198,8 @@ body.mode-mobile .site-header {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 10px 14px;
-  font-size: 15px;
+  padding: 10px 11px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--ink);
   border-radius: 10px;
@@ -1955,6 +1955,20 @@ body.mode-mobile .mobile-accordion.is-open {
 /* =========================================================
    5. 民眾服務 (4 Pastel Circular Quick Entries)
    ========================================================= */
+
+/* Main section flow:
+   - Desktop: hide #services-section (moved to top nav) and promote #adoption-section right under Hero
+   - Mobile: keep #services-section 4 circles under Hero (overrides below) */
+#main-content {
+  display: flex;
+  flex-direction: column;
+}
+
+#heroSection { order: 0; }
+#services-section { display: none; order: 1; }
+#adoption-section { order: 1; padding-top: 30px; }
+#lost-section { order: 2; }
+#news-section { order: 3; }
 
 .services-section {
   background: linear-gradient(180deg, #fff9ec 0%, var(--cream-100) 100%);
@@ -2764,7 +2778,6 @@ body.mode-mobile .news-chevron {
 body.mode-mobile .hamburger-btn,
 body.mode-mobile .mobile-accordion,
 body.mode-mobile .heading-badge-icon,
-body.mode-mobile .hero-ribbon,
 body.mode-mobile .hero-cta-paw,
 body.mode-mobile .cta-text-mobile,
 body.mode-mobile .pet-status-pill,
@@ -2773,6 +2786,17 @@ body.mode-mobile .carousel-dots,
 body.mode-mobile .process-duo-illu {
   display: flex;
 }
+
+/* Remove yellow announcement ribbon inside mobile Hero (per user request 圖一) */
+body.mode-mobile .hero-ribbon {
+  display: none !important;
+}
+
+/* Mobile section order keeps 民眾服務 4 circles visible right under Hero */
+body.mode-mobile #services-section { display: block; order: 1; }
+body.mode-mobile #lost-section { order: 2; }
+body.mode-mobile #adoption-section { order: 3; }
+body.mode-mobile #news-section { order: 4; }
 
 body.mode-mobile .mobile-accordion {
   display: block;
@@ -2903,7 +2927,7 @@ body.mode-mobile .hero-cta {
 }
 
 body.mode-mobile .hero-center {
-  padding-bottom: 14px;
+  padding-bottom: 34px;
 }
 
 body.mode-mobile .hero-paw-1,
@@ -3123,12 +3147,17 @@ body.mode-mobile .modal-cards {
   .pet-card-paw, .pet-info-desktop, .section-paw-l, .section-paw-r, .news-summary, .news-chevron {
     display: none;
   }
-  .hamburger-btn, .heading-badge-icon, .hero-ribbon, .hero-cta-paw, .cta-text-mobile,
+  .hamburger-btn, .heading-badge-icon, .hero-cta-paw, .cta-text-mobile,
   .pet-meta-mobile, .carousel-dots, .process-duo-illu {
     display: flex;
   }
   .mobile-accordion, .pet-status-pill, .process-duo-illu { display: block; }
-  .hero-ribbon { display: inline-block; }
+  .hero-ribbon { display: none !important; }
+  #services-section { display: block; order: 1; }
+  #lost-section { order: 2; }
+  #adoption-section { order: 3; }
+  #news-section { order: 4; }
+  .hero-center { padding-bottom: 34px; }
   .container { padding: 0 16px; }
   .header-inner { height: 58px; }
   .brand-logo { width: 34px; height: 34px; }
