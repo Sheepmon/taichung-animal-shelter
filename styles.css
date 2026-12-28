@@ -3008,6 +3008,19 @@ body.mode-mobile .pet-meta-mobile span {
   color: var(--ink-soft);
 }
 
+/* Remove pill background on mobile species label so it stays clean inline text */
+body.mode-mobile .pet-meta-mobile .species-tag,
+body.mode-mobile .pet-meta-mobile .species-tag.is-cat {
+  display: inline;
+  background: transparent;
+  color: #545e50;
+  padding: 0;
+  border-radius: 0;
+  margin-left: 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
 body.mode-mobile .process-box {
   background: var(--green-100);
   border-radius: 20px;
@@ -3144,6 +3157,16 @@ body.mode-mobile .modal-cards {
   .pet-grid { display: flex; overflow-x: auto; gap: 10px; scroll-snap-type: x mandatory; }
   .pet-card { flex: 0 0 144px; flex-direction: column; align-items: stretch; padding: 7px; }
   .pet-thumb-wrap { width: 100%; height: 100px; }
+  .pet-meta-mobile .species-tag, .pet-meta-mobile .species-tag.is-cat {
+    display: inline;
+    background: transparent;
+    color: #545e50;
+    padding: 0;
+    border-radius: 0;
+    margin-left: 5px;
+    font-size: 11px;
+    font-weight: 700;
+  }
   .process-box { background: var(--green-100); border-radius: 20px; padding: 16px 10px 14px; margin-top: 6px; }
   .process-pill { flex-direction: column; background: transparent !important; box-shadow: none; font-size: 10.5px; padding: 6px; }
   .step-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--cream-50); border: 1.5px solid #d2e0b4; }

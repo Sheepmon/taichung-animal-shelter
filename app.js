@@ -488,7 +488,7 @@
       const card = document.createElement("button");
       card.type = "button";
       card.className = `pet-card border-${esc(pet.border)}`;
-      const isFound = pet.status.includes("已拾獲");
+      const isFound = pet.status.includes("拾獲");
       const isCat = pet.species === "貓";
       card.innerHTML = `
         <span class="pet-thumb-wrap">
@@ -552,7 +552,7 @@
   lostNextBtn.addEventListener("click", () => { advanceLost(1); restartAutoTimers(); });
 
   function openLostModal(pet) {
-    const isFound = pet.status.includes("已拾獲");
+    const isFound = pet.status.includes("拾獲");
     showModal(`
       <img class="modal-hero-img" src="${esc(pet.img)}" alt="${esc(pet.name)}" />
       <span class="modal-badge ${isFound ? "" : "is-orange"}">${esc(pet.species)} · ${esc(pet.status)} · ${esc(pet.date)}</span>
