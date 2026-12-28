@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261225-4" />
-  <link rel="stylesheet" href="./rehome.css?v=20261225-4" />
+  <link rel="stylesheet" href="./styles.css?v=20261228-1" />
+  <link rel="stylesheet" href="./rehome.css?v=20261228-1" />
 </head>
 <body class="mode-desktop">
   <!-- Studio Preview Bar (identical to homepage!) -->
@@ -40,7 +40,27 @@
         <div class="site-root" id="top">
           <a href="#main-content" class="skip-link">跳到主要內容區塊</a>
 
-          <!-- 0. Accessibility & Utility Strip (identical to homepage!) -->
+          <!-- 1. Top Header Navigation (identical to homepage!) -->
+          <header class="site-header" id="siteHeader">
+            <div class="container header-inner">
+              <a class="brand-link" href="./index.html" data-home-link aria-label="返回臺中動物之家首頁">
+                <img class="brand-logo" src="./assets/logo-header.png" alt="臺中市動物之家官方 LOGO" />
+                <div class="brand-text">
+                  <span class="brand-title">臺中動物之家</span>
+                  <span class="brand-sub">Taichung Animal Shelter</span>
+                </div>
+              </a>
+              <nav class="desktop-nav" id="desktopNav" aria-label="主導覽列"></nav>
+              <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileAccordion">
+                <span></span><span></span><span></span>
+              </button>
+            </div>
+            <div class="mobile-accordion" id="mobileAccordion" aria-hidden="true">
+              <div class="mobile-accordion-inner" id="mobileAccordionList"></div>
+            </div>
+          </header>
+
+          <!-- 1b. Borderless Accessibility & Utility Strip (moved below white header!) -->
           <div class="a11y-bar" role="region" aria-label="無障礙與全站工具列">
             <div class="container a11y-inner">
               <div class="a11y-left">
@@ -63,26 +83,6 @@
               </div>
             </div>
           </div>
-
-          <!-- 1. Top Header Navigation (identical to homepage!) -->
-          <header class="site-header" id="siteHeader">
-            <div class="container header-inner">
-              <a class="brand-link" href="./index.html" data-home-link aria-label="返回臺中動物之家首頁">
-                <img class="brand-logo" src="./assets/logo-header.png" alt="臺中市動物之家官方 LOGO" />
-                <div class="brand-text">
-                  <span class="brand-title">臺中動物之家</span>
-                  <span class="brand-sub">Taichung Animal Shelter</span>
-                </div>
-              </a>
-              <nav class="desktop-nav" id="desktopNav" aria-label="主導覽列"></nav>
-              <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileAccordion">
-                <span></span><span></span><span></span>
-              </button>
-            </div>
-            <div class="mobile-accordion" id="mobileAccordion" aria-hidden="true">
-              <div class="mobile-accordion-inner" id="mobileAccordionList"></div>
-            </div>
-          </header>
 
           <!-- Main Content: 無法續養協助 / 市民不擬續養動物事項 -->
           <main class="rehome-main" id="main-content" tabindex="-1">
@@ -341,7 +341,7 @@
     </div>
   </div>
 
-  <script src="./data.js?v=20261225-4"></script>
-  <script src="./rehome.js?v=20261225-4"></script>
+  <script src="./data.js?v=20261228-1"></script>
+  <script src="./rehome.js?v=20261228-1"></script>
 </body>
 </html>

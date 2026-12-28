@@ -292,8 +292,6 @@ input:focus-visible {
 }
 
 /* High-contrast yellow focus ring on dark surfaces (WCAG 2.4.7 / 1.4.11) */
-.a11y-bar button:focus-visible,
-.a11y-bar a:focus-visible,
 .site-footer button:focus-visible,
 .site-footer a:focus-visible,
 body.is-high-contrast button:focus-visible,
@@ -324,22 +322,22 @@ body.is-high-contrast input:focus-visible {
 body.font-sm .site-root { zoom: 0.94; }
 body.font-lg .site-root { zoom: 1.08; }
 
-/* Slim Accessibility & Search Bar */
+/* Slim Accessibility & Search Bar (no dark green fill — sits cleanly below white header!) */
 .a11y-bar {
-  background: #2f5e1e;
-  color: #fffdf5;
+  background: transparent;
+  color: var(--green-800);
   font-size: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(231, 217, 188, 0.72);
 }
 
 .a11y-inner {
-  min-height: 34px;
+  min-height: 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-top: 3px;
-  padding-bottom: 3px;
+  padding-top: 4px;
+  padding-bottom: 4px;
 }
 
 .a11y-left, .a11y-right {
@@ -350,13 +348,13 @@ body.font-lg .site-root { zoom: 1.08; }
 
 .a11y-brick {
   font-weight: 800;
-  color: #ffe89a;
+  color: #9e3b00;
   padding: 1px 4px;
   border-radius: 4px;
 }
 
 .a11y-link {
-  color: #fffdf5;
+  color: var(--green-800);
   font-size: 12px;
   font-weight: 700;
   min-height: 26px;
@@ -368,14 +366,15 @@ body.font-lg .site-root { zoom: 1.08; }
   text-underline-offset: 3px;
 }
 
-.a11y-link:hover { background: rgba(255, 255, 255, 0.14); }
-.a11y-sep { opacity: 0.45; }
+.a11y-link:hover { background: var(--green-100); }
+.a11y-sep { color: #8c8270; }
 
 .a11y-aa-chip {
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 253, 247, 0.7);
+  border: 1.5px solid #4f7f21;
+  color: var(--green-800);
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -383,7 +382,8 @@ body.font-lg .site-root { zoom: 1.08; }
 
 .font-sizer {
   display: inline-flex;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(231, 217, 188, 0.45);
+  border: 1px solid #d5c5a6;
   border-radius: 999px;
   padding: 2px;
   gap: 2px;
@@ -396,12 +396,12 @@ body.font-lg .site-root { zoom: 1.08; }
   border-radius: 999px;
   font-size: 12px;
   font-weight: 800;
-  color: #fffdf5;
+  color: #2b3329;
 }
 
 .font-btn.is-active {
-  background: #fffdf5;
-  color: #1b562b;
+  background: #8bc34a;
+  color: #1b3309;
 }
 
 .a11y-contrast-btn {
@@ -410,14 +410,19 @@ body.font-lg .site-root { zoom: 1.08; }
   border-radius: 999px;
   font-size: 12px;
   font-weight: 800;
-  color: #fffdf5;
-  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  color: var(--green-800);
+  background: rgba(255, 253, 247, 0.78);
+  border: 1.5px solid #4f7f21;
+}
+
+.a11y-contrast-btn:hover {
+  background: var(--green-100);
 }
 
 .a11y-contrast-btn[aria-pressed="true"] {
   background: #ffda44;
   color: #111;
-  border-color: #ffda44;
+  border-color: #8a5e00;
 }
 
 .a11y-search-trigger {
@@ -429,12 +434,13 @@ body.font-lg .site-root { zoom: 1.08; }
   border-radius: 999px;
   font-size: 12px;
   font-weight: 800;
-  background: #fffdf5;
-  color: #1b562b;
+  background: #e7f3d1;
+  color: #1b3309;
+  border: 1.5px solid #4f7f21;
 }
 
 .a11y-search-trigger:hover {
-  background: #fff0b8;
+  background: #d5e9b5;
 }
 
 /* High Contrast Mode (WCAG AA/AAA) */
@@ -528,7 +534,19 @@ body.is-high-contrast .site-footer {
 
 body.is-high-contrast .a11y-bar {
   background: #0a0a0a !important;
+  color: #ffe055 !important;
   border-bottom: 1.5px solid #ffd83d !important;
+}
+
+body.is-high-contrast .a11y-link,
+body.is-high-contrast .a11y-brick,
+body.is-high-contrast .a11y-aa-chip,
+body.is-high-contrast .a11y-contrast-btn,
+body.is-high-contrast .font-btn,
+body.is-high-contrast .a11y-search-trigger {
+  color: #ffe055 !important;
+  background: #1d1d1d !important;
+  border-color: #ffd83d !important;
 }
 
 /* =========================================================
@@ -1067,13 +1085,14 @@ body.mode-mobile .sm-columns {
   .sitemap-page-shell { margin: 12px 8px 24px; padding: 18px 16px 26px; }
 }
 
-/* Mobile refinements for new A11y bar, photo marquee, sitemap */
+/* Mobile refinements for A11y bar (now sits beneath header, so header clears notch!) */
 body.mode-mobile .a11y-bar {
-  padding-top: 34px;
+  padding-top: 0;
 }
 
 body.mode-mobile .site-header {
-  padding-top: 0;
+  top: 0;
+  padding-top: 34px;
 }
 
 body.mode-mobile .a11y-aa-chip,
@@ -1116,7 +1135,7 @@ body.mode-mobile .section-more-inline {
 
 body.mode-mobile .site-header {
   top: 0;
-  padding-top: 0;
+  padding-top: 34px;
 }
 
 .header-inner {

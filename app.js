@@ -293,6 +293,7 @@
      2b. Marquee Announcement Banner (duplicated track for seamless loop)
      --------------------------------------------------------- */
   function renderMarquee() {
+    if (!marqueeTrack || !marqueeMoreBtn) return;
     marqueeTrack.innerHTML = "";
     // First copy: accessible & focusable
     D.marqueeItems.forEach((ann) => {

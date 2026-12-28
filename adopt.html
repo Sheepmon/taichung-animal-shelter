@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <!-- 共用首頁樣式（導覽列、無障礙工具列、頁尾、彈窗、網站導覽完全一致） -->
-  <link rel="stylesheet" href="./styles.css?v=20261225-4" />
+  <link rel="stylesheet" href="./styles.css?v=20261228-1" />
   <!-- 領養與送養專頁內容樣式（圖三色票） -->
-  <link rel="stylesheet" href="./adopt.css?v=20261225-4" />
+  <link rel="stylesheet" href="./adopt.css?v=20261228-1" />
 </head>
 <body class="mode-desktop">
   <!-- Studio Preview Bar (identical to homepage!) -->
@@ -44,30 +44,6 @@
           <!-- Accessibility Skip Link (WCAG 2.1 AA) -->
           <a href="#main-content" class="skip-link">跳到主要內容區塊</a>
 
-          <!-- 0. Accessibility & Utility Strip (identical to homepage!) -->
-          <div class="a11y-bar" role="region" aria-label="無障礙與全站工具列">
-            <div class="container a11y-inner">
-              <div class="a11y-left">
-                <a href="#main-content" class="a11y-brick" accesskey="U" title="上方功能區 (Alt+U)">:::</a>
-                <button type="button" class="a11y-link" id="openSitemapBtn" title="開啟網站導覽與快速鍵說明">網站導覽</button>
-                <span class="a11y-sep" aria-hidden="true">｜</span>
-                <span class="a11y-aa-chip" title="依 WCAG 2.2 AA 規範持續優化中">無障礙設計優化中</span>
-              </div>
-              <div class="a11y-right">
-                <div class="font-sizer" role="group" aria-label="字體大小調整">
-                  <button type="button" class="font-btn" data-font="sm" aria-pressed="false" title="縮小字體">A-</button>
-                  <button type="button" class="font-btn is-active" data-font="md" aria-pressed="true" title="標準字體">A</button>
-                  <button type="button" class="font-btn" data-font="lg" aria-pressed="false" title="放大字體">A+</button>
-                </div>
-                <button type="button" class="a11y-contrast-btn" id="contrastToggleBtn" aria-pressed="false">高對比</button>
-                <button type="button" class="a11y-search-trigger" id="openSearchBtn" accesskey="S" aria-label="開啟全站搜尋 (Alt+S)" title="搜尋網站與公告 (Alt+S)">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.35-4.35"/></svg>
-                  <span>搜尋</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
           <!-- 1. Top Header Navigation (identical to homepage!) -->
           <header class="site-header" id="siteHeader">
             <div class="container header-inner">
@@ -93,6 +69,30 @@
               <div class="mobile-accordion-inner" id="mobileAccordionList"></div>
             </div>
           </header>
+
+          <!-- 1b. Borderless Accessibility & Utility Strip (moved below white header!) -->
+          <div class="a11y-bar" role="region" aria-label="無障礙與全站工具列">
+            <div class="container a11y-inner">
+              <div class="a11y-left">
+                <a href="#main-content" class="a11y-brick" accesskey="U" title="上方功能區 (Alt+U)">:::</a>
+                <button type="button" class="a11y-link" id="openSitemapBtn" title="開啟網站導覽與快速鍵說明">網站導覽</button>
+                <span class="a11y-sep" aria-hidden="true">｜</span>
+                <span class="a11y-aa-chip" title="依 WCAG 2.2 AA 規範持續優化中">無障礙設計優化中</span>
+              </div>
+              <div class="a11y-right">
+                <div class="font-sizer" role="group" aria-label="字體大小調整">
+                  <button type="button" class="font-btn" data-font="sm" aria-pressed="false" title="縮小字體">A-</button>
+                  <button type="button" class="font-btn is-active" data-font="md" aria-pressed="true" title="標準字體">A</button>
+                  <button type="button" class="font-btn" data-font="lg" aria-pressed="false" title="放大字體">A+</button>
+                </div>
+                <button type="button" class="a11y-contrast-btn" id="contrastToggleBtn" aria-pressed="false">高對比</button>
+                <button type="button" class="a11y-search-trigger" id="openSearchBtn" accesskey="S" aria-label="開啟全站搜尋 (Alt+S)" title="搜尋網站與公告 (Alt+S)">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.35-4.35"/></svg>
+                  <span>搜尋</span>
+                </button>
+              </div>
+            </div>
+          </div>
 
           <!-- Main Content: 領養與送養（圖二版面＋圖三色票） -->
           <main class="adopt-main" id="main-content" tabindex="-1">
@@ -221,7 +221,7 @@
     </div>
   </div>
 
-  <script src="./data.js?v=20261225-4"></script>
-  <script src="./adopt.js?v=20261225-4"></script>
+  <script src="./data.js?v=20261228-1"></script>
+  <script src="./adopt.js?v=20261228-1"></script>
 </body>
 </html>
