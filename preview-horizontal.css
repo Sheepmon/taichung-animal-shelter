@@ -1,0 +1,368 @@
+/* =========================================================
+   臺中市動物之家 — 橫向滾動測試版樣式（Option C 獨立實驗頁，不影響正式首頁）
+   ========================================================= */
+
+.hz-toolbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hz-back-prod {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid #4f7f21;
+  color: #1b562b;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hz-back-prod:hover {
+  background: #e7f3d1;
+}
+
+/* Override page vertical scroll so the two slides fill viewport horizontally */
+body.mode-desktop.hz-body {
+  overflow: hidden;
+  height: 100vh;
+}
+
+body.mode-desktop.hz-body .viewport-shell,
+body.mode-desktop.hz-body .device-frame,
+body.mode-desktop.hz-body .site-scroll,
+body.mode-desktop.hz-body .site-root {
+  height: calc(100vh - 45px);
+  min-height: calc(100vh - 45px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+body.mode-desktop.hz-body .site-header {
+  position: relative;
+  top: 0;
+  flex-shrink: 0;
+}
+
+body.mode-desktop.hz-body .a11y-bar {
+  flex-shrink: 0;
+}
+
+body.mode-mobile.hz-body .site-scroll,
+body.mode-mobile.hz-body .site-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Main Horizontal Scroll Track */
+.hz-track {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  background: var(--cream-100);
+  scrollbar-width: thin;
+  scrollbar-color: #c2b08d transparent;
+}
+
+.hz-track::-webkit-scrollbar {
+  height: 7px;
+}
+
+.hz-track::-webkit-scrollbar-thumb {
+  background: #c2b08d;
+  border-radius: 99px;
+}
+
+.hz-panel {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 76px;
+  position: relative;
+}
+
+.hz-panel-1 {
+  background: linear-gradient(180deg, #fffdf7 0%, #fcf6e8 100%);
+}
+
+.hz-panel-2 {
+  background: linear-gradient(180deg, #faf3e4 0%, #f7edd6 100%);
+  border-left: 2px dashed rgba(194, 97, 20, 0.25);
+}
+
+/* Panel Page Tag & Cue */
+.hz-panel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0 4px;
+}
+
+.hz-step-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff3c7;
+  border: 1.5px solid #c99a2e;
+  color: #3d2900;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.hz-step-chip.is-green {
+  background: #e7f3d1;
+  border-color: #4f7f21;
+  color: #1b3309;
+}
+
+.hz-cue-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f7944a, #ed7626);
+  color: #3b1e06;
+  font-size: 12.5px;
+  font-weight: 800;
+  box-shadow: 0 5px 14px rgba(217, 90, 13, 0.2);
+  transition: transform 160ms var(--ease);
+}
+
+.hz-cue-btn:hover {
+  transform: translateX(3px);
+}
+
+.hz-cue-btn.is-back {
+  background: linear-gradient(180deg, #8bc34a, #6fa834);
+  color: #1b3309;
+}
+
+.hz-cue-btn.is-back:hover {
+  transform: translateX(-3px);
+}
+
+/* Compact Hero inside Panel 1 so Hero + News both fit cleanly on 1440px first view! */
+.hz-hero {
+  min-height: 232px;
+  margin-bottom: 4px;
+}
+
+.hz-hero .hero-inner {
+  min-height: 232px;
+}
+
+.hz-hero .hero-pet-dog img {
+  width: clamp(190px, 16vw, 224px);
+}
+
+.hz-hero .hero-pet-cat img {
+  width: clamp(176px, 14.8vw, 206px);
+}
+
+.hz-news-section {
+  padding-top: 22px;
+  padding-bottom: 18px;
+}
+
+/* Override homepage #adoption-section / #lost-section order rules inside horizontal preview */
+.hz-panel-2 .section {
+  padding: 20px 0 14px;
+  display: block !important;
+  background: transparent !important;
+}
+
+.hz-panel-2 .pet-tabs {
+  margin-bottom: 14px;
+}
+
+.hz-panel-2 .demo-disclaimer {
+  margin-top: 8px;
+}
+
+/* Compact News grid (3 cards cleanly side-by-side) */
+.hz-news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hz-news-grid > .news-card {
+  flex: none;
+}
+
+/* Compact footer strip at bottom of Panel 2 */
+.hz-mini-footer {
+  margin-top: 18px;
+  padding: 16px 0;
+  background: #3f7018;
+  color: #fffdf5;
+  font-size: 12.5px;
+}
+
+.hz-mini-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+}
+
+.hz-mini-footer a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Floating Bottom Horizontal Pager Dock */
+.hz-dock {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.96);
+  border: 1.5px solid #c9b795;
+  box-shadow: 0 12px 30px rgba(27, 86, 43, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+body.mode-mobile .hz-dock {
+  position: absolute;
+  bottom: 12px;
+  padding: 5px 8px;
+  gap: 4px;
+  max-width: 94%;
+}
+
+.hz-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #4d5749;
+  transition: all 180ms var(--ease);
+  white-space: nowrap;
+}
+
+.hz-dock-btn.is-active {
+  background: linear-gradient(180deg, #8bc34a, #6fa834);
+  color: #1b3309;
+  box-shadow: 0 4px 10px rgba(79, 136, 34, 0.24);
+}
+
+.hz-dock-btn.is-active.is-p2 {
+  background: linear-gradient(180deg, #f7944a, #ed7626);
+  color: #3b1e06;
+  box-shadow: 0 4px 10px rgba(217, 90, 13, 0.24);
+}
+
+.hz-dock-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: #1b562b;
+  background: #e7f3d1;
+  border: 1px solid #4f7f21;
+}
+
+.hz-dock-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.hz-hint {
+  font-size: 11px;
+  font-weight: 700;
+  color: #545e50;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+/* Mobile refinements */
+body.mode-mobile .hz-news-grid {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+body.mode-mobile .hz-hint,
+body.mode-mobile .hz-back-prod {
+  display: none;
+}
+
+body.mode-mobile .hz-dock-btn {
+  font-size: 11px;
+  padding: 5px 9px;
+}
+
+body.mode-mobile .hz-panel-bar {
+  flex-wrap: wrap;
+}
+
+body.mode-mobile .hz-hero {
+  min-height: 170px;
+}
+
+body.mode-mobile .hz-hero .hero-inner {
+  min-height: 170px;
+}
+
+body.mode-mobile .hz-hero .hero-pet-dog img {
+  width: 100px;
+}
+
+body.mode-mobile .hz-hero .hero-pet-cat img {
+  width: 94px;
+}
+
+@media (max-width: 980px) {
+  .hz-news-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .hz-body { overflow: hidden; height: 100vh; }
+  .hz-body .viewport-shell,
+  .hz-body .device-frame,
+  .hz-body .site-scroll,
+  .hz-body .site-root { height: 100vh; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  .hz-hint, .hz-back-prod { display: none; }
+  .hz-dock { bottom: 10px; padding: 5px 8px; gap: 4px; max-width: 94%; }
+  .hz-dock-btn { font-size: 11px; padding: 5px 9px; }
+  .hz-panel-bar { flex-wrap: wrap; }
+  .hz-hero, .hz-hero .hero-inner { min-height: 170px; }
+  .hz-hero .hero-pet-dog img { width: 100px; }
+  .hz-hero .hero-pet-cat img { width: 94px; }
+}
