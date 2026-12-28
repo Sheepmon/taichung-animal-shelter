@@ -509,6 +509,73 @@ body.is-high-contrast .rh-bottom-btn {
   color: #3B1E06;
 }
 
+/* 4-Step Visual Adoption Process Track (moved from homepage into adopt-guide.html!) */
+.ag-process-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+  border-radius: 22px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-warm);
+  box-shadow: 0 10px 26px rgba(107, 74, 43, 0.07);
+}
+
+.ag-pill {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 58px;
+  padding: 12px 14px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 900;
+  color: #2B3329;
+  box-shadow: 0 5px 14px rgba(92, 82, 46, 0.08);
+}
+
+.ag-pill.is-peach { background: #FFE4C4; color: #4A2406; }
+.ag-pill.is-yellow { background: #FFF0B6; color: #3D2900; }
+.ag-pill.is-green { background: #E1ECC4; color: #1B3309; }
+
+.ag-arrow {
+  font-size: 24px;
+  font-weight: 800;
+  color: #3D751B;
+  flex: 0 0 auto;
+}
+
+body.is-high-contrast .ag-process-track {
+  background: #1d1d1d !important;
+  border-color: #ffd83d !important;
+}
+
+body.mode-mobile .ag-process-track {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 12px;
+}
+
+body.mode-mobile .ag-pill {
+  flex: 1 1 42%;
+  min-height: 46px;
+  font-size: 14px;
+  padding: 8px 10px;
+}
+
+body.mode-mobile .ag-arrow { display: none; }
+
+@media (max-width: 767px) {
+  .ag-process-track { flex-wrap: wrap; gap: 8px; padding: 14px 12px; }
+  .ag-pill { flex: 1 1 42%; min-height: 46px; font-size: 14px; padding: 8px 10px; }
+  .ag-arrow { display: none; }
+}
+
 /* Mobile Layout (.mode-mobile AND native <= 767px) */
 body.mode-mobile .rehome-main { padding: 20px 14px 72px; }
 body.mode-mobile .rehome-title { font-size: 26px; }

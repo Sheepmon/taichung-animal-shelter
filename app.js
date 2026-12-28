@@ -660,7 +660,7 @@
           <div class="sm-col-header">認養與協尋</div>
           <div class="sm-col-list">
             <button type="button" class="sm-link-btn" data-sm-action="scroll" data-sm-target="#lost-section">走失協尋專區（犬貓混排）</button>
-            <button type="button" class="sm-link-btn" data-sm-action="scroll" data-sm-target="#process-section">認養流程說明</button>
+            <button type="button" class="sm-link-btn" data-sm-action="link" data-sm-target="./adopt-guide.html">認養流程與規則</button>
             <button type="button" class="sm-link-btn" data-sm-action="scroll" data-sm-target="#adoption-section">動物認養專區（狗／貓／其他）</button>
             <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="service-adopt">認領養前注意事項</button>
             <button type="button" class="sm-link-btn" data-sm-action="modal" data-sm-target="go-happy">GO幸福送養專車服務</button>

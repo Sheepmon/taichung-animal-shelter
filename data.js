@@ -84,14 +84,14 @@ window.V2_DATA = {
       label: "動物認養",
       children: [
         { label: "待認養犬貓總覽", action: "scroll", target: "#adoption-section" },
-        { label: "認領養前注意事項與流程", action: "modal", key: "service-adopt" },
+        { label: "認領養前注意事項與流程", action: "link", target: "./adopt-guide.html" },
         { label: "GO幸福送養專車服務", action: "modal", key: "go-happy" },
         { label: "「益起認養吧」計畫", action: "modal", key: "adopt-together" },
-        { label: "市民不擬續養與送養佈告欄", action: "modal", key: "surrender" }
+        { label: "市民不擬續養與送養佈告欄", action: "link", target: "./rehome.html" }
       ]
     },
     { id: "lost-found", label: "走失協尋", action: "scroll", target: "#lost-section" },
-    { id: "process", label: "認養流程", action: "scroll", target: "#process-section" },
+    { id: "process", label: "認養流程", action: "link", target: "./adopt-guide.html" },
     { id: "news", label: "最新消息", action: "scroll", target: "#news-section" },
     {
       id: "about",
