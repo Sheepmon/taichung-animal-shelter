@@ -205,7 +205,7 @@
       else if (keyOrTarget === "#lost-section") goToPanel(2, { mode: "lost" });
       else goToPanel(2, { mode: "adopt" });
     } else if (action === "link" && keyOrTarget) {
-      window.location.href = keyOrTarget;
+      window.location.href = keyOrTarget.includes("?") ? `${keyOrTarget}&from=hz` : `${keyOrTarget}?from=hz`;
     } else if (action === "modal" && D.modals[keyOrTarget]) {
       openInfoModal(D.modals[keyOrTarget], keyOrTarget);
     }

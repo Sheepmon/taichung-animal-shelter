@@ -33,11 +33,27 @@
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;");
 
+  const fromHz = new URLSearchParams(window.location.search).get("from") === "hz";
+
   function isMobileMode() {
     return document.body.classList.contains("mode-mobile");
   }
 
+  function buildSubPageUrl(path) {
+    const params = [];
+    if (isMobileMode()) params.push("mode=mobile");
+    if (fromHz) params.push("from=hz");
+    return params.length ? `${path}?${params.join("&")}` : path;
+  }
+
   function homeUrl(hash = "") {
+    if (fromHz) {
+      let mapped = hash;
+      if (hash === "#adoption-section") mapped = "#adoption";
+      else if (hash === "#lost-section") mapped = "#lost";
+      else if (hash === "#news-section") mapped = "#top";
+      return `./preview-horizontal.html${mapped}`;
+    }
     return `${isMobileMode() ? "./index.html?mode=mobile" : "./index.html"}${hash}`;
   }
 
@@ -47,10 +63,10 @@
       a.setAttribute("href", homeUrl(hash));
     });
     rehomeLinks.forEach((a) => {
-      a.setAttribute("href", isMobileMode() ? "./rehome.html?mode=mobile" : "./rehome.html");
+      a.setAttribute("href", buildSubPageUrl("./rehome.html"));
     });
     guideLinks.forEach((a) => {
-      a.setAttribute("href", isMobileMode() ? "./adopt-guide.html?mode=mobile" : "./adopt-guide.html");
+      a.setAttribute("href", buildSubPageUrl("./adopt-guide.html"));
     });
   }
 
@@ -68,7 +84,7 @@
       window.location.href = homeUrl(hash);
     } else if (action === "link" && keyOrTarget) {
       if (keyOrTarget === "./adopt.html") return;
-      window.location.href = isMobileMode() ? `${keyOrTarget}?mode=mobile` : keyOrTarget;
+      window.location.href = buildSubPageUrl(keyOrTarget);
     } else if (action === "modal" && D.modals[keyOrTarget]) {
       openInfoModal(D.modals[keyOrTarget]);
     }
