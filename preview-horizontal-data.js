@@ -296,21 +296,46 @@ window.HZ_PREVIEW_DATA = (() => {
     { id: "lost-c9", species: "貓", name: "橘子糕", area: "太平區・新平國小旁", date: "2026-12-02", feature: "橘白花色・尾巴尾端微捲", status: "協尋中", border: "orange", img: "./assets/cat-nangua.jpg", code: "L-C008", phone: "04-23850949", desc: "非常貪吃，若看到可先拍照記錄地點並回報飼主或撥打園區專線。" }
   ];
 
+  const intakeReasons = ["急難救助", "民眾拾獲", "陳情", "動保事件"];
+
+  const maskChip = (raw) => {
+    const s = String(raw ?? "").trim();
+    if (!s || s === "無") return "無";
+    if (s.length <= 3) return "***";
+    return `${s.slice(0, -3)}***`;
+  };
+
   const adoptAll = [
-    ...dogEntries.map((d, i) => ({
-      ...d,
-      id: `hz-dog-${i + 1}`,
-      species: "dog",
-      speciesLabel: "狗狗",
-      source: d.park.includes("合作站") ? "認養站" : [4, 7, 12, 16].includes(i) ? "民眾送養" : "動物之家"
-    })),
-    ...catEntries.map((c, i) => ({
-      ...c,
-      id: `hz-cat-${i + 1}`,
-      species: "cat",
-      speciesLabel: "貓咪",
-      source: c.park.includes("合作站") ? "認養站" : [5, 9, 11].includes(i) ? "民眾送養" : "動物之家"
-    }))
+    ...dogEntries.map((d, i) => {
+      const hasChip = ![2, 6, 13, 16].includes(i);
+      const chipRaw = hasChip ? `90007900112${String(1000 + i * 37).padStart(4, "0")}` : "無";
+      return {
+        ...d,
+        id: `hz-dog-${i + 1}`,
+        species: "dog",
+        speciesLabel: "狗狗",
+        source: d.park.includes("合作站") ? "認養站" : [4, 7, 12, 16].includes(i) ? "民眾送養" : "動物之家",
+        intakeReason: i === 2 ? "急難救助" : intakeReasons[i % intakeReasons.length],
+        chipNumber: chipRaw,
+        hasChip,
+        limbImpaired: [2, 11].includes(i)
+      };
+    }),
+    ...catEntries.map((c, i) => {
+      const hasChip = ![3, 8, 9, 14].includes(i);
+      const chipRaw = hasChip ? `90007900224${String(2000 + i * 41).padStart(4, "0")}` : "無";
+      return {
+        ...c,
+        id: `hz-cat-${i + 1}`,
+        species: "cat",
+        speciesLabel: "貓咪",
+        source: c.park.includes("合作站") ? "認養站" : [5, 9, 11].includes(i) ? "民眾送養" : "動物之家",
+        intakeReason: i === 3 ? "動保事件" : intakeReasons[(i + 1) % intakeReasons.length],
+        chipNumber: chipRaw,
+        hasChip,
+        limbImpaired: [3, 10].includes(i)
+      };
+    })
   ];
 
   const districts = [
@@ -370,12 +395,26 @@ window.HZ_PREVIEW_DATA = (() => {
       cat: adoptAll.filter((x) => x.species === "cat"),
       other: []
     },
-    lost: [...baseLost, ...extraLost].map((item) => ({
-      ...item,
-      district: (item.area || "").split("・")[0] || "臺中市"
-    })),
+    lost: [...baseLost, ...extraLost].map((item, i) => {
+      const noChip = (item.feature || "").includes("未掃得晶片") || (item.desc || "").includes("無晶片");
+      const hasChip = !noChip && i % 3 !== 1;
+      const chipRaw = hasChip ? `90007900556${String(3100 + i * 29).padStart(4, "0")}` : "無";
+      const sexGuess = (item.feature || "").includes("母貓") || (item.feature || "").includes("母犬")
+        ? "母"
+        : i % 2 === 0 ? "公" : "母";
+      return {
+        ...item,
+        district: (item.area || "").split("・")[0] || "臺中市",
+        sex: item.sex || sexGuess,
+        intakeReason: item.status.includes("拾獲") ? (i % 2 === 0 ? "民眾拾獲" : "急難救助") : intakeReasons[(i + 2) % intakeReasons.length],
+        chipNumber: chipRaw,
+        hasChip,
+        limbImpaired: [4, 11].includes(i)
+      };
+    }),
     districts,
     sites,
-    partnerStores
+    partnerStores,
+    maskChip
   };
 })();

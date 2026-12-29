@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css?v=20261228-7" />
-  <link rel="stylesheet" href="./preview-horizontal.css?v=20261229-8" />
+  <link rel="stylesheet" href="./preview-horizontal.css?v=20261229-9" />
 </head>
 <body class="mode-desktop hz-body">
   <!-- Studio Preview Bar -->
@@ -204,7 +204,49 @@
                           <button type="button" id="hzSearchClear" class="hz-search-clear" aria-label="清除搜尋文字" hidden>✕</button>
                         </div>
 
+                        <button type="button" class="hz-filter-toggle-btn" id="hzAdoptFilterBtn" aria-expanded="false" aria-controls="hzAdoptAdvPanel">
+                          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                          <span id="hzAdoptFilterLabel">篩選條件</span>
+                        </button>
+
                         <button type="button" class="hz-sites-btn" id="hzBrowseSitesBtn">瀏覽認養據點</button>
+                      </div>
+                      <div class="hz-adv-panel" id="hzAdoptAdvPanel" hidden>
+                        <label class="hz-stack-field" for="hzAdoptChip">
+                          <span>是否有晶片</span>
+                          <select id="hzAdoptChip" class="hz-select">
+                            <option value="all">全部</option>
+                            <option value="yes">有晶片</option>
+                            <option value="no">無晶片</option>
+                          </select>
+                        </label>
+                        <label class="hz-stack-field" for="hzAdoptReason">
+                          <span>收容原因</span>
+                          <select id="hzAdoptReason" class="hz-select">
+                            <option value="all">全部</option>
+                            <option value="急難救助">急難救助</option>
+                            <option value="民眾拾獲">民眾拾獲</option>
+                            <option value="陳情">陳情</option>
+                            <option value="動保事件">動保事件</option>
+                          </select>
+                        </label>
+                        <label class="hz-stack-field" for="hzAdoptSex">
+                          <span>公母（性別）</span>
+                          <select id="hzAdoptSex" class="hz-select">
+                            <option value="all">全部</option>
+                            <option value="公">公</option>
+                            <option value="母">母</option>
+                          </select>
+                        </label>
+                        <label class="hz-stack-field" for="hzAdoptLimb">
+                          <span>肢體是否殘缺</span>
+                          <select id="hzAdoptLimb" class="hz-select">
+                            <option value="all">全部</option>
+                            <option value="no">無殘缺</option>
+                            <option value="yes">肢體有殘缺</option>
+                          </select>
+                        </label>
+                        <button type="button" class="hz-clear-adv-btn" id="hzAdoptClearAdv">清除篩選</button>
                       </div>
                       <div class="hz-meta-line">
                         <span class="hz-result-count" id="hzResultCount" aria-live="polite">共 0 筆</span>
@@ -246,6 +288,50 @@
                             <span>特徵關鍵字</span>
                             <input type="search" id="hzLostKeyword" class="hz-input" placeholder="例如：三花、垂耳、項圈、未掃得晶片" />
                           </label>
+                          <div class="hz-stack-field hz-lost-filter-btn-cell">
+                            <span>更多條件</span>
+                            <button type="button" class="hz-filter-toggle-btn" id="hzLostFilterBtn" aria-expanded="false" aria-controls="hzLostAdvPanel">
+                              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                              <span id="hzLostFilterLabel">篩選條件</span>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="hz-adv-panel" id="hzLostAdvPanel" hidden>
+                          <label class="hz-stack-field" for="hzLostChip">
+                            <span>是否有晶片</span>
+                            <select id="hzLostChip" class="hz-select">
+                              <option value="all">全部</option>
+                              <option value="yes">有晶片</option>
+                              <option value="no">無晶片</option>
+                            </select>
+                          </label>
+                          <label class="hz-stack-field" for="hzLostReason">
+                            <span>收容原因</span>
+                            <select id="hzLostReason" class="hz-select">
+                              <option value="all">全部</option>
+                              <option value="急難救助">急難救助</option>
+                              <option value="民眾拾獲">民眾拾獲</option>
+                              <option value="陳情">陳情</option>
+                              <option value="動保事件">動保事件</option>
+                            </select>
+                          </label>
+                          <label class="hz-stack-field" for="hzLostSex">
+                            <span>公母（性別）</span>
+                            <select id="hzLostSex" class="hz-select">
+                              <option value="all">全部</option>
+                              <option value="公">公</option>
+                              <option value="母">母</option>
+                            </select>
+                          </label>
+                          <label class="hz-stack-field" for="hzLostLimb">
+                            <span>肢體是否殘缺</span>
+                            <select id="hzLostLimb" class="hz-select">
+                              <option value="all">全部</option>
+                              <option value="no">無殘缺</option>
+                              <option value="yes">肢體有殘缺</option>
+                            </select>
+                          </label>
+                          <button type="button" class="hz-clear-adv-btn" id="hzLostClearAdv">清除篩選</button>
                         </div>
                         <div class="hz-meta-line">
                           <span class="hz-result-count" id="hzLostResultCount" aria-live="polite">共 0 筆</span>
@@ -295,8 +381,12 @@
                             </select>
                           </label>
                           <label class="hz-stack-field" for="lfChip">
-                            <span>晶片號碼（不公開）</span>
-                            <input type="text" id="lfChip" class="hz-input" placeholder="選填，供園區核對身分使用" />
+                            <span>晶片號碼（選填，公開時後三碼遮蔽為 ***）</span>
+                            <input type="text" id="lfChip" class="hz-input" placeholder="無可留白，例如：900079001234567" />
+                          </label>
+                          <label class="hz-fav-check is-full" for="lfLimbImpaired" style="width:fit-content;">
+                            <input type="checkbox" id="lfLimbImpaired" />
+                            <span>肢體有殘缺／需特別照護</span>
                           </label>
                           <label class="hz-stack-field is-full" for="lfFeature">
                             <span>特徵（毛色、體型、項圈、傷疤等） <em class="hz-req">*必填</em></span>
@@ -458,7 +548,7 @@
   </div>
 
   <script src="./data.js?v=20261228-7"></script>
-  <script src="./preview-horizontal-data.js?v=20261229-8"></script>
-  <script src="./preview-horizontal.js?v=20261229-8"></script>
+  <script src="./preview-horizontal-data.js?v=20261229-9"></script>
+  <script src="./preview-horizontal.js?v=20261229-9"></script>
 </body>
 </html>

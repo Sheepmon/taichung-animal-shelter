@@ -50,6 +50,14 @@
   const searchInput = document.getElementById("hzSearchInput");
   const searchClear = document.getElementById("hzSearchClear");
   const browseSitesBtn = document.getElementById("hzBrowseSitesBtn");
+  const adoptFilterBtn = document.getElementById("hzAdoptFilterBtn");
+  const adoptFilterLabel = document.getElementById("hzAdoptFilterLabel");
+  const adoptAdvPanel = document.getElementById("hzAdoptAdvPanel");
+  const adoptChipSel = document.getElementById("hzAdoptChip");
+  const adoptReasonSel = document.getElementById("hzAdoptReason");
+  const adoptSexSel = document.getElementById("hzAdoptSex");
+  const adoptLimbSel = document.getElementById("hzAdoptLimb");
+  const adoptClearAdv = document.getElementById("hzAdoptClearAdv");
   const resultCount = document.getElementById("hzResultCount");
   const catalogGrid = document.getElementById("hzCatalogGrid");
   const paginationEl = document.getElementById("hzPagination");
@@ -62,6 +70,14 @@
   const lostSpeciesSel = document.getElementById("hzLostSpecies");
   const lostDistrictSel = document.getElementById("hzLostDistrict");
   const lostKeywordInput = document.getElementById("hzLostKeyword");
+  const lostFilterBtn = document.getElementById("hzLostFilterBtn");
+  const lostFilterLabel = document.getElementById("hzLostFilterLabel");
+  const lostAdvPanel = document.getElementById("hzLostAdvPanel");
+  const lostChipSel = document.getElementById("hzLostChip");
+  const lostReasonSel = document.getElementById("hzLostReason");
+  const lostSexSel = document.getElementById("hzLostSex");
+  const lostLimbSel = document.getElementById("hzLostLimb");
+  const lostClearAdv = document.getElementById("hzLostClearAdv");
   const lostResultCount = document.getElementById("hzLostResultCount");
   const lostGrid = document.getElementById("hzLostGrid");
   const lostPaginationEl = document.getElementById("hzLostPagination");
@@ -718,9 +734,69 @@
     `;
   }
 
+  function updateAdvBtn(btn, labelEl, vals) {
+    const activeCount = vals.filter((v) => v && v !== "all").length;
+    labelEl.textContent = activeCount > 0 ? `篩選條件 (${activeCount})` : "篩選條件";
+    btn.classList.toggle("has-active", activeCount > 0);
+  }
+
+  function matchAdvFilters(pet, chipVal, reasonVal, sexVal, limbVal) {
+    const hasChip = Boolean(pet.chipNumber && pet.chipNumber !== "無");
+    if (chipVal === "yes" && !hasChip) return false;
+    if (chipVal === "no" && hasChip) return false;
+    if (reasonVal !== "all" && pet.intakeReason !== reasonVal) return false;
+    if (sexVal !== "all" && pet.sex !== sexVal) return false;
+    if (limbVal === "yes" && !pet.limbImpaired) return false;
+    if (limbVal === "no" && pet.limbImpaired) return false;
+    return true;
+  }
+
+  adoptFilterBtn.addEventListener("click", () => {
+    const nextOpen = adoptAdvPanel.hidden;
+    adoptAdvPanel.hidden = !nextOpen;
+    adoptFilterBtn.setAttribute("aria-expanded", String(nextOpen));
+  });
+  [adoptChipSel, adoptReasonSel, adoptSexSel, adoptLimbSel].forEach((sel) => {
+    sel.addEventListener("change", () => {
+      adoptPage = 1;
+      renderAdopt();
+    });
+  });
+  adoptClearAdv.addEventListener("click", () => {
+    adoptChipSel.value = "all";
+    adoptReasonSel.value = "all";
+    adoptSexSel.value = "all";
+    adoptLimbSel.value = "all";
+    adoptPage = 1;
+    renderAdopt();
+  });
+
+  lostFilterBtn.addEventListener("click", () => {
+    const nextOpen = lostAdvPanel.hidden;
+    lostAdvPanel.hidden = !nextOpen;
+    lostFilterBtn.setAttribute("aria-expanded", String(nextOpen));
+  });
+  [lostChipSel, lostReasonSel, lostSexSel, lostLimbSel].forEach((sel) => {
+    sel.addEventListener("change", () => {
+      lostPage = 1;
+      renderLost();
+    });
+  });
+  lostClearAdv.addEventListener("click", () => {
+    lostChipSel.value = "all";
+    lostReasonSel.value = "all";
+    lostSexSel.value = "all";
+    lostLimbSel.value = "all";
+    lostPage = 1;
+    renderLost();
+  });
+
+  const fmtChip = (val) => (P.maskChip ? P.maskChip(val) : val || "無");
+
   function openAdoptModal(pet) {
     const isCare = pet.status !== "開放認養";
     const hasSpecial = pet.specialCondition && pet.specialCondition !== "無";
+    const chipDisplay = fmtChip(pet.chipNumber);
     showModal(`
       <div class="hz-modal-head">
         <img class="hz-modal-photo" src="${esc(pet.img)}" alt="${esc(pet.name)}" />
@@ -737,6 +813,8 @@
       <div class="hz-detail-grid">
         <div class="hz-detail-row"><span class="hz-detail-label">編號</span><span class="hz-detail-val">${esc(pet.code)}</span></div>
         <div class="hz-detail-row"><span class="hz-detail-label">所在園區／據點</span><span class="hz-detail-val">${esc(pet.park)}（${esc(pet.source)}）</span></div>
+        <div class="hz-detail-row"><span class="hz-detail-label">收容原因</span><span class="hz-detail-val">${esc(pet.intakeReason || "民眾拾獲")}</span></div>
+        <div class="hz-detail-row"><span class="hz-detail-label">晶片號碼</span><span class="hz-detail-val">${esc(chipDisplay)}</span></div>
         <div class="hz-detail-row"><span class="hz-detail-label">年齡</span><span class="hz-detail-val">${esc(pet.age)}</span></div>
         <div class="hz-detail-row"><span class="hz-detail-label">性別</span><span class="hz-detail-val">${esc(pet.sex)}</span></div>
         <div class="hz-detail-row"><span class="hz-detail-label">品種</span><span class="hz-detail-val">${esc(pet.breed)}</span></div>
@@ -745,10 +823,8 @@
         <div class="hz-detail-row"><span class="hz-detail-label">性情</span><span class="hz-detail-val">${esc(pet.temperament)}</span></div>
         <div class="hz-detail-row"><span class="hz-detail-label">預防注射</span><span class="hz-detail-val">${esc(pet.vaccinated)}</span></div>
         <div class="hz-detail-row"><span class="hz-detail-label">救援地點</span><span class="hz-detail-val">${esc(pet.rescueLocation)}</span></div>
-        <div class="hz-detail-row is-full">
-          <span class="hz-detail-label">特殊狀況（如貓愛滋等）</span>
-          <span class="hz-detail-val ${hasSpecial ? "is-alert" : ""}">${esc(pet.specialCondition)}</span>
-        </div>
+        <div class="hz-detail-row"><span class="hz-detail-label">肢體狀況</span><span class="hz-detail-val ${pet.limbImpaired ? "is-alert" : ""}">${pet.limbImpaired ? "肢體有殘缺／需特別照護" : "無殘缺"}</span></div>
+        <div class="hz-detail-row"><span class="hz-detail-label">特殊狀況（如貓愛滋等）</span><span class="hz-detail-val ${hasSpecial ? "is-alert" : ""}">${esc(pet.specialCondition)}</span></div>
         <div class="hz-detail-row is-full">
           <span class="hz-detail-label">備註</span>
           <span class="hz-detail-val">${esc(pet.note)}</span>
@@ -789,13 +865,24 @@
   }
 
   function renderAdopt() {
+    const chipVal = adoptChipSel.value;
+    const reasonVal = adoptReasonSel.value;
+    const sexVal = adoptSexSel.value;
+    const limbVal = adoptLimbSel.value;
+    updateAdvBtn(adoptFilterBtn, adoptFilterLabel, [chipVal, reasonVal, sexVal, limbVal]);
+
     let items = P.adopt[currentSpecies] || [];
     if (currentSource !== "all") items = items.filter((p) => p.source === currentSource);
     if (favOnly) items = items.filter((p) => favSet.has(p.id));
+    items = items.filter((p) => matchAdvFilters(p, chipVal, reasonVal, sexVal, limbVal));
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
       items = items.filter((p) =>
-        [p.name, p.code, p.park, p.source, p.age, p.sex, p.breed, p.size, p.color, p.temperament, p.vaccinated, p.rescueLocation, p.specialCondition, p.note]
+        [
+          p.name, p.code, p.park, p.source, p.age, p.sex, p.breed, p.size, p.color,
+          p.temperament, p.vaccinated, p.rescueLocation, p.specialCondition, p.note,
+          p.intakeReason, fmtChip(p.chipNumber), p.limbImpaired ? "肢體殘缺" : ""
+        ]
           .join(" ")
           .toLowerCase()
           .includes(q)
@@ -840,9 +927,10 @@
             <strong class="hz-item-name">${esc(pet.name)}</strong>
             <span class="hz-item-status-tag ${isCare ? "is-care" : ""}">${esc(pet.status)}</span>
           </div>
-          <span class="hz-item-sub">${esc(pet.sex)} · ${esc(pet.age)} · ${esc(pet.size)}</span>
+          <span class="hz-item-sub">${esc(pet.sex)} · ${esc(pet.age)} · ${esc(pet.size)} · ${esc(pet.intakeReason || "民眾拾獲")}</span>
           <span class="hz-item-sub">${esc(pet.temperament)}</span>
           ${hasFiv ? `<span class="hz-special-flag">特殊狀況：貓愛滋（FIV+）</span>` : ""}
+          ${pet.limbImpaired ? `<span class="hz-limb-flag">肢體有殘缺／需照護</span>` : ""}
           <button type="button" class="hz-card-action-btn">認識我</button>
         </div>
       `;
@@ -874,6 +962,7 @@
 
   function openLostModal(pet) {
     const isFound = pet.status.includes("拾獲");
+    const chipDisplay = fmtChip(pet.chipNumber);
     showModal(`
       <div class="hz-modal-head">
         <img class="hz-modal-photo" src="${esc(pet.img)}" alt="${esc(pet.name)}" />
@@ -884,6 +973,10 @@
         </div>
       </div>
       <div class="hz-detail-grid">
+        <div class="hz-detail-row"><span class="hz-detail-label">收容／通報原因</span><span class="hz-detail-val">${esc(pet.intakeReason || "民眾拾獲")}</span></div>
+        <div class="hz-detail-row"><span class="hz-detail-label">晶片號碼</span><span class="hz-detail-val">${esc(chipDisplay)}</span></div>
+        <div class="hz-detail-row"><span class="hz-detail-label">性別</span><span class="hz-detail-val">${esc(pet.sex || "未標示")}</span></div>
+        <div class="hz-detail-row"><span class="hz-detail-label">肢體狀況</span><span class="hz-detail-val ${pet.limbImpaired ? "is-alert" : ""}">${pet.limbImpaired ? "肢體有殘缺／需特別照護" : "無殘缺"}</span></div>
         <div class="hz-detail-row"><span class="hz-detail-label">地點／區域</span><span class="hz-detail-val">${esc(pet.area)}</span></div>
         <div class="hz-detail-row"><span class="hz-detail-label">登記日期</span><span class="hz-detail-val">${esc(pet.date)}</span></div>
         <div class="hz-detail-row is-full"><span class="hz-detail-label">外觀特徵</span><span class="hz-detail-val">${esc(pet.feature)}</span></div>
@@ -924,13 +1017,22 @@
     const sp = lostSpeciesSel.value;
     const dist = lostDistrictSel.value;
     const q = lostKeywordInput.value.trim().toLowerCase();
+    const chipVal = lostChipSel.value;
+    const reasonVal = lostReasonSel.value;
+    const sexVal = lostSexSel.value;
+    const limbVal = lostLimbSel.value;
+    updateAdvBtn(lostFilterBtn, lostFilterLabel, [chipVal, reasonVal, sexVal, limbVal]);
 
     let items = P.lost || [];
     if (sp !== "all") items = items.filter((p) => p.species === sp);
     if (dist !== "all") items = items.filter((p) => (p.district || p.area || "").includes(dist));
+    items = items.filter((p) => matchAdvFilters(p, chipVal, reasonVal, sexVal, limbVal));
     if (q) {
       items = items.filter((p) =>
-        [p.name, p.code, p.species, p.area, p.district, p.feature, p.status, p.desc].join(" ").toLowerCase().includes(q)
+        [
+          p.name, p.code, p.species, p.area, p.district, p.feature, p.status, p.desc,
+          p.intakeReason, fmtChip(p.chipNumber), p.limbImpaired ? "肢體殘缺" : ""
+        ].join(" ").toLowerCase().includes(q)
       );
     }
 
@@ -960,8 +1062,9 @@
         <div class="hz-item-body">
           <strong class="hz-item-name">${esc(pet.name)}</strong>
           <span class="hz-item-sub">${esc(pet.species)} · ${esc(pet.sex || "未標示")} · ${esc(pet.district || (pet.area || "").split("・")[0])}</span>
-          <span class="hz-item-sub">${esc(pet.date)}</span>
+          <span class="hz-item-sub">${esc(pet.date)} · ${esc(pet.intakeReason || "民眾拾獲")}</span>
           <span class="hz-item-sub">${esc(pet.feature)}</span>
+          ${pet.limbImpaired ? `<span class="hz-limb-flag">肢體有殘缺／需照護</span>` : ""}
           <button type="button" class="hz-card-action-btn">查看與回報</button>
         </div>
       `;
@@ -1022,6 +1125,7 @@
 
     const sp = document.getElementById("lfSpecies").value;
     const dist = document.getElementById("lfDistrict").value;
+    const rawChip = document.getElementById("lfChip").value.trim();
     const newEntry = {
       id: `user-lost-${Date.now()}`,
       species: sp,
@@ -1036,6 +1140,10 @@
       img: uploadedPhotoDataUrl,
       code: `USER-${String(Date.now()).slice(-4)}`,
       phone: document.getElementById("lfPhone").value.trim(),
+      intakeReason: "民眾拾獲",
+      chipNumber: rawChip || "無",
+      hasChip: Boolean(rawChip && rawChip !== "無"),
+      limbImpaired: Boolean(document.getElementById("lfLimbImpaired")?.checked),
       desc: "由民眾透過「我的毛孩走失了」表單新增之協尋案件（原型示意，重新整理後還原）。"
     };
 
