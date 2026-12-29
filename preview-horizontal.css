@@ -101,12 +101,12 @@ body.mode-mobile.hz-body .site-root {
 }
 
 .hz-panel-1 {
-  background: linear-gradient(180deg, #fffdf7 0%, #fcf6e8 100%);
+  background: linear-gradient(180deg, #fffdf7 0%, #fcf6e8 68%, #f3e9d3 100%);
   overflow-y: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 6px 0 12px;
+  justify-content: space-evenly;
+  padding: 10px 0 18px;
   overscroll-behavior: none;
 }
 
@@ -120,45 +120,105 @@ body.mode-mobile.hz-body .site-root {
 .hz-emergency-bar {
   background: transparent;
   border-bottom: 0;
-  padding: 4px 0 8px;
+  padding: 6px 0 6px;
   flex-shrink: 0;
 }
 
-/* Compact Hero inside Panel 1 so A11y bar + Emergency + Hero + News all fit cleanly */
+.hz-emergency-bar .emergency-pill {
+  padding: 12px 34px;
+  font-size: 16.5px;
+  gap: 10px;
+}
+
+/* Fixed-height Hero so long headlines NEVER resize or jump the banner! */
 .hz-hero {
-  min-height: clamp(198px, 26.5vh, 242px);
-  margin-bottom: 2px;
+  height: clamp(260px, 37vh, 326px);
+  min-height: 0;
+  max-height: 326px;
+  margin-bottom: 0;
   flex-shrink: 0;
+  overflow: visible;
 }
 
 .hz-hero .hero-inner {
-  min-height: clamp(198px, 26.5vh, 242px);
+  height: 100%;
+  min-height: 0;
+  max-width: 1320px;
+  position: relative;
+}
+
+.hz-hero .hero-center {
+  position: relative;
+  z-index: 6;
+  max-width: 680px;
+  padding: 0 16px 26px;
+  gap: 16px;
+}
+
+.hz-hero .hero-slide-title {
+  font-size: clamp(34px, 3.6vw, 54px);
+  line-height: 1.15;
+  white-space: nowrap;
+  margin: 0;
+  transition: opacity 240ms var(--ease);
+}
+
+.hz-hero .hero-slide-title.is-switching {
+  opacity: 0;
+}
+
+.hz-hero .hero-cta {
+  padding: 13px 32px;
+  font-size: 17px;
+  transition: opacity 240ms var(--ease), background 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.hz-hero .hero-cta.is-switching {
+  opacity: 0;
+}
+
+.hz-hero .hero-dots {
+  bottom: 14px;
 }
 
 .hz-hero .hero-pet-dog img {
-  width: clamp(180px, 15vw, 214px);
+  width: clamp(220px, 19vw, 282px);
 }
 
 .hz-hero .hero-pet-cat img {
-  width: clamp(166px, 14vw, 198px);
+  width: clamp(202px, 17.5vw, 258px);
+}
+
+.hz-hero .carousel-nav-btn.is-hero {
+  width: 48px;
+  height: 48px;
+  font-size: 30px;
 }
 
 .hz-hero .carousel-nav-btn.is-hero.is-prev {
-  left: clamp(14px, 2.2vw, 32px);
+  left: clamp(16px, 2.6vw, 40px);
 }
 
 .hz-hero .carousel-nav-btn.is-hero.is-next {
-  right: clamp(14px, 2.2vw, 32px);
+  right: clamp(16px, 2.6vw, 40px);
 }
 
 .hz-news-section {
-  padding-top: clamp(12px, 2vh, 22px);
-  padding-bottom: 8px;
+  padding-top: 10px;
+  padding-bottom: 6px;
   flex-shrink: 0;
 }
 
+.hz-news-container {
+  max-width: 1320px;
+}
+
 .hz-news-section .section-heading {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.hz-news-section .section-heading h2 {
+  font-size: clamp(24px, 2.1vw, 30px);
 }
 
 /* News Carousel with Left / Right Arrows */
@@ -166,7 +226,7 @@ body.mode-mobile.hz-body .site-root {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .hz-news-grid {
@@ -174,27 +234,45 @@ body.mode-mobile.hz-body .site-root {
   min-width: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
 }
 
 .hz-news-grid > .news-card {
   flex: none;
   min-width: 0;
+  padding: 18px 20px;
+  gap: 16px;
+  border-radius: 22px;
+}
+
+.hz-news-grid .news-thumb {
+  width: 120px;
+  height: 98px;
+  border-radius: 16px;
+}
+
+.hz-news-grid .news-title {
+  font-size: 16px;
+}
+
+.hz-news-grid .news-summary {
+  font-size: 13.5px;
+  line-height: 1.5;
 }
 
 .hz-news-arrow {
   position: static;
   transform: none;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: #ffffff;
   border: 1.5px solid #e6c6a2;
   color: #8f470c;
-  font-size: 26px;
+  font-size: 28px;
   line-height: 1;
   box-shadow: 0 6px 16px rgba(107, 74, 43, 0.14);
   transition: transform 160ms var(--ease), background 160ms var(--ease), border-color 160ms var(--ease);
@@ -1361,10 +1439,17 @@ body.mode-mobile .hz-news-grid .news-title {
 }
 body.mode-mobile .hz-news-dots { margin-top: 6px; }
 body.mode-mobile .hz-back-prod { display: none; }
-body.mode-mobile .hz-hero { min-height: 150px; }
-body.mode-mobile .hz-hero .hero-inner { min-height: 150px; }
+body.mode-mobile .hz-hero { height: 168px; min-height: 168px; max-height: 168px; }
+body.mode-mobile .hz-hero .hero-inner { height: 168px; min-height: 168px; }
+body.mode-mobile .hz-hero .hero-slide-title { font-size: 24px; white-space: normal; text-wrap: balance; line-height: 1.18; }
+body.mode-mobile .hz-hero .hero-center { padding: 0 8px 24px; gap: 8px; }
+body.mode-mobile .hz-hero .hero-cta { padding: 8px 16px; font-size: 12.5px; white-space: nowrap; }
 body.mode-mobile .hz-hero .hero-pet-dog img { width: 88px; }
 body.mode-mobile .hz-hero .hero-pet-cat img { width: 82px; }
+body.mode-mobile .hz-hero .carousel-nav-btn.is-hero { width: 32px; height: 32px; font-size: 20px; }
+body.mode-mobile .hz-hero .carousel-nav-btn.is-hero.is-prev { left: 6px; }
+body.mode-mobile .hz-hero .carousel-nav-btn.is-hero.is-next { right: 6px; }
+body.mode-mobile .hz-emergency-bar .emergency-pill { padding: 9px 16px; font-size: 13px; }
 body.mode-mobile .hz-catalog-container { padding-left: 14px; padding-right: 14px; padding-bottom: 16px; }
 body.mode-mobile .hz-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 body.mode-mobile .hz-item-card { padding: 8px; border-radius: 16px; }
@@ -1431,9 +1516,16 @@ body.mode-mobile .hz-modal-photo { width: 100%; height: 190px; }
   .hz-news-grid .news-summary { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: 11px; }
   .hz-news-grid .news-title { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hz-news-dots { margin-top: 6px; }
-  .hz-hero, .hz-hero .hero-inner { min-height: 150px; }
+  .hz-hero, .hz-hero .hero-inner { height: 168px; min-height: 168px; max-height: 168px; }
+  .hz-hero .hero-slide-title { font-size: 24px; white-space: normal; text-wrap: balance; line-height: 1.18; }
+  .hz-hero .hero-center { padding: 0 8px 24px; gap: 8px; }
+  .hz-hero .hero-cta { padding: 8px 16px; font-size: 12.5px; white-space: nowrap; }
   .hz-hero .hero-pet-dog img { width: 88px; }
   .hz-hero .hero-pet-cat img { width: 82px; }
+  .hz-hero .carousel-nav-btn.is-hero { width: 32px; height: 32px; font-size: 20px; }
+  .hz-hero .carousel-nav-btn.is-hero.is-prev { left: 6px; }
+  .hz-hero .carousel-nav-btn.is-hero.is-next { right: 6px; }
+  .hz-emergency-bar .emergency-pill { padding: 9px 16px; font-size: 13px; }
   .hz-catalog-container { padding-left: 14px; padding-right: 14px; }
   .hz-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .hz-item-card { padding: 8px; border-radius: 16px; }

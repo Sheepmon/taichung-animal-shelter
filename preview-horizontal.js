@@ -23,9 +23,11 @@
   const sitemapPageBody = document.getElementById("sitemapPageBody");
   const fontBtns = document.querySelectorAll("[data-font]");
   const contrastToggleBtn = document.getElementById("contrastToggleBtn");
+  const autoPlayToggleBtn = document.getElementById("autoPlayToggleBtn");
   const openSearchBtn = document.getElementById("openSearchBtn");
 
   // Hero & News
+  const heroSection = document.getElementById("heroSection");
   const heroTitle = document.getElementById("heroTitle");
   const heroCtaBtn = document.getElementById("heroCtaBtn");
   const heroDots = document.getElementById("heroDots");
@@ -114,6 +116,9 @@
 
   // State
   let heroIdx = 0;
+  let heroTimer = null;
+  let heroHovered = false;
+  let autoPlayEnabled = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let newsOffset = 0;
   let currentPanel = 1;
   let currentMode = "adopt"; // adopt | lost
@@ -571,25 +576,83 @@
     mobileAccordion.setAttribute("aria-hidden", String(!isOpen));
   });
 
-  // Hero carousel
-  function renderHero(idx) {
+  // Hero carousel (fixed height + auto-advance every 5s + pause on hover/focus/toggle)
+  function renderHero(idx, animate = false) {
     const slides = D.heroSlides || [];
+    if (!slides.length) return;
     heroIdx = (idx + slides.length) % slides.length;
     const s = slides[heroIdx];
-    heroTitle.textContent = s.title;
-    heroCtaBtn.textContent = heroIdx === 0 ? "查看待領養犬貓 →" : s.ctaDesktop;
+    const apply = () => {
+      heroTitle.textContent = s.title;
+      heroCtaBtn.textContent = heroIdx === 0 ? "查看待領養犬貓 →" : s.ctaDesktop;
+      heroTitle.classList.remove("is-switching");
+      heroCtaBtn.classList.remove("is-switching");
+    };
+    if (animate) {
+      heroTitle.classList.add("is-switching");
+      heroCtaBtn.classList.add("is-switching");
+      setTimeout(apply, 180);
+    } else {
+      apply();
+    }
     heroDots.innerHTML = "";
     slides.forEach((sl, i) => {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = `hero-dot ${i === heroIdx ? "is-active" : ""}`;
       dot.setAttribute("aria-label", sl.title);
-      dot.addEventListener("click", () => renderHero(i));
+      dot.addEventListener("click", () => {
+        renderHero(i, true);
+        restartHeroAuto();
+      });
       heroDots.appendChild(dot);
     });
   }
-  heroPrevBtn.addEventListener("click", () => renderHero(heroIdx - 1));
-  heroNextBtn.addEventListener("click", () => renderHero(heroIdx + 1));
+
+  function stopHeroAuto() {
+    clearInterval(heroTimer);
+    heroTimer = null;
+  }
+
+  function restartHeroAuto() {
+    stopHeroAuto();
+    if (!autoPlayEnabled) return;
+    heroTimer = setInterval(() => {
+      if (heroHovered || currentPanel !== 1 || document.hidden) return;
+      if (
+        modalBackdrop.classList.contains("is-open") ||
+        sitemapPageOverlay.classList.contains("is-open") ||
+        sitesOverlay.classList.contains("is-open") ||
+        lostFormOverlay.classList.contains("is-open") ||
+        foundOverlay.classList.contains("is-open")
+      ) return;
+      renderHero(heroIdx + 1, true);
+    }, 5000);
+  }
+
+  function syncAutoBtn() {
+    if (!autoPlayToggleBtn) return;
+    autoPlayToggleBtn.setAttribute("aria-pressed", String(!autoPlayEnabled));
+    autoPlayToggleBtn.textContent = autoPlayEnabled ? "⏸ 輪播" : "▶ 輪播";
+  }
+
+  if (autoPlayToggleBtn) {
+    autoPlayToggleBtn.addEventListener("click", () => {
+      autoPlayEnabled = !autoPlayEnabled;
+      syncAutoBtn();
+      restartHeroAuto();
+    });
+  }
+
+  if (heroSection) {
+    heroSection.addEventListener("mouseenter", () => { heroHovered = true; });
+    heroSection.addEventListener("mouseleave", () => { heroHovered = false; });
+    heroSection.addEventListener("focusin", () => { heroHovered = true; });
+    heroSection.addEventListener("focusout", () => { heroHovered = false; });
+  }
+
+  heroPrevBtn.addEventListener("click", () => { renderHero(heroIdx - 1, true); restartHeroAuto(); });
+  heroNextBtn.addEventListener("click", () => { renderHero(heroIdx + 1, true); restartHeroAuto(); });
   heroCtaBtn.addEventListener("click", () => {
     const s = D.heroSlides[heroIdx];
     if (s.action === "scroll") goToPanel(2, { mode: "adopt" });
@@ -1332,7 +1395,9 @@
   populateSiteDistricts();
   saveFavs();
   renderNav();
-  renderHero(0);
+  renderHero(0, false);
+  syncAutoBtn();
+  restartHeroAuto();
   renderNews();
   setCatalogMode("adopt", { resetPage: true, skipHash: true });
   const initHash = window.location.hash;
