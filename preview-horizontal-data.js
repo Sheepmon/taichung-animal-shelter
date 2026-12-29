@@ -297,8 +297,56 @@ window.HZ_PREVIEW_DATA = (() => {
   ];
 
   const adoptAll = [
-    ...dogEntries.map((d, i) => ({ ...d, id: `hz-dog-${i + 1}`, species: "dog", speciesLabel: "狗狗" })),
-    ...catEntries.map((c, i) => ({ ...c, id: `hz-cat-${i + 1}`, species: "cat", speciesLabel: "貓咪" }))
+    ...dogEntries.map((d, i) => ({
+      ...d,
+      id: `hz-dog-${i + 1}`,
+      species: "dog",
+      speciesLabel: "狗狗",
+      source: d.park.includes("合作站") ? "認養站" : [4, 7, 12, 16].includes(i) ? "民眾送養" : "動物之家"
+    })),
+    ...catEntries.map((c, i) => ({
+      ...c,
+      id: `hz-cat-${i + 1}`,
+      species: "cat",
+      speciesLabel: "貓咪",
+      source: c.park.includes("合作站") ? "認養站" : [5, 9, 11].includes(i) ? "民眾送養" : "動物之家"
+    }))
+  ];
+
+  const districts = [
+    "南屯區", "后里區", "西屯區", "西區", "北屯區", "北區", "南區", "東區",
+    "中區", "大里區", "太平區", "豐原區", "烏日區", "大雅區", "潭子區",
+    "神岡區", "沙鹿區", "龍井區", "大肚區", "大甲區", "清水區", "東勢區", "霧峰區"
+  ];
+
+  const sites = [
+    {
+      name: "臺中市動物之家・南屯園區",
+      type: "公立收容園區",
+      addr: "臺中市南屯區中台路 601 號",
+      phone: "04-23850949",
+      hours: "參觀：週一、二、四、六 13:30–16:00（認養週一至週六 13:30–16:00）",
+      note: "附設免費停車場｜公車 30、99、323、355",
+      accent: "green"
+    },
+    {
+      name: "臺中市動物之家・后里園區",
+      type: "公立收容園區",
+      addr: "臺中市后里區堤防路 370 號",
+      phone: "04-25588024",
+      hours: "參觀：週一、二、四、六 13:30–16:00（認養週一至週六 13:30–16:00）",
+      note: "鄰近 YouBike 2.0｜公車 155、811、92、213、215、888",
+      accent: "yellow"
+    },
+    {
+      name: "「益起認養吧」友善合作認養站",
+      type: "社區合作據點（逾 60 家）",
+      addr: "東森寵物雲、魚中魚、奧斯卡、寵物公園、浪浪別哭等臺中各門市",
+      phone: "04-25588024",
+      hours: "依各合作門市營業時間為主，建議先行致電確認現場待認養毛孩",
+      note: "由動物收容組推動之公益無償認養合作據點，讓毛孩走進社區。",
+      accent: "orange"
+    }
   ];
 
   return {
@@ -306,8 +354,14 @@ window.HZ_PREVIEW_DATA = (() => {
       all: adoptAll,
       dog: adoptAll.filter((x) => x.species === "dog"),
       cat: adoptAll.filter((x) => x.species === "cat"),
+      bird: [],
       other: []
     },
-    lost: [...baseLost, ...extraLost]
+    lost: [...baseLost, ...extraLost].map((item) => ({
+      ...item,
+      district: (item.area || "").split("・")[0] || "臺中市"
+    })),
+    districts,
+    sites
   };
 })();
