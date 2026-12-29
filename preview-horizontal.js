@@ -2,7 +2,7 @@
    臺中市動物之家 — 橫向滾動測試版控制器（Option C 獨立實驗頁）
    - 第 1 頁禁止直向滾動，向下滾輪／上滑直接跳至第 2 頁
    - 最新消息支援左右箭頭輪播全部 5 則消息
-   - 右側浮動白色膠囊可直達第 2 頁「認養專區」或「走失專區」
+   - 導航列「領養與送養／走失與拾獲」與其他按鈕直達第 2 頁對應專區，支援 #adoption / #lost 網址定位
    - 第 2 頁預設「認養專區」（可切換「走失專區」），支援分類篩選、
      關鍵字搜尋、3×5（15 張）卡片與翻頁瀏覽、14 欄位完整詳情彈窗
    ========================================================= */
@@ -32,9 +32,6 @@
   const newsPrevBtn = document.getElementById("hzNewsPrev");
   const newsNextBtn = document.getElementById("hzNewsNext");
   const newsDots = document.getElementById("hzNewsDots");
-
-  // Right-side floating shortcut dock
-  const sideBtns = [...document.querySelectorAll("[data-hz-side]")];
 
   // Page 2 catalog elements
   const catalogHeading = document.getElementById("hzCatalogHeading");
@@ -81,41 +78,56 @@
     }, ms);
   }
 
-  function updateSideDock() {
-    sideBtns.forEach((btn) => {
-      const isAct = currentPanel === 2 && btn.dataset.hzSide === currentMode;
-      btn.classList.toggle("is-active", isAct);
-      btn.setAttribute("aria-pressed", String(isAct));
+  function updateNavHighlight() {
+    let activeId = "home";
+    if (currentPanel === 2) {
+      activeId = currentMode === "lost" ? "lost-found" : "adoption";
+    }
+    desktopNav.querySelectorAll(".nav-link").forEach((el) => {
+      el.classList.toggle("is-active", el.dataset.navId === activeId);
     });
+  }
+
+  function syncUrlHash() {
+    const hash = currentPanel === 1 ? "#top" : currentMode === "lost" ? "#lost" : "#adoption";
+    if (window.location.hash !== hash && window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", hash);
+    }
   }
 
   function goToPanel(num, opts = {}) {
     if (opts.mode) {
-      setCatalogMode(opts.mode, { resetPage: true, scrollTop: true });
+      setCatalogMode(opts.mode, { resetPage: true, scrollTop: true, skipHash: true });
     }
     const target = num === 2 ? panel2 : panel1;
     currentPanel = num === 2 ? 2 : 1;
     lockWheel(650);
-    hzTrack.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
-    updateSideDock();
+    if (opts.instant) {
+      const prev = hzTrack.style.scrollBehavior;
+      hzTrack.style.scrollBehavior = "auto";
+      hzTrack.scrollLeft = target.offsetLeft;
+      hzTrack.style.scrollBehavior = prev;
+    } else {
+      hzTrack.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+    }
+    updateNavHighlight();
+    if (!opts.skipHash) syncUrlHash();
   }
 
   hzTrack.addEventListener("scroll", () => {
     const mid = hzTrack.clientWidth * 0.5;
-    currentPanel = hzTrack.scrollLeft >= mid ? 2 : 1;
-    updateSideDock();
+    const nextPanel = hzTrack.scrollLeft >= mid ? 2 : 1;
+    if (nextPanel !== currentPanel) {
+      currentPanel = nextPanel;
+      updateNavHighlight();
+      syncUrlHash();
+    }
   });
 
   document.querySelectorAll("[data-hz-jump]").forEach((el) => {
     el.addEventListener("click", (e) => {
       e.preventDefault();
       goToPanel(Number(el.dataset.hzJump));
-    });
-  });
-
-  sideBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      goToPanel(2, { mode: btn.dataset.hzSide });
     });
   });
 
@@ -195,7 +207,7 @@
     } else if (action === "link" && keyOrTarget) {
       window.location.href = keyOrTarget;
     } else if (action === "modal" && D.modals[keyOrTarget]) {
-      openInfoModal(D.modals[keyOrTarget]);
+      openInfoModal(D.modals[keyOrTarget], keyOrTarget);
     }
   }
 
@@ -208,11 +220,27 @@
       const hasChildren = Array.isArray(item.children) && item.children.length > 0;
       const btn = document.createElement("button");
       btn.type = "button";
+      btn.dataset.navId = item.id;
       btn.className = `nav-link ${idx === 0 ? "is-active" : ""}`;
       btn.innerHTML = hasChildren
         ? `<span>${esc(item.label)}</span><span style="font-size:11px;opacity:.75" aria-hidden="true">▾</span>`
         : `<span>${esc(item.label)}</span>`;
-      if (!hasChildren) btn.addEventListener("click", () => runAction(item.action, item.target || item.key));
+
+      if (!hasChildren) {
+        btn.addEventListener("click", () => runAction(item.action, item.target || item.key));
+      } else if (item.id === "adoption") {
+        btn.addEventListener("click", () => {
+          wrap.classList.add("is-dismissed");
+          goToPanel(2, { mode: "adopt" });
+        });
+      } else if (item.id === "lost-found") {
+        btn.addEventListener("click", () => {
+          wrap.classList.add("is-dismissed");
+          goToPanel(2, { mode: "lost" });
+        });
+      }
+
+      wrap.addEventListener("mouseleave", () => wrap.classList.remove("is-dismissed"));
       wrap.appendChild(btn);
       if (hasChildren) {
         const drop = document.createElement("div");
@@ -223,7 +251,11 @@
           sBtn.type = "button";
           sBtn.className = "nav-drop-btn";
           sBtn.innerHTML = `<span>${esc(sub.label)}</span><span aria-hidden="true">›</span>`;
-          sBtn.addEventListener("click", () => runAction(sub.action, sub.target || sub.key));
+          sBtn.addEventListener("click", () => {
+            wrap.classList.add("is-dismissed");
+            sBtn.blur();
+            runAction(sub.action, sub.target || sub.key);
+          });
           drop.appendChild(sBtn);
         });
         wrap.appendChild(drop);
@@ -370,7 +402,8 @@
     speciesTabsWrap.classList.toggle("is-hidden", currentMode === "lost");
     if (opts.resetPage) currentPage = 1;
     if (opts.scrollTop) panel2.scrollTo({ top: 0, behavior: "smooth" });
-    updateSideDock();
+    updateNavHighlight();
+    if (!opts.skipHash && currentPanel === 2) syncUrlHash();
     renderCatalog();
   }
 
@@ -632,12 +665,32 @@
     modalBackdrop.classList.remove("is-open");
     modalBackdrop.setAttribute("aria-hidden", "true");
   }
-  function openInfoModal(m) {
+  function openInfoModal(m, key) {
     const cardsHtml = (m.cards || [])
       .map((c) => `<div class="modal-info-box is-${esc(c.accent || "green")}"><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p>${c.phone ? `<a class="modal-phone" href="tel:${esc(c.phone)}">📞 ${esc(c.phone)}</a>` : ""}</div>`)
       .join("");
     const bulletsHtml = (m.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("");
-    showModal(`<span class="modal-badge is-${esc(m.badgeStyle)}">${esc(m.badge)}</span><h3 class="modal-title" id="modalTitle">${esc(m.title)}</h3><p class="modal-lead">${esc(m.lead)}</p>${cardsHtml ? `<div class="modal-cards">${cardsHtml}</div>` : ""}${bulletsHtml ? `<ul class="modal-bullets">${bulletsHtml}</ul>` : ""}<a class="modal-cta" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">前往官網 ↗</a>`);
+    const quickJumpHtml =
+      key === "service-lost"
+        ? `<button type="button" class="modal-cta is-secondary-jump" id="modalJumpLost" style="margin-right:10px;background:linear-gradient(180deg,#f7944a,#ed7626);color:#3b1e06;border:1.5px solid #c75a0e;">前往走失專區 →</button>`
+        : key === "service-adopt" || key === "go-happy" || key === "adopt-together"
+        ? `<button type="button" class="modal-cta is-secondary-jump" id="modalJumpAdopt" style="margin-right:10px;">前往認養專區 →</button>`
+        : "";
+    showModal(`<span class="modal-badge is-${esc(m.badgeStyle)}">${esc(m.badge)}</span><h3 class="modal-title" id="modalTitle">${esc(m.title)}</h3><p class="modal-lead">${esc(m.lead)}</p>${cardsHtml ? `<div class="modal-cards">${cardsHtml}</div>` : ""}${bulletsHtml ? `<ul class="modal-bullets">${bulletsHtml}</ul>` : ""}<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">${quickJumpHtml}<a class="modal-cta" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">前往官網 ↗</a></div>`);
+    const jumpLost = document.getElementById("modalJumpLost");
+    if (jumpLost) {
+      jumpLost.addEventListener("click", () => {
+        closeModal();
+        goToPanel(2, { mode: "lost" });
+      });
+    }
+    const jumpAdopt = document.getElementById("modalJumpAdopt");
+    if (jumpAdopt) {
+      jumpAdopt.addEventListener("click", () => {
+        closeModal();
+        goToPanel(2, { mode: "adopt" });
+      });
+    }
   }
 
   document.querySelectorAll("[data-modal]").forEach((btn) =>
@@ -671,16 +724,23 @@
       updateMobileFrameScale();
       hzTrack.scrollLeft = 0;
       currentPanel = 1;
-      updateSideDock();
+      updateNavHighlight();
     });
   });
   window.addEventListener("resize", updateMobileFrameScale);
 
-  // Boot
+  // Boot (supports #adoption and #lost direct hash links)
   renderNav();
   renderHero(0);
   renderNews();
-  setCatalogMode("adopt", { resetPage: true });
-  updateSideDock();
+  setCatalogMode("adopt", { resetPage: true, skipHash: true });
+  const initHash = window.location.hash;
+  if (initHash === "#lost" || initHash === "#lost-section") {
+    goToPanel(2, { mode: "lost", instant: true, skipHash: true });
+  } else if (initHash === "#adoption" || initHash === "#adopt" || initHash === "#adoption-section") {
+    goToPanel(2, { mode: "adopt", instant: true, skipHash: true });
+  } else {
+    updateNavHighlight();
+  }
   updateMobileFrameScale();
 })();

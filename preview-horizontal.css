@@ -131,11 +131,11 @@ body.mode-mobile.hz-body .site-root {
 }
 
 .hz-hero .carousel-nav-btn.is-hero.is-prev {
-  left: clamp(16px, 6.5vw, 108px);
+  left: clamp(14px, 2.2vw, 32px);
 }
 
 .hz-hero .carousel-nav-btn.is-hero.is-next {
-  right: clamp(16px, 6.5vw, 108px);
+  right: clamp(14px, 2.2vw, 32px);
 }
 
 .hz-news-section {
@@ -213,84 +213,6 @@ body.mode-mobile.hz-body .site-root {
   background: #6fa834;
 }
 
-/* ==================== Right-Side Floating White Capsule (圖二) ==================== */
-.hz-side-dock {
-  position: fixed;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 125;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 78px;
-  padding: 14px 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1.5px solid #e4dcc8;
-  box-shadow: 0 12px 30px rgba(27, 86, 43, 0.16);
-  backdrop-filter: blur(8px);
-}
-
-.hz-side-btn {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 10px 4px;
-  border-radius: 18px;
-  color: #1f2e22;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  transition: background 180ms var(--ease), color 180ms var(--ease), transform 160ms var(--ease);
-}
-
-.hz-side-btn:hover {
-  background: #f0f6e4;
-  color: #1b562b;
-  transform: translateY(-1px);
-}
-
-.hz-side-btn.is-lost:hover {
-  background: #fff2e3;
-  color: #8f470c;
-}
-
-.hz-side-btn.is-active {
-  background: #e7f3d1;
-  color: #1b3309;
-  box-shadow: inset 0 0 0 1.5px #6fa834;
-}
-
-.hz-side-btn.is-lost.is-active {
-  background: #ffe8cf;
-  color: #3b1e06;
-  box-shadow: inset 0 0 0 1.5px #ed7626;
-}
-
-.hz-side-icon {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-}
-
-.hz-side-label {
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.hz-side-divider {
-  width: 62%;
-  height: 1.5px;
-  margin: 8px 0;
-  background: #dfead6;
-  border-radius: 99px;
-}
-
 /* ==================== Panel 2: Catalog (認養 / 走失 3×5) ==================== */
 .hz-catalog-section {
   padding: 26px 0 32px;
@@ -299,7 +221,7 @@ body.mode-mobile.hz-body .site-root {
 }
 
 .hz-catalog-container {
-  max-width: 1140px;
+  max-width: 1200px;
   padding-left: 24px;
   padding-right: 24px;
   margin: 0 auto;
@@ -855,33 +777,9 @@ body.mode-mobile .hz-hero .hero-pet-cat img {
   width: 86px;
 }
 
-body.mode-mobile .hz-side-dock {
-  position: absolute;
-  right: 6px;
-  top: auto;
-  bottom: 18px;
-  transform: none;
-  width: 60px;
-  padding: 10px 4px;
-}
-
-body.mode-mobile .hz-side-btn {
-  padding: 6px 2px;
-  font-size: 10px;
-  gap: 2px;
-}
-
-body.mode-mobile .hz-side-icon svg {
-  width: 20px;
-  height: 20px;
-}
-
-body.mode-mobile .hz-side-divider {
-  margin: 4px 0;
-}
-
 body.mode-mobile .hz-catalog-container {
-  padding-right: 16px;
+  padding-left: 14px;
+  padding-right: 14px;
   padding-bottom: 16px;
 }
 
@@ -923,12 +821,6 @@ body.mode-mobile .hz-detail-grid {
   grid-template-columns: 1fr;
 }
 
-@media (max-width: 1320px) {
-  .hz-catalog-container {
-    padding-right: 108px;
-  }
-}
-
 @media (max-width: 960px) {
   .hz-catalog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -959,11 +851,7 @@ body.mode-mobile .hz-detail-grid {
   .hz-hero, .hz-hero .hero-inner { min-height: 158px; }
   .hz-hero .hero-pet-dog img { width: 92px; }
   .hz-hero .hero-pet-cat img { width: 86px; }
-  .hz-side-dock { right: 6px; top: auto; bottom: 18px; transform: none; width: 60px; padding: 10px 4px; }
-  .hz-side-btn { padding: 6px 2px; font-size: 10px; gap: 2px; }
-  .hz-side-icon svg { width: 20px; height: 20px; }
-  .hz-side-divider { margin: 4px 0; }
-  .hz-catalog-container { padding-right: 16px; }
+  .hz-catalog-container { padding-left: 14px; padding-right: 14px; }
   .hz-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .hz-item-card { padding: 8px; border-radius: 16px; }
   .hz-item-name { font-size: 14px; }
