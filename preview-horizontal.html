@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>橫向滾動測試版 — 臺中市動物之家</title>
-  <meta name="description" content="臺中市動物之家橫向雙頁滾動實驗原型（第 1 頁：公告與最新消息｜第 2 頁：動物認養與走失協尋），不影響正式首頁。" />
+  <meta name="description" content="臺中市動物之家橫向雙頁滾動實驗原型（第 1 頁：公告與最新消息｜第 2 頁：認養與走失專區 3×5 清單），不影響正式首頁。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css?v=20261228-7" />
-  <link rel="stylesheet" href="./preview-horizontal.css?v=20261229-1" />
+  <link rel="stylesheet" href="./preview-horizontal.css?v=20261229-4" />
 </head>
 <body class="mode-desktop hz-body">
   <!-- Studio Preview Bar -->
@@ -61,7 +61,7 @@
 
           <!-- Main Horizontal Scroll Track (2 Panels) -->
           <main class="hz-track" id="hzTrack" aria-label="橫向雙頁內容區">
-            <!-- ==================== PANEL 1: 公告與最新消息 ==================== -->
+            <!-- ==================== PANEL 1: 公告與最新消息（不可直向滾動） ==================== -->
             <section class="hz-panel hz-panel-1" id="hzPanel1" aria-label="第 1 頁：公告與最新消息">
               <!-- Quick Emergency / Report Pills -->
               <section class="emergency-bar" style="background:transparent;border-bottom:0;padding:6px 0 10px" aria-label="快捷通報專線">
@@ -102,7 +102,7 @@
                 <div class="hero-dots" id="heroDots" role="group" aria-label="重點橫幅分頁指示"></div>
               </section>
 
-              <!-- 最新消息 right on Page 1! -->
+              <!-- 最新消息 with Left / Right Arrows -->
               <section class="section hz-news-section" aria-labelledby="hzNewsTitle">
                 <div class="container">
                   <div class="section-heading">
@@ -112,44 +112,60 @@
                     <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
                     <span class="heading-line" aria-hidden="true"></span>
                   </div>
-                  <div class="hz-news-grid" id="hzNewsGrid"></div>
+                  <div class="hz-news-carousel">
+                    <button type="button" class="carousel-nav-btn hz-news-arrow is-prev" id="hzNewsPrev" aria-label="上一則最新消息">‹</button>
+                    <div class="hz-news-grid" id="hzNewsGrid"></div>
+                    <button type="button" class="carousel-nav-btn hz-news-arrow is-next" id="hzNewsNext" aria-label="下一則最新消息">›</button>
+                  </div>
+                  <div class="hz-news-dots" id="hzNewsDots" role="group" aria-label="最新消息頁面指示"></div>
                 </div>
               </section>
             </section>
 
-            <!-- ==================== PANEL 2: 認養與走失專區 ==================== -->
-            <section class="hz-panel hz-panel-2" id="hzPanel2" aria-label="第 2 頁：動物認養與走失協尋">
-              <!-- 動物認養專區 -->
-              <section class="section" aria-labelledby="hzAdoptTitle">
-                <div class="container">
-                  <div class="section-heading" style="margin-bottom:14px">
+            <!-- ==================== PANEL 2: 認養專區（預設） / 走失專區（3×5 卡片 + 翻頁） ==================== -->
+            <section class="hz-panel hz-panel-2" id="hzPanel2" aria-label="第 2 頁：認養專區與走失專區">
+              <section class="section hz-catalog-section" aria-labelledby="hzCatalogHeading">
+                <div class="container hz-catalog-container">
+                  <div class="section-heading hz-catalog-heading">
                     <span class="heading-line" aria-hidden="true"></span>
                     <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-                    <h2 id="hzAdoptTitle">動物認養專區</h2>
+                    <h2 id="hzCatalogHeading">認養專區</h2>
                     <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
                     <span class="heading-line" aria-hidden="true"></span>
                   </div>
-                  <div class="pet-tabs" role="tablist" aria-label="認養動物分類">
-                    <button type="button" class="pet-tab is-active" data-pet-tab="dog" role="tab" aria-selected="true">狗狗</button>
-                    <button type="button" class="pet-tab" data-pet-tab="cat" role="tab" aria-selected="false">貓咪</button>
-                    <button type="button" class="pet-tab" data-pet-tab="other" role="tab" aria-selected="false">其他</button>
-                  </div>
-                  <div class="pet-grid" id="hzPetGrid"></div>
-                </div>
-              </section>
 
-              <!-- 走失協尋專區 -->
-              <section class="section" aria-labelledby="hzLostTitle">
-                <div class="container">
-                  <div class="section-heading" style="margin-bottom:14px">
-                    <span class="heading-line" aria-hidden="true"></span>
-                    <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-                    <h2 id="hzLostTitle">走失協尋專區</h2>
-                    <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-                    <span class="heading-line" aria-hidden="true"></span>
+                  <!-- Primary Mode Switch: 認養專區（預設） / 走失專區 -->
+                  <div class="hz-mode-switch" role="tablist" aria-label="切換專區">
+                    <button type="button" class="hz-mode-btn is-active" data-hz-mode="adopt" role="tab" aria-selected="true">認養專區</button>
+                    <button type="button" class="hz-mode-btn is-lost" data-hz-mode="lost" role="tab" aria-selected="false">走失專區</button>
                   </div>
-                  <div class="pet-grid" id="hzLostGrid"></div>
-                  <p class="demo-disclaimer">※ 部分照片與清單為原型示意資料。</p>
+
+                  <!-- Filters + Keyword Search Toolbar -->
+                  <div class="hz-filter-bar">
+                    <div class="hz-species-tabs" id="hzSpeciesTabs" role="tablist" aria-label="篩選動物種類">
+                      <button type="button" class="pet-tab is-active" data-pet-tab="all" role="tab" aria-selected="true">全部</button>
+                      <button type="button" class="pet-tab" data-pet-tab="dog" role="tab" aria-selected="false">狗狗</button>
+                      <button type="button" class="pet-tab" data-pet-tab="cat" role="tab" aria-selected="false">貓咪</button>
+                      <button type="button" class="pet-tab" data-pet-tab="other" role="tab" aria-selected="false">
+                        <svg viewBox="0 0 64 64" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                        <span>其他</span>
+                      </button>
+                    </div>
+                    <div class="hz-search-wrap">
+                      <svg class="hz-search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                      <input type="search" id="hzSearchInput" class="hz-search-input" placeholder="搜尋編號、名稱、園區、毛色、地區…" aria-label="關鍵字搜尋動物" />
+                      <button type="button" id="hzSearchClear" class="hz-search-clear" aria-label="清除搜尋文字" hidden>✕</button>
+                    </div>
+                    <span class="hz-result-count" id="hzResultCount" aria-live="polite">共 0 筆</span>
+                  </div>
+
+                  <!-- 3×5 Card Grid -->
+                  <div class="hz-catalog-grid" id="hzCatalogGrid"></div>
+
+                  <!-- Pagination Bar -->
+                  <nav class="hz-pagination" id="hzPagination" aria-label="卡片清單分頁"></nav>
+
+                  <p class="demo-disclaimer">※ 本頁照片與動物清單為原型示意資料（每頁顯示 3×5 共 15 張卡片），實際待認養與協尋資訊請依臺中市動物保護防疫處官網公告為準。</p>
                 </div>
               </section>
 
@@ -162,12 +178,39 @@
               </footer>
             </section>
           </main>
+
+          <!-- Right-side Floating White Capsule Shortcut (圖二風格：認養專區 / 走失專區) -->
+          <aside class="hz-side-dock" aria-label="快捷專區跳轉">
+            <button type="button" class="hz-side-btn" id="hzSideAdopt" data-hz-side="adopt" aria-label="跳轉至第二頁認養專區">
+              <span class="hz-side-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                  <path d="M12 3.2 3.5 10v10.2a1 1 0 0 0 1 1h15a1 1 0 0 0 1-1V10L12 3.2Zm0 2.5L18.5 11v8.2h-13V11L12 5.7Z"/>
+                  <circle cx="9.2" cy="12.6" r="1.1"/><circle cx="11.2" cy="10.9" r="1.1"/><circle cx="13.5" cy="11.1" r="1.1"/><circle cx="15.1" cy="12.9" r="1.05"/>
+                  <path d="M12.1 13.3c-1.5 0-2.6 1.1-2.6 2.3 0 .9.7 1.5 1.5 1.5.5 0 .8-.2 1.1-.2s.6.2 1.1.2c.8 0 1.5-.6 1.5-1.5 0-1.2-1.1-2.3-2.6-2.3Z"/>
+                </svg>
+              </span>
+              <span class="hz-side-label">認養專區</span>
+            </button>
+            <span class="hz-side-divider" aria-hidden="true"></span>
+            <button type="button" class="hz-side-btn is-lost" id="hzSideLost" data-hz-side="lost" aria-label="跳轉至第二頁走失專區">
+              <span class="hz-side-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10.5" cy="10.5" r="6.5"/>
+                  <path d="m15.5 15.5 4.8 4.8"/>
+                  <circle cx="8.7" cy="9.7" r="0.9" fill="currentColor" stroke="none"/>
+                  <circle cx="12.3" cy="9.7" r="0.9" fill="currentColor" stroke="none"/>
+                  <path d="M10.5 10.9c-1.1 0-1.9.7-1.9 1.5 0 .6.4 1 1 1 .4 0 .6-.15.9-.15s.5.15.9.15c.6 0 1-.4 1-1 0-.8-.8-1.5-1.9-1.5Z" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="hz-side-label">走失專區</span>
+            </button>
+          </aside>
         </div>
       </div>
 
       <!-- Unified Modal -->
       <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
-        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card hz-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
           <button type="button" class="modal-close" id="modalCloseBtn" aria-label="關閉視窗">✕</button>
           <div class="modal-content" id="modalContent"></div>
         </div>
@@ -176,6 +219,7 @@
   </div>
 
   <script src="./data.js?v=20261228-7"></script>
-  <script src="./preview-horizontal.js?v=20261229-1"></script>
+  <script src="./preview-horizontal-data.js?v=20261229-4"></script>
+  <script src="./preview-horizontal.js?v=20261229-4"></script>
 </body>
 </html>
