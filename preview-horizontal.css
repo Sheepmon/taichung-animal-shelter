@@ -143,7 +143,7 @@ body.mode-mobile.hz-body .site-root {
 .hz-hero .hero-inner {
   height: 100%;
   min-height: 0;
-  max-width: 1320px;
+  max-width: 1380px;
   position: relative;
 }
 
@@ -182,11 +182,11 @@ body.mode-mobile.hz-body .site-root {
 }
 
 .hz-hero .hero-pet-dog img {
-  width: clamp(195px, 17vw, 256px);
+  width: clamp(250px, 21.5vw, 318px);
 }
 
 .hz-hero .hero-pet-cat img {
-  width: clamp(180px, 15.8vw, 236px);
+  width: clamp(232px, 20vw, 294px);
 }
 
 .hz-hero .carousel-nav-btn.is-hero {
@@ -1402,9 +1402,9 @@ body.mode-mobile .hz-hero .hero-inner { height: 168px; min-height: 168px; }
 body.mode-mobile .hz-hero .hero-slide-title { font-size: 24px; white-space: normal; text-wrap: balance; line-height: 1.18; }
 body.mode-mobile .hz-hero .hero-center { padding: 0 8px 24px; gap: 8px; }
 body.mode-mobile .hz-hero .hero-cta { padding: 8px 16px; font-size: 12.5px; white-space: nowrap; }
-body.mode-mobile .hz-hero .hero-pet-dog img { width: 88px; }
-body.mode-mobile .hz-hero .hero-pet-cat img { width: 82px; }
-body.mode-mobile .hz-hero .carousel-nav-btn.is-hero { width: 32px; height: 32px; font-size: 20px; }
+body.mode-mobile .hz-hero .hero-pet-dog img { width: 104px; }
+body.mode-mobile .hz-hero .hero-pet-cat img { width: 96px; }
+body.mode-mobile .hz-hero .carousel-nav-btn.is-hero { width: 32px; height: 32px; font-size: 20px; top: 34%; }
 body.mode-mobile .hz-hero .carousel-nav-btn.is-hero.is-prev { left: 6px; }
 body.mode-mobile .hz-hero .carousel-nav-btn.is-hero.is-next { right: 6px; }
 body.mode-mobile .hz-emergency-bar .emergency-pill { padding: 9px 16px; font-size: 13px; }
@@ -1478,9 +1478,9 @@ body.mode-mobile .hz-modal-photo { width: 100%; height: 190px; }
   .hz-hero .hero-slide-title { font-size: 24px; white-space: normal; text-wrap: balance; line-height: 1.18; }
   .hz-hero .hero-center { padding: 0 8px 24px; gap: 8px; }
   .hz-hero .hero-cta { padding: 8px 16px; font-size: 12.5px; white-space: nowrap; }
-  .hz-hero .hero-pet-dog img { width: 88px; }
-  .hz-hero .hero-pet-cat img { width: 82px; }
-  .hz-hero .carousel-nav-btn.is-hero { width: 32px; height: 32px; font-size: 20px; }
+  .hz-hero .hero-pet-dog img { width: 104px; }
+  .hz-hero .hero-pet-cat img { width: 96px; }
+  .hz-hero .carousel-nav-btn.is-hero { width: 32px; height: 32px; font-size: 20px; top: 34%; }
   .hz-hero .carousel-nav-btn.is-hero.is-prev { left: 6px; }
   .hz-hero .carousel-nav-btn.is-hero.is-next { right: 6px; }
   .hz-emergency-bar .emergency-pill { padding: 9px 16px; font-size: 13px; }
