@@ -40,7 +40,6 @@
 
   // Page 2 views & controls
   const catalogHeading = document.getElementById("hzCatalogHeading");
-  const modeBtns = [...document.querySelectorAll("[data-hz-mode]")];
   const adoptView = document.getElementById("hzAdoptView");
   const lostView = document.getElementById("hzLostView");
 
@@ -713,11 +712,6 @@
   function setCatalogMode(mode, opts = {}) {
     currentMode = mode === "lost" ? "lost" : "adopt";
     catalogHeading.textContent = currentMode === "lost" ? "走失與拾獲" : "認養專區";
-    modeBtns.forEach((b) => {
-      const act = b.dataset.hzMode === currentMode;
-      b.classList.toggle("is-active", act);
-      b.setAttribute("aria-selected", String(act));
-    });
     adoptView.hidden = currentMode !== "adopt";
     lostView.hidden = currentMode !== "lost";
     if (opts.resetPage) {
@@ -733,8 +727,6 @@
     updateNavHighlight();
     if (!opts.skipHash && currentPanel === 2) syncUrlHash();
   }
-
-  modeBtns.forEach((btn) => btn.addEventListener("click", () => setCatalogMode(btn.dataset.hzMode)));
 
   // ==================== Adopt View ====================
   speciesTabBtns.forEach((tab) => {
