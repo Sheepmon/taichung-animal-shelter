@@ -62,11 +62,15 @@
   const catalogGrid = document.getElementById("hzCatalogGrid");
   const paginationEl = document.getElementById("hzPagination");
 
-  // Lost & Found controls
-  const lostSubtabBtns = [...document.querySelectorAll("[data-lost-subtab]")];
-  const lostListPane = document.getElementById("hzLostListPane");
-  const lostFormPane = document.getElementById("hzLostFormPane");
-  const foundPane = document.getElementById("hzFoundPane");
+  // Lost & Found controls (協尋登記 / 拾獲登記 moved to right floating capsule -> full-page overlays)
+  const lostFloatDock = document.getElementById("hzLostFloatDock");
+  const openLostRegBtn = document.getElementById("hzOpenLostRegBtn");
+  const openFoundRegBtn = document.getElementById("hzOpenFoundRegBtn");
+  const lostFormOverlay = document.getElementById("hzLostFormOverlay");
+  const lostFormBackBtn = document.getElementById("hzLostFormBackBtn");
+  const foundOverlay = document.getElementById("hzFoundOverlay");
+  const foundBackBtn = document.getElementById("hzFoundBackBtn");
+  const catalogContainer = document.querySelector(".hz-catalog-container");
   const lostSpeciesSel = document.getElementById("hzLostSpecies");
   const lostDistrictSel = document.getElementById("hzLostDistrict");
   const lostKeywordInput = document.getElementById("hzLostKeyword");
@@ -113,7 +117,6 @@
   let newsOffset = 0;
   let currentPanel = 1;
   let currentMode = "adopt"; // adopt | lost
-  let currentLostSubtab = "list"; // list | report-lost | report-found
   let currentSpecies = "dog";
   let currentSource = "all";
   let favOnly = false;
@@ -174,12 +177,19 @@
     }, ms);
   }
 
+  function syncLostFloatDock() {
+    const show = currentPanel === 2 && currentMode === "lost";
+    lostFloatDock.hidden = !show;
+    if (catalogContainer) catalogContainer.classList.toggle("has-float-dock", show);
+  }
+
   function updateNavHighlight() {
     let activeId = "home";
     if (currentPanel === 2) activeId = currentMode === "lost" ? "lost-found" : "adoption";
     desktopNav.querySelectorAll(".nav-link").forEach((el) => {
       el.classList.toggle("is-active", el.dataset.navId === activeId);
     });
+    syncLostFloatDock();
   }
 
   function syncUrlHash() {
@@ -231,11 +241,49 @@
     });
   });
 
+  function openLostFormOverlay() {
+    lastFocusedEl = document.activeElement;
+    closeModal();
+    closeMobileMenu();
+    lostFormOverlay.classList.add("is-open");
+    lostFormOverlay.setAttribute("aria-hidden", "false");
+    lostFormBackBtn.focus();
+  }
+  function closeLostFormOverlay() {
+    lostFormOverlay.classList.remove("is-open");
+    lostFormOverlay.setAttribute("aria-hidden", "true");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
+  }
+  function openFoundOverlay() {
+    lastFocusedEl = document.activeElement;
+    closeModal();
+    closeMobileMenu();
+    foundOverlay.classList.add("is-open");
+    foundOverlay.setAttribute("aria-hidden", "false");
+    foundBackBtn.focus();
+  }
+  function closeFoundOverlay() {
+    foundOverlay.classList.remove("is-open");
+    foundOverlay.setAttribute("aria-hidden", "true");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
+  }
+
+  openLostRegBtn.addEventListener("click", openLostFormOverlay);
+  lostFormBackBtn.addEventListener("click", closeLostFormOverlay);
+  openFoundRegBtn.addEventListener("click", openFoundOverlay);
+  foundBackBtn.addEventListener("click", closeFoundOverlay);
+
   // Page 1 never scrolls vertically
   hzTrack.addEventListener(
     "wheel",
     (e) => {
-      if (modalBackdrop.classList.contains("is-open") || sitemapPageOverlay.classList.contains("is-open") || sitesOverlay.classList.contains("is-open")) return;
+      if (
+        modalBackdrop.classList.contains("is-open") ||
+        sitemapPageOverlay.classList.contains("is-open") ||
+        sitesOverlay.classList.contains("is-open") ||
+        lostFormOverlay.classList.contains("is-open") ||
+        foundOverlay.classList.contains("is-open")
+      ) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (currentPanel === 1) {
         e.preventDefault();
@@ -369,7 +417,11 @@
         const tgt = btn.dataset.smTarget;
         closeSitemapModal();
         if (act === "sites") openSitesModal();
-        else if (act === "lost-sub") goToPanel(2, { mode: "lost", subtab: tgt });
+        else if (act === "lost-sub") {
+          goToPanel(2, { mode: "lost" });
+          if (tgt === "report-lost") openLostFormOverlay();
+          else if (tgt === "report-found") openFoundOverlay();
+        }
         else runAction(act, tgt);
       });
     });
@@ -390,13 +442,21 @@
   // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (sitesOverlay.classList.contains("is-open")) closeSitesModal();
+      if (lostFormOverlay.classList.contains("is-open")) closeLostFormOverlay();
+      else if (foundOverlay.classList.contains("is-open")) closeFoundOverlay();
+      else if (sitesOverlay.classList.contains("is-open")) closeSitesModal();
       else if (sitemapPageOverlay.classList.contains("is-open")) closeSitemapModal();
       else closeModal();
       closeMobileMenu();
       return;
     }
-    if (modalBackdrop.classList.contains("is-open") || sitemapPageOverlay.classList.contains("is-open") || sitesOverlay.classList.contains("is-open")) return;
+    if (
+      modalBackdrop.classList.contains("is-open") ||
+      sitemapPageOverlay.classList.contains("is-open") ||
+      sitesOverlay.classList.contains("is-open") ||
+      lostFormOverlay.classList.contains("is-open") ||
+      foundOverlay.classList.contains("is-open")
+    ) return;
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
     if (e.key === "ArrowRight") goToPanel(2);
     if (e.key === "ArrowLeft") goToPanel(1);
@@ -587,19 +647,6 @@
   newsNextBtn.addEventListener("click", () => { newsOffset += 1; renderNews(); });
 
   // ==================== Mode Switching (認養專區 / 走失與拾獲) ====================
-  function setLostSubtab(sub) {
-    currentLostSubtab = sub;
-    lostSubtabBtns.forEach((b) => {
-      const act = b.dataset.lostSubtab === sub;
-      b.classList.toggle("is-active", act);
-      b.setAttribute("aria-selected", String(act));
-    });
-    lostListPane.hidden = sub !== "list";
-    lostFormPane.hidden = sub !== "report-lost";
-    foundPane.hidden = sub !== "report-found";
-    if (sub === "list") renderLost();
-  }
-
   function setCatalogMode(mode, opts = {}) {
     currentMode = mode === "lost" ? "lost" : "adopt";
     catalogHeading.textContent = currentMode === "lost" ? "走失與拾獲" : "認養專區";
@@ -615,7 +662,7 @@
       lostPage = 1;
     }
     if (currentMode === "lost") {
-      setLostSubtab(opts.subtab || currentLostSubtab || "list");
+      renderLost();
     } else {
       renderAdopt();
     }
@@ -625,7 +672,6 @@
   }
 
   modeBtns.forEach((btn) => btn.addEventListener("click", () => setCatalogMode(btn.dataset.hzMode)));
-  lostSubtabBtns.forEach((btn) => btn.addEventListener("click", () => setLostSubtab(btn.dataset.lostSubtab)));
 
   // ==================== Adopt View ====================
   speciesTabBtns.forEach((tab) => {
@@ -1153,8 +1199,9 @@
     const jump = document.getElementById("goToNewLostBtn");
     if (jump) {
       jump.addEventListener("click", () => {
+        closeLostFormOverlay();
         lostPage = 1;
-        setLostSubtab("list");
+        goToPanel(2, { mode: "lost" });
       });
     }
     lostReportForm.reset();

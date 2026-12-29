@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css?v=20261228-7" />
-  <link rel="stylesheet" href="./preview-horizontal.css?v=20261229-9" />
+  <link rel="stylesheet" href="./preview-horizontal.css?v=20261229-11" />
 </head>
 <body class="mode-desktop hz-body">
   <!-- Studio Preview Bar -->
@@ -257,15 +257,9 @@
                     <nav class="hz-pagination" id="hzPagination" aria-label="認養清單分頁"></nav>
                   </div>
 
-                  <!-- ===== LOST & FOUND VIEW (圖二、圖三功能整合) ===== -->
+                  <!-- ===== LOST & FOUND VIEW (預設協尋公告；協尋登記／拾獲登記移至右側懸浮膠囊並跳新頁) ===== -->
                   <div id="hzLostView" hidden>
-                    <div class="hz-lost-subtabs" role="tablist" aria-label="走失與拾獲功能切換">
-                      <button type="button" class="hz-subtab-btn is-active" data-lost-subtab="list" role="tab" aria-selected="true">協尋公告</button>
-                      <button type="button" class="hz-subtab-btn" data-lost-subtab="report-lost" role="tab" aria-selected="false">我的毛孩走失了</button>
-                      <button type="button" class="hz-subtab-btn" data-lost-subtab="report-found" role="tab" aria-selected="false">我拾獲了動物</button>
-                    </div>
-
-                    <!-- Sub-tab 1: 協尋公告 -->
+                    <!-- 協尋公告 -->
                     <div id="hzLostListPane">
                       <div class="hz-filter-card hz-lost-filter-card">
                         <div class="hz-lost-filter-grid">
@@ -340,131 +334,6 @@
                       <div class="hz-catalog-grid" id="hzLostGrid"></div>
                       <nav class="hz-pagination" id="hzLostPagination" aria-label="協尋公告分頁"></nav>
                     </div>
-
-                    <!-- Sub-tab 2: 我的毛孩走失了 -->
-                    <div id="hzLostFormPane" hidden>
-                      <div class="hz-alert-banner" role="note">
-                        先撥打動物之家比對是否已入所：<strong>南屯 <a href="tel:04-23850949">04-23850949</a></strong>、<strong>后里 <a href="tel:04-25588024">04-25588024</a></strong>。協尋資料可公告 6 個月，不限臺中市民。
-                      </div>
-                      <form class="hz-form-card" id="hzLostReportForm" novalidate>
-                        <div class="hz-form-grid">
-                          <label class="hz-stack-field" for="lfName">
-                            <span>毛孩名字 <em class="hz-req">*必填</em></span>
-                            <input type="text" id="lfName" class="hz-input" required placeholder="例如：小花" />
-                          </label>
-                          <label class="hz-stack-field" for="lfSpecies">
-                            <span>種類 <em class="hz-req">*必填</em></span>
-                            <select id="lfSpecies" class="hz-select" required>
-                              <option value="">請選擇</option>
-                              <option value="犬">狗</option>
-                              <option value="貓">貓</option>
-                              <option value="其他">其他</option>
-                            </select>
-                          </label>
-                          <label class="hz-stack-field" for="lfSex">
-                            <span>性別 <em class="hz-req">*必填</em></span>
-                            <select id="lfSex" class="hz-select" required>
-                              <option value="">請選擇</option>
-                              <option value="公">公</option>
-                              <option value="母">母</option>
-                              <option value="不詳">不詳</option>
-                            </select>
-                          </label>
-                          <label class="hz-stack-field" for="lfDate">
-                            <span>走失日期 <em class="hz-req">*必填</em></span>
-                            <input type="date" id="lfDate" class="hz-input" required />
-                          </label>
-                          <label class="hz-stack-field" for="lfDistrict">
-                            <span>走失行政區 <em class="hz-req">*必填</em></span>
-                            <select id="lfDistrict" class="hz-select" required>
-                              <option value="">請選擇</option>
-                            </select>
-                          </label>
-                          <label class="hz-stack-field" for="lfChip">
-                            <span>晶片號碼（選填，公開時後三碼遮蔽為 ***）</span>
-                            <input type="text" id="lfChip" class="hz-input" placeholder="無可留白，例如：900079001234567" />
-                          </label>
-                          <label class="hz-fav-check is-full" for="lfLimbImpaired" style="width:fit-content;">
-                            <input type="checkbox" id="lfLimbImpaired" />
-                            <span>肢體有殘缺／需特別照護</span>
-                          </label>
-                          <label class="hz-stack-field is-full" for="lfFeature">
-                            <span>特徵（毛色、體型、項圈、傷疤等） <em class="hz-req">*必填</em></span>
-                            <textarea id="lfFeature" class="hz-textarea" rows="3" required placeholder="請盡量描述外觀、走失地點地標與個性"></textarea>
-                          </label>
-                          <div class="hz-stack-field is-full">
-                            <label for="lfPhoto">照片 <em class="hz-req">*必填</em></label>
-                            <input type="file" id="lfPhoto" class="hz-file-input" accept="image/*" required />
-                            <div class="hz-photo-preview-wrap" id="lfPhotoWrap" hidden>
-                              <img id="lfPhotoPreview" class="hz-photo-preview" alt="上傳的走失動物照片預覽" />
-                            </div>
-                          </div>
-                          <label class="hz-stack-field is-full" for="lfPhone">
-                            <span>聯絡電話 <em class="hz-req">*必填</em></span>
-                            <input type="tel" id="lfPhone" class="hz-input" required placeholder="例如：0912-345-678" />
-                          </label>
-                        </div>
-                        <p class="hz-form-feedback" id="lfFeedback" role="status" aria-live="polite"></p>
-                        <div class="hz-form-actions">
-                          <button type="submit" class="hz-primary-btn">刊登協尋</button>
-                        </div>
-                      </form>
-                    </div>
-
-                    <!-- Sub-tab 3: 我拾獲了動物 -->
-                    <div id="hzFoundPane" hidden>
-                      <div class="hz-found-layout">
-                        <section class="hz-found-steps-card" aria-labelledby="hzFoundStepsTitle">
-                          <h3 id="hzFoundStepsTitle">送交流程</h3>
-                          <ol class="hz-found-steps">
-                            <li><span class="hz-step-num" aria-hidden="true">1</span><div><strong>先確認安全</strong><p>勿強行抓取；受傷或有立即危險請撥急難救助專線 <a href="tel:04-23850949">04-23850949</a>（非上班時間撥 1999）。</p></div></li>
-                            <li><span class="hz-step-num" aria-hidden="true">2</span><div><strong>尋找飼主線索</strong><p>查看項圈、吊牌；可就近至動物醫院協助免費掃描晶片。</p></div></li>
-                            <li><span class="hz-step-num" aria-hidden="true">3</span><div><strong>帶動物與本人身分證件</strong><p>親送至臺中市動物之家（南屯／后里園區，每日 10:00–12:00、13:30–16:00）。</p></div></li>
-                            <li><span class="hz-step-num" aria-hidden="true">4</span><div><strong>現場掃描晶片</strong><p>有晶片資料即由園區人員通知飼主領回。</p></div></li>
-                            <li><span class="hz-step-num" aria-hidden="true">5</span><div><strong>填寫拾獲動物切結書</strong><p>現場簽署送交聲明書，完成通報登記。</p></div></li>
-                            <li><span class="hz-step-num" aria-hidden="true">6</span><div><strong>入所收容</strong><p>公告 12 日供飼主認領，逾期未認領後視健康狀況開放認養。</p></div></li>
-                          </ol>
-                        </section>
-
-                        <form class="hz-form-card" id="hzFoundForm" novalidate>
-                          <h3 class="hz-found-form-title">拾獲資料預填</h3>
-                          <p class="hz-found-form-desc">先填好再列印，到現場更快。正式表單以園區提供者為準。</p>
-                          <div class="hz-form-grid is-single">
-                            <label class="hz-stack-field" for="ffName">
-                              <span>拾獲人姓名 <em class="hz-req">*必填</em></span>
-                              <input type="text" id="ffName" class="hz-input" required placeholder="請輸入真實姓名" />
-                            </label>
-                            <label class="hz-stack-field" for="ffPhone">
-                              <span>聯絡電話 <em class="hz-req">*必填</em></span>
-                              <input type="tel" id="ffPhone" class="hz-input" required placeholder="例如：0912-345-678" />
-                            </label>
-                            <label class="hz-stack-field" for="ffDate">
-                              <span>拾獲日期 <em class="hz-req">*必填</em></span>
-                              <input type="date" id="ffDate" class="hz-input" required />
-                            </label>
-                            <label class="hz-stack-field" for="ffDistrict">
-                              <span>拾獲行政區 <em class="hz-req">*必填</em></span>
-                              <select id="ffDistrict" class="hz-select" required>
-                                <option value="">請選擇</option>
-                              </select>
-                            </label>
-                            <label class="hz-stack-field" for="ffPlace">
-                              <span>拾獲地點 <em class="hz-req">*必填</em></span>
-                              <input type="text" id="ffPlace" class="hz-input" required placeholder="請填寫路名與明顯地標" />
-                            </label>
-                            <label class="hz-stack-field" for="ffFeature">
-                              <span>動物種類與特徵 <em class="hz-req">*必填</em></span>
-                              <textarea id="ffFeature" class="hz-textarea" rows="3" required placeholder="例如：銀虎斑成貓、綠眼、未見項圈"></textarea>
-                            </label>
-                          </div>
-                          <p class="hz-form-feedback" id="ffFeedback" role="status" aria-live="polite"></p>
-                          <div class="hz-form-actions">
-                            <button type="submit" class="hz-primary-btn">產生預填單</button>
-                          </div>
-                        </form>
-                      </div>
-                      <div class="hz-print-slip" id="hzPrintSlip" hidden></div>
-                    </div>
                   </div>
 
                   <p class="demo-disclaimer">※ 本頁動物清單、刊登與回報功能為原型示意資料（每頁顯示 3×5 共 15 張卡片），實際案件與正式表單請依臺中市動物保護防疫處官網公告為準。</p>
@@ -480,6 +349,30 @@
               </footer>
             </section>
           </main>
+
+          <!-- Floating Right White Capsule (圖二風格：僅於「走失與拾獲」頁面顯示，點按開新頁) -->
+          <aside class="hz-lost-float-dock" id="hzLostFloatDock" aria-label="走失與拾獲快捷登記" hidden>
+            <button type="button" class="hz-float-btn" id="hzOpenLostRegBtn" aria-label="開啟協尋登記新頁面">
+              <span class="hz-float-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>
+                  <path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/>
+                </svg>
+              </span>
+              <span class="hz-float-label">協尋登記</span>
+            </button>
+            <span class="hz-float-divider" aria-hidden="true"></span>
+            <button type="button" class="hz-float-btn is-found" id="hzOpenFoundRegBtn" aria-label="開啟拾獲登記新頁面">
+              <span class="hz-float-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                  <path d="M14 2v6h6"/>
+                  <path d="M12 18v-6M9 15h6"/>
+                </svg>
+              </span>
+              <span class="hz-float-label">拾獲登記</span>
+            </button>
+          </aside>
         </div>
       </div>
 
@@ -537,6 +430,149 @@
         </div>
       </div>
 
+      <!-- Dedicated Full-Page Overlay: 協尋登記（我的毛孩走失了） -->
+      <div class="sitemap-page-overlay" id="hzLostFormOverlay" role="dialog" aria-modal="true" aria-labelledby="hzLostFormTitle" aria-hidden="true">
+        <div class="sitemap-page-shell hz-reg-shell">
+          <div class="sitemap-page-topbar">
+            <button type="button" class="sitemap-back-btn" id="hzLostFormBackBtn">← 返回走失與拾獲</button>
+            <span class="sitemap-breadcrumb">首頁 › 走失與拾獲 › <strong>協尋登記</strong></span>
+          </div>
+          <div class="sitemap-page-body">
+            <h2 class="hz-sites-title" id="hzLostFormTitle">協尋登記（我的毛孩走失了）</h2>
+            <div class="hz-alert-banner" role="note">
+              先撥打動物之家比對是否已入所：<strong>南屯 <a href="tel:04-23850949">04-23850949</a></strong>、<strong>后里 <a href="tel:04-25588024">04-25588024</a></strong>。協尋資料可公告 6 個月，不限臺中市民。
+            </div>
+            <form class="hz-form-card" id="hzLostReportForm" novalidate>
+              <div class="hz-form-grid">
+                <label class="hz-stack-field" for="lfName">
+                  <span>毛孩名字 <em class="hz-req">*必填</em></span>
+                  <input type="text" id="lfName" class="hz-input" required placeholder="例如：小花" />
+                </label>
+                <label class="hz-stack-field" for="lfSpecies">
+                  <span>種類 <em class="hz-req">*必填</em></span>
+                  <select id="lfSpecies" class="hz-select" required>
+                    <option value="">請選擇</option>
+                    <option value="犬">狗</option>
+                    <option value="貓">貓</option>
+                    <option value="其他">其他</option>
+                  </select>
+                </label>
+                <label class="hz-stack-field" for="lfSex">
+                  <span>性別 <em class="hz-req">*必填</em></span>
+                  <select id="lfSex" class="hz-select" required>
+                    <option value="">請選擇</option>
+                    <option value="公">公</option>
+                    <option value="母">母</option>
+                    <option value="不詳">不詳</option>
+                  </select>
+                </label>
+                <label class="hz-stack-field" for="lfDate">
+                  <span>走失日期 <em class="hz-req">*必填</em></span>
+                  <input type="date" id="lfDate" class="hz-input" required />
+                </label>
+                <label class="hz-stack-field" for="lfDistrict">
+                  <span>走失行政區 <em class="hz-req">*必填</em></span>
+                  <select id="lfDistrict" class="hz-select" required>
+                    <option value="">請選擇</option>
+                  </select>
+                </label>
+                <label class="hz-stack-field" for="lfChip">
+                  <span>晶片號碼（選填，公開時後三碼遮蔽為 ***）</span>
+                  <input type="text" id="lfChip" class="hz-input" placeholder="無可留白，例如：900079001234567" />
+                </label>
+                <label class="hz-fav-check is-full" for="lfLimbImpaired" style="width:fit-content;">
+                  <input type="checkbox" id="lfLimbImpaired" />
+                  <span>肢體有殘缺／需特別照護</span>
+                </label>
+                <label class="hz-stack-field is-full" for="lfFeature">
+                  <span>特徵（毛色、體型、項圈、傷疤等） <em class="hz-req">*必填</em></span>
+                  <textarea id="lfFeature" class="hz-textarea" rows="3" required placeholder="請盡量描述外觀、走失地點地標與個性"></textarea>
+                </label>
+                <div class="hz-stack-field is-full">
+                  <label for="lfPhoto">照片 <em class="hz-req">*必填</em></label>
+                  <input type="file" id="lfPhoto" class="hz-file-input" accept="image/*" required />
+                  <div class="hz-photo-preview-wrap" id="lfPhotoWrap" hidden>
+                    <img id="lfPhotoPreview" class="hz-photo-preview" alt="上傳的走失動物照片預覽" />
+                  </div>
+                </div>
+                <label class="hz-stack-field is-full" for="lfPhone">
+                  <span>聯絡電話 <em class="hz-req">*必填</em></span>
+                  <input type="tel" id="lfPhone" class="hz-input" required placeholder="例如：0912-345-678" />
+                </label>
+              </div>
+              <p class="hz-form-feedback" id="lfFeedback" role="status" aria-live="polite"></p>
+              <div class="hz-form-actions">
+                <button type="submit" class="hz-primary-btn">刊登協尋</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Full-Page Overlay: 拾獲登記（我拾獲了動物） -->
+      <div class="sitemap-page-overlay" id="hzFoundOverlay" role="dialog" aria-modal="true" aria-labelledby="hzFoundTitle" aria-hidden="true">
+        <div class="sitemap-page-shell hz-sites-shell">
+          <div class="sitemap-page-topbar">
+            <button type="button" class="sitemap-back-btn" id="hzFoundBackBtn">← 返回走失與拾獲</button>
+            <span class="sitemap-breadcrumb">首頁 › 走失與拾獲 › <strong>拾獲登記</strong></span>
+          </div>
+          <div class="sitemap-page-body">
+            <h2 class="hz-sites-title" id="hzFoundTitle">拾獲登記（我拾獲了動物）</h2>
+            <div class="hz-found-layout">
+              <section class="hz-found-steps-card" aria-labelledby="hzFoundStepsTitle">
+                <h3 id="hzFoundStepsTitle">送交流程</h3>
+                <ol class="hz-found-steps">
+                  <li><span class="hz-step-num" aria-hidden="true">1</span><div><strong>先確認安全</strong><p>勿強行抓取；受傷或有立即危險請撥急難救助專線 <a href="tel:04-23850949">04-23850949</a>（非上班時間撥 1999）。</p></div></li>
+                  <li><span class="hz-step-num" aria-hidden="true">2</span><div><strong>尋找飼主線索</strong><p>查看項圈、吊牌；可就近至動物醫院協助免費掃描晶片。</p></div></li>
+                  <li><span class="hz-step-num" aria-hidden="true">3</span><div><strong>帶動物與本人身分證件</strong><p>親送至臺中市動物之家（南屯／后里園區，每日 10:00–12:00、13:30–16:00）。</p></div></li>
+                  <li><span class="hz-step-num" aria-hidden="true">4</span><div><strong>現場掃描晶片</strong><p>有晶片資料即由園區人員通知飼主領回。</p></div></li>
+                  <li><span class="hz-step-num" aria-hidden="true">5</span><div><strong>填寫拾獲動物切結書</strong><p>現場簽署送交聲明書，完成通報登記。</p></div></li>
+                  <li><span class="hz-step-num" aria-hidden="true">6</span><div><strong>入所收容</strong><p>公告 12 日供飼主認領，逾期未認領後視健康狀況開放認養。</p></div></li>
+                </ol>
+              </section>
+
+              <form class="hz-form-card" id="hzFoundForm" novalidate>
+                <h3 class="hz-found-form-title">拾獲資料預填</h3>
+                <p class="hz-found-form-desc">先填好再列印，到現場更快。正式表單以園區提供者為準。</p>
+                <div class="hz-form-grid is-single">
+                  <label class="hz-stack-field" for="ffName">
+                    <span>拾獲人姓名 <em class="hz-req">*必填</em></span>
+                    <input type="text" id="ffName" class="hz-input" required placeholder="請輸入真實姓名" />
+                  </label>
+                  <label class="hz-stack-field" for="ffPhone">
+                    <span>聯絡電話 <em class="hz-req">*必填</em></span>
+                    <input type="tel" id="ffPhone" class="hz-input" required placeholder="例如：0912-345-678" />
+                  </label>
+                  <label class="hz-stack-field" for="ffDate">
+                    <span>拾獲日期 <em class="hz-req">*必填</em></span>
+                    <input type="date" id="ffDate" class="hz-input" required />
+                  </label>
+                  <label class="hz-stack-field" for="ffDistrict">
+                    <span>拾獲行政區 <em class="hz-req">*必填</em></span>
+                    <select id="ffDistrict" class="hz-select" required>
+                      <option value="">請選擇</option>
+                    </select>
+                  </label>
+                  <label class="hz-stack-field" for="ffPlace">
+                    <span>拾獲地點 <em class="hz-req">*必填</em></span>
+                    <input type="text" id="ffPlace" class="hz-input" required placeholder="請填寫路名與明顯地標" />
+                  </label>
+                  <label class="hz-stack-field" for="ffFeature">
+                    <span>動物種類與特徵 <em class="hz-req">*必填</em></span>
+                    <textarea id="ffFeature" class="hz-textarea" rows="3" required placeholder="例如：銀虎斑成貓、綠眼、未見項圈"></textarea>
+                  </label>
+                </div>
+                <p class="hz-form-feedback" id="ffFeedback" role="status" aria-live="polite"></p>
+                <div class="hz-form-actions">
+                  <button type="submit" class="hz-primary-btn">產生預填單</button>
+                </div>
+              </form>
+            </div>
+            <div class="hz-print-slip" id="hzPrintSlip" hidden></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Unified Modal -->
       <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
         <div class="modal-card hz-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -548,7 +584,7 @@
   </div>
 
   <script src="./data.js?v=20261228-7"></script>
-  <script src="./preview-horizontal-data.js?v=20261229-9"></script>
-  <script src="./preview-horizontal.js?v=20261229-9"></script>
+  <script src="./preview-horizontal-data.js?v=20261229-10"></script>
+  <script src="./preview-horizontal.js?v=20261229-10"></script>
 </body>
 </html>
