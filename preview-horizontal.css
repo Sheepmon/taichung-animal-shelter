@@ -1224,7 +1224,13 @@ body.mode-mobile .hz-form-grid,
 body.mode-mobile .hz-found-layout,
 body.mode-mobile .hz-modal-head,
 body.mode-mobile .hz-detail-grid { grid-template-columns: 1fr; }
+body.mode-mobile .hz-sites-grid { grid-template-columns: 1fr; }
+body.mode-mobile .hz-sites-filter-grid { grid-template-columns: 1fr; }
 body.mode-mobile .hz-modal-photo { width: 100%; height: 190px; }
+
+@media (max-width: 1040px) {
+  .hz-sites-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 960px) {
   .hz-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1268,7 +1274,120 @@ body.mode-mobile .hz-modal-photo { width: 100%; height: 190px; }
   .hz-found-layout,
   .hz-modal-head,
   .hz-detail-grid { grid-template-columns: 1fr; }
+  .hz-sites-grid { grid-template-columns: 1fr; }
+  .hz-sites-filter-grid { grid-template-columns: 1fr; }
   .hz-modal-photo { width: 100%; height: 190px; }
+}
+
+/* ==================== Partner Adoption Sites Overlay (圖二) ==================== */
+.hz-sites-shell {
+  max-width: 1120px;
+}
+
+.hz-sites-title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 900;
+  color: #1b562b;
+}
+
+.hz-sites-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: #4b5548;
+}
+
+.hz-shelter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: #e7f3d1;
+  border: 1.5px solid #96c45a;
+  color: #1b3309;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hz-shelter-strip a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hz-sites-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(240px, 1.2fr);
+  gap: 14px 18px;
+  margin-bottom: 18px;
+}
+
+.hz-sites-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hz-site-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid #e3d6bf;
+  box-shadow: 0 6px 16px rgba(107, 74, 43, 0.06);
+  font-size: 13px;
+  line-height: 1.45;
+  color: #3f493c;
+}
+
+.hz-site-card h3 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #1f3322;
+}
+
+.hz-site-card a {
+  width: fit-content;
+  color: #0e635a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hz-site-card a:hover {
+  color: #a84d0c;
+}
+
+.hz-sites-footer {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hz-apply-station-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  padding: 10px 22px;
+}
+
+.hz-apply-station-btn:hover {
+  background: #1b562b;
+  color: #fffdf5;
+}
+
+.hz-sites-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: #555e50;
 }
 
 /* Print only prefill slip cleanly */

@@ -349,12 +349,25 @@ window.HZ_PREVIEW_DATA = (() => {
     }
   ];
 
+  const partnerStores = [
+    { name: "東森寵物雲沙鹿店", district: "沙鹿區", addr: "臺中市沙鹿區台灣大道7段281號", phone: "04-26330281" },
+    { name: "東森寵物雲中清店", district: "北屯區", addr: "臺中市北屯區后庄北路11號", phone: "04-24267066" },
+    { name: "東森寵物雲大雅店", district: "北區", addr: "臺中市北區中清路1段629號", phone: "04-22991000" },
+    { name: "東森寵物雲逢甲店", district: "西屯區", addr: "臺中市西屯區逢甲路206號", phone: "04-24518251" },
+    { name: "東森寵物雲澄清店", district: "西屯區", addr: "臺中市西屯區西屯路三段92-1號", phone: "04-24618811" },
+    { name: "深耕寵物森林園區", district: "太平區", addr: "臺中市太平區山田路26巷5號", phone: "04-22759189" },
+    { name: "魚中魚文心店", district: "南屯區", addr: "臺中市南屯區文心路一段372號", phone: "04-23292999" },
+    { name: "魚中魚北屯店", district: "北屯區", addr: "臺中市文心路四段319號", phone: "04-22478866" },
+    { name: "魚中魚南屯店", district: "南屯區", addr: "臺中市南屯區五權西路二段78、80號", phone: "04-24732266" },
+    { name: "魚中魚大里店", district: "大里區", addr: "臺中市大里區國光路二段505號", phone: "04-24073388" },
+    { name: "魚中魚文昌店", district: "北屯區", addr: "臺中市文心路四段806號", phone: "04-22368818" },
+    { name: "魚中魚豐原店", district: "豐原區", addr: "臺中市豐原區豐原大道6段835號", phone: "04-25158666" }
+  ];
+
   return {
     adopt: {
-      all: adoptAll,
       dog: adoptAll.filter((x) => x.species === "dog"),
       cat: adoptAll.filter((x) => x.species === "cat"),
-      bird: [],
       other: []
     },
     lost: [...baseLost, ...extraLost].map((item) => ({
@@ -362,6 +375,7 @@ window.HZ_PREVIEW_DATA = (() => {
       district: (item.area || "").split("・")[0] || "臺中市"
     })),
     districts,
-    sites
+    sites,
+    partnerStores
   };
 })();

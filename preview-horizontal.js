@@ -78,6 +78,14 @@
   const ffFeedback = document.getElementById("ffFeedback");
   const printSlip = document.getElementById("hzPrintSlip");
 
+  // Partner sites full-page overlay (圖二)
+  const sitesOverlay = document.getElementById("hzSitesOverlay");
+  const sitesBackBtn = document.getElementById("hzSitesBackBtn");
+  const siteDistrictSel = document.getElementById("hzSiteDistrict");
+  const siteKeywordInput = document.getElementById("hzSiteKeyword");
+  const sitesGrid = document.getElementById("hzSitesGrid");
+  const sitesCount = document.getElementById("hzSitesCount");
+
   // Modal & device switcher
   const modalBackdrop = document.getElementById("modalBackdrop");
   const modalContent = document.getElementById("modalContent");
@@ -90,7 +98,7 @@
   let currentPanel = 1;
   let currentMode = "adopt"; // adopt | lost
   let currentLostSubtab = "list"; // list | report-lost | report-found
-  let currentSpecies = "all";
+  let currentSpecies = "dog";
   let currentSource = "all";
   let favOnly = false;
   let searchQuery = "";
@@ -211,7 +219,7 @@
   hzTrack.addEventListener(
     "wheel",
     (e) => {
-      if (modalBackdrop.classList.contains("is-open") || sitemapPageOverlay.classList.contains("is-open")) return;
+      if (modalBackdrop.classList.contains("is-open") || sitemapPageOverlay.classList.contains("is-open") || sitesOverlay.classList.contains("is-open")) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (currentPanel === 1) {
         e.preventDefault();
@@ -366,12 +374,13 @@
   // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (sitemapPageOverlay.classList.contains("is-open")) closeSitemapModal();
+      if (sitesOverlay.classList.contains("is-open")) closeSitesModal();
+      else if (sitemapPageOverlay.classList.contains("is-open")) closeSitemapModal();
       else closeModal();
       closeMobileMenu();
       return;
     }
-    if (modalBackdrop.classList.contains("is-open") || sitemapPageOverlay.classList.contains("is-open")) return;
+    if (modalBackdrop.classList.contains("is-open") || sitemapPageOverlay.classList.contains("is-open") || sitesOverlay.classList.contains("is-open")) return;
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
     if (e.key === "ArrowRight") goToPanel(2);
     if (e.key === "ArrowLeft") goToPanel(1);
@@ -644,25 +653,60 @@
     renderAdopt();
   });
 
-  function openSitesModal() {
-    const cards = (P.sites || [])
+  // Populate partner store districts for the sites overlay
+  function populateSiteDistricts() {
+    const uniq = [...new Set((P.partnerStores || []).map((s) => s.district))];
+    uniq.forEach((d) => {
+      const opt = document.createElement("option");
+      opt.value = d;
+      opt.textContent = d;
+      siteDistrictSel.appendChild(opt);
+    });
+  }
+
+  function renderPartnerSites() {
+    const dist = siteDistrictSel.value;
+    const q = siteKeywordInput.value.trim().toLowerCase();
+    let list = P.partnerStores || [];
+    if (dist !== "all") list = list.filter((s) => s.district === dist);
+    if (q) list = list.filter((s) => [s.name, s.addr, s.district, s.phone].join(" ").toLowerCase().includes(q));
+    sitesCount.textContent = `共 ${list.length} 家合作據點`;
+    if (!list.length) {
+      sitesGrid.innerHTML = `<div class="pet-empty-card" style="grid-column:1/-1;"><h3>找不到符合條件的合作據點</h3></div>`;
+      return;
+    }
+    sitesGrid.innerHTML = list
       .map(
         (s) => `
-        <div class="modal-info-box is-${esc(s.accent)}">
-          <h4>${esc(s.name)}（${esc(s.type)}）</h4>
-          <p>${esc(s.addr)}<br />${esc(s.hours)}<br />${esc(s.note)}</p>
-          <a class="modal-phone" href="tel:${esc(s.phone)}">📞 ${esc(s.phone)}</a>
-        </div>`
+        <article class="hz-site-card">
+          <h3>${esc(s.name)}</h3>
+          <span>${esc(s.addr)}</span>
+          <a href="tel:${esc(s.phone)}">${esc(s.phone)}</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.addr)}" target="_blank" rel="noopener noreferrer">地圖導航</a>
+        </article>`
       )
       .join("");
-    showModal(`
-      <span class="modal-badge is-green">認養據點</span>
-      <h3 class="modal-title" id="modalTitle">臺中市認養據點一覽</h3>
-      <p class="modal-lead">除了南屯與后里雙園區外，臺中市亦與逾 60 家友善寵物門市合作推動「益起認養吧」計畫。</p>
-      <div class="modal-cards">${cards}</div>
-      <a class="modal-cta" href="https://www.animal.taichung.gov.tw/1521448/1521481/1521486/1935467/1935473/post" target="_blank" rel="noopener noreferrer">查看完整合作門市 ↗</a>
-    `);
   }
+
+  function openSitesModal() {
+    lastFocusedEl = document.activeElement;
+    closeModal();
+    closeMobileMenu();
+    renderPartnerSites();
+    sitesOverlay.classList.add("is-open");
+    sitesOverlay.setAttribute("aria-hidden", "false");
+    sitesBackBtn.focus();
+  }
+
+  function closeSitesModal() {
+    sitesOverlay.classList.remove("is-open");
+    sitesOverlay.setAttribute("aria-hidden", "true");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
+  }
+
+  sitesBackBtn.addEventListener("click", closeSitesModal);
+  siteDistrictSel.addEventListener("change", renderPartnerSites);
+  siteKeywordInput.addEventListener("input", renderPartnerSites);
   browseSitesBtn.addEventListener("click", openSitesModal);
 
   function renderCheckPill(label, checked) {
@@ -768,8 +812,6 @@
       catalogGrid.className = "hz-catalog-grid is-empty-state";
       const emptyMsg = favOnly
         ? "目前還沒有收藏的動物，點擊卡片右上角愛心即可加入收藏！"
-        : currentSpecies === "bird"
-        ? "目前暫無開放認養之鳥類動物。"
         : currentSpecies === "other"
         ? "目前暫無開放認養之其他動物。"
         : "找不到符合目前篩選條件的動物資料，請調整來源或關鍵字再試試。";
@@ -1132,6 +1174,7 @@
 
   // Boot
   populateDistricts();
+  populateSiteDistricts();
   saveFavs();
   renderNav();
   renderHero(0);

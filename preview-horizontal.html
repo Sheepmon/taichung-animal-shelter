@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css?v=20261228-7" />
-  <link rel="stylesheet" href="./preview-horizontal.css?v=20261229-7" />
+  <link rel="stylesheet" href="./preview-horizontal.css?v=20261229-8" />
 </head>
 <body class="mode-desktop hz-body">
   <!-- Studio Preview Bar -->
@@ -174,10 +174,8 @@
 
                     <div class="hz-filter-card">
                       <div class="hz-species-tabs" id="hzSpeciesTabs" role="tablist" aria-label="篩選動物種類">
-                        <button type="button" class="pet-tab is-active" data-pet-tab="all" role="tab" aria-selected="true">全部</button>
-                        <button type="button" class="pet-tab" data-pet-tab="dog" role="tab" aria-selected="false">狗狗</button>
+                        <button type="button" class="pet-tab is-active" data-pet-tab="dog" role="tab" aria-selected="true">狗狗</button>
                         <button type="button" class="pet-tab" data-pet-tab="cat" role="tab" aria-selected="false">貓咪</button>
-                        <button type="button" class="pet-tab" data-pet-tab="bird" role="tab" aria-selected="false">鳥類</button>
                         <button type="button" class="pet-tab" data-pet-tab="other" role="tab" aria-selected="false">
                           <svg viewBox="0 0 64 64" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
                           <span>其他</span>
@@ -235,7 +233,6 @@
                               <option value="all">全部</option>
                               <option value="犬">狗</option>
                               <option value="貓">貓</option>
-                              <option value="鳥">鳥</option>
                               <option value="其他">其他</option>
                             </select>
                           </label>
@@ -275,7 +272,6 @@
                               <option value="">請選擇</option>
                               <option value="犬">狗</option>
                               <option value="貓">貓</option>
-                              <option value="鳥">鳥</option>
                               <option value="其他">其他</option>
                             </select>
                           </label>
@@ -408,6 +404,49 @@
         </div>
       </div>
 
+      <!-- Partner Adoption Sites Full-Page Overlay (圖二：合作認養據點) -->
+      <div class="sitemap-page-overlay" id="hzSitesOverlay" role="dialog" aria-modal="true" aria-labelledby="hzSitesTitle" aria-hidden="true">
+        <div class="sitemap-page-shell hz-sites-shell">
+          <div class="sitemap-page-topbar">
+            <button type="button" class="sitemap-back-btn" id="hzSitesBackBtn">← 返回認養專區</button>
+            <span class="sitemap-breadcrumb">首頁 › 領養與送養 › <strong>合作認養據點</strong></span>
+          </div>
+          <div class="sitemap-page-body hz-sites-body">
+            <h2 class="hz-sites-title" id="hzSitesTitle">合作認養據點</h2>
+            <p class="hz-sites-desc">「益起認養吧」合作店家。各店可認養的動物不同，出發前請先電洽。</p>
+
+            <div class="hz-shelter-strip">
+              <div>
+                <strong>南屯園區</strong>：臺中市南屯區中台路 601 號｜<a href="tel:04-23850949">04-23850949</a>
+              </div>
+              <div>
+                <strong>后里園區</strong>：臺中市后里區堤防路 370 號｜<a href="tel:04-25588024">04-25588024</a>
+              </div>
+            </div>
+
+            <div class="hz-sites-filter-grid">
+              <label class="hz-stack-field" for="hzSiteDistrict">
+                <span>行政區</span>
+                <select id="hzSiteDistrict" class="hz-select">
+                  <option value="all">全部</option>
+                </select>
+              </label>
+              <label class="hz-stack-field" for="hzSiteKeyword">
+                <span>店名或地址</span>
+                <input type="search" id="hzSiteKeyword" class="hz-input" placeholder="例如：文心" />
+              </label>
+            </div>
+
+            <div class="hz-sites-grid" id="hzSitesGrid"></div>
+
+            <div class="hz-sites-footer">
+              <a class="hz-secondary-btn hz-apply-station-btn" href="https://www.animal.taichung.gov.tw/1521448/1521481/1521486/1935467/1935473/post" target="_blank" rel="noopener noreferrer">申請成為認養站</a>
+              <span class="hz-sites-count" id="hzSitesCount" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Unified Modal -->
       <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
         <div class="modal-card hz-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -419,7 +458,7 @@
   </div>
 
   <script src="./data.js?v=20261228-7"></script>
-  <script src="./preview-horizontal-data.js?v=20261229-7"></script>
-  <script src="./preview-horizontal.js?v=20261229-7"></script>
+  <script src="./preview-horizontal-data.js?v=20261229-8"></script>
+  <script src="./preview-horizontal.js?v=20261229-8"></script>
 </body>
 </html>
