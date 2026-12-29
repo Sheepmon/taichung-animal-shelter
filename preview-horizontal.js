@@ -1,6 +1,6 @@
 /* =========================================================
    臺中市動物之家 — 橫向滾動測試版控制器（Option C 獨立實驗頁）
-   滑鼠滾輪垂直→橫向轉譯、觸控板橫滑、底部雙頁切換鈕與鍵盤左右鍵
+   滑鼠滾輪於第 1 頁不直向捲動、直接跳第 2 頁；支援觸控滑動與鍵盤左右鍵
    ========================================================= */
 
 (() => {
@@ -8,9 +8,6 @@
   const hzTrack = document.getElementById("hzTrack");
   const panel1 = document.getElementById("hzPanel1");
   const panel2 = document.getElementById("hzPanel2");
-  const dockBtns = [...document.querySelectorAll("[data-hz-go]")];
-  const dockPrev = document.getElementById("hzDockPrev");
-  const dockNext = document.getElementById("hzDockNext");
   const desktopNav = document.getElementById("desktopNav");
   const hamburgerBtn = document.getElementById("hamburgerBtn");
   const mobileAccordion = document.getElementById("mobileAccordion");
@@ -30,6 +27,11 @@
 
   let heroIdx = 0;
   let currentPetTab = "dog";
+  let currentPanel = 1;
+  let wheelLocked = false;
+  let wheelUnlockTimer = null;
+  let touchStartX = 0;
+  let touchStartY = 0;
 
   const esc = (s) =>
     String(s)
@@ -38,52 +40,83 @@
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;");
 
-  function goToPanel(num) {
-    const target = num === 2 ? panel2 : panel1;
-    hzTrack.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
-    updateDock(num);
+  function lockWheel(ms = 650) {
+    wheelLocked = true;
+    clearTimeout(wheelUnlockTimer);
+    wheelUnlockTimer = setTimeout(() => {
+      wheelLocked = false;
+    }, ms);
   }
 
-  function updateDock(activeNum) {
-    dockBtns.forEach((b) => {
-      const isAct = Number(b.dataset.hzGo) === activeNum;
-      b.classList.toggle("is-active", isAct);
-      b.setAttribute("aria-current", isAct ? "page" : "false");
-    });
-    dockPrev.disabled = activeNum === 1;
-    dockNext.disabled = activeNum === 2;
+  function goToPanel(num) {
+    const target = num === 2 ? panel2 : panel1;
+    currentPanel = num === 2 ? 2 : 1;
+    lockWheel(650);
+    hzTrack.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
   }
 
   hzTrack.addEventListener("scroll", () => {
     const mid = hzTrack.clientWidth * 0.5;
-    updateDock(hzTrack.scrollLeft >= mid ? 2 : 1);
+    currentPanel = hzTrack.scrollLeft >= mid ? 2 : 1;
   });
 
-  dockBtns.forEach((b) => b.addEventListener("click", () => goToPanel(Number(b.dataset.hzGo))));
-  dockPrev.addEventListener("click", () => goToPanel(1));
-  dockNext.addEventListener("click", () => goToPanel(2));
   document.querySelectorAll("[data-hz-jump]").forEach((el) => {
-    el.addEventListener("click", () => goToPanel(Number(el.dataset.hzJump)));
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      goToPanel(Number(el.dataset.hzJump));
+    });
   });
 
-  // Translate vertical mouse wheel into smooth horizontal scrolling on desktop
+  // Page 1 never scrolls vertically: any downward wheel jumps directly to Page 2.
+  // On Page 2, scrolling up at the very top jumps back to Page 1.
   hzTrack.addEventListener(
     "wheel",
     (e) => {
       if (modalBackdrop.classList.contains("is-open")) return;
-      if (document.body.classList.contains("mode-mobile")) return;
-      // Allow horizontal trackpad scroll natively
+      // Allow native horizontal trackpad scroll
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      const panel = e.target.closest(".hz-panel");
-      if (panel) {
-        const canScrollDown = e.deltaY > 0 && panel.scrollTop + panel.clientHeight < panel.scrollHeight - 4;
-        const canScrollUp = e.deltaY < 0 && panel.scrollTop > 4;
-        if (canScrollDown || canScrollUp) return;
-      }
-      // At vertical edge of panel -> translate wheel to switch horizontal page!
-      if (Math.abs(e.deltaY) >= 18) {
+
+      if (currentPanel === 1) {
         e.preventDefault();
-        goToPanel(e.deltaY > 0 ? 2 : 1);
+        if (!wheelLocked && e.deltaY > 8) {
+          goToPanel(2);
+        }
+        return;
+      }
+
+      if (currentPanel === 2 && panel2.scrollTop <= 4 && e.deltaY < -8) {
+        e.preventDefault();
+        if (!wheelLocked) {
+          goToPanel(1);
+        }
+      }
+    },
+    { passive: false }
+  );
+
+  // Touch swipe up on Page 1 jumps directly to Page 2 (mirrors wheel behavior)
+  panel1.addEventListener(
+    "touchstart",
+    (e) => {
+      if (!e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  panel1.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!e.touches.length) return;
+      const dx = touchStartX - e.touches[0].clientX;
+      const dy = touchStartY - e.touches[0].clientY;
+      // Block vertical rubber-band scroll on Page 1 and jump to Page 2 on upward swipe
+      if (Math.abs(dy) > Math.abs(dx)) {
+        e.preventDefault();
+        if (!wheelLocked && dy > 36) {
+          goToPanel(2);
+        }
       }
     },
     { passive: false }
@@ -333,7 +366,7 @@
       closeMobileMenu();
       updateMobileFrameScale();
       hzTrack.scrollLeft = 0;
-      updateDock(1);
+      currentPanel = 1;
     });
   });
   window.addEventListener("resize", updateMobileFrameScale);
@@ -344,6 +377,5 @@
   renderNews();
   renderPets("dog");
   renderLost();
-  updateDock(1);
   updateMobileFrameScale();
 })();
