@@ -61,7 +61,7 @@ window.V2_DATA = {
         "欲認養之市民須年滿 18 歲，攜帶身分證正本及牽繩或硬式運輸籠親臨南屯或后里園區現場辦理（恕不受理預約）。",
         "若兩人以上欲認養同一隻犬貓，將採公開抽籤方式辦理；認養中大型犬如無合適載運車輛，可填單申請「GO幸福送養專車」送愛到家服務。"
       ],
-      url: "https://www.animal.taichung.gov.tw/1521489/Lpsimplelist"
+      url: "https://www.animal.taichung.gov.tw/1521490/Lpsimplelist"
     },
     {
       id: "ann-rescue",
@@ -76,37 +76,37 @@ window.V2_DATA = {
     }
   ],
 
-  // 導覽選單（桌面下拉選單 + 手機漢堡手風琴選單共用 — 方案一：5 大主題零重複）
+  // 導覽選單（桌面下拉選單 + 手機漢堡手風琴選單共用 — 依圖一～圖四定案 6 項結構）
   navItems: [
     { id: "home", label: "首頁", action: "scroll", target: "#top" },
     {
       id: "adoption",
-      label: "領養與送養",
+      label: "我要領養",
       children: [
-        { label: "待認養犬貓總覽", action: "scroll", target: "#adoption-section" },
-        { label: "領養與送養入口", action: "link", target: "./adopt.html" },
-        { label: "認養流程與規則", action: "link", target: "./adopt-guide.html" },
-        { label: "無法續養協助", action: "link", target: "./rehome.html" },
-        { label: "GO幸福送養專車", action: "modal", key: "go-happy" },
-        { label: "「益起認養吧」計畫", action: "modal", key: "adopt-together" }
+        { label: "待領養", action: "scroll", target: "#adoption-section" },
+        { label: "合作認養據點", action: "sites", target: "sites" },
+        { label: "GO幸福送養專車送愛到家", action: "modal", key: "go-happy" }
       ]
     },
+    { id: "rehome", label: "無法續養協助", action: "link", target: "./rehome.html" },
     {
       id: "lost-found",
       label: "走失與拾獲",
       children: [
-        { label: "走失協尋專區", action: "scroll", target: "#lost-section" },
-        { label: "拾獲動物辦理與領回", action: "modal", key: "service-lost" }
+        { label: "收容所找找看", action: "lost-filter", target: "拾獲待認領" },
+        { label: "民眾協尋公告", action: "lost-filter", target: "協尋中" },
+        { label: "我的毛孩走失了", action: "lost-reg", target: "report-lost" },
+        { label: "我拾獲了動物", action: "found-reg", target: "report-found" }
       ]
     },
     {
       id: "services",
       label: "園區與服務",
       children: [
-        { label: "雙園區參觀與交通", action: "modal", key: "service-visit" },
-        { label: "寵物遺體火化與植存", action: "modal", key: "service-remains" },
+        { label: "雙園區參觀與交通", action: "parks", key: "service-visit" },
+        { label: "寵物遺體火化與植存", action: "remains", key: "service-remains" },
         { label: "志工專區", action: "modal", key: "volunteer" },
-        { label: "管理策略及動物福利指標", action: "modal", key: "welfare" }
+        { label: "管理策略及動物福利指標", action: "welfare", key: "welfare" }
       ]
     },
     { id: "news", label: "最新消息", action: "scroll", target: "#news-section" }

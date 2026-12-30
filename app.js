@@ -103,6 +103,11 @@
       window.location.href = isMobile ? `${keyOrTarget}?mode=mobile` : keyOrTarget;
     } else if (action === "modal" && D.modals[keyOrTarget]) {
       openInfoModal(D.modals[keyOrTarget]);
+    } else if (["sites","lost-filter","lost-reg","found-reg"].includes(action)) {
+      window.location.href = action === "sites" ? "./preview-horizontal.html#adoption" : "./preview-horizontal.html#lost";
+    } else if (["parks","remains","welfare"].includes(action)) {
+      const map = { parks: "service-visit", remains: "service-remains", welfare: "welfare" };
+      if (D.modals[map[action]]) openInfoModal(D.modals[map[action]]);
     }
   }
 

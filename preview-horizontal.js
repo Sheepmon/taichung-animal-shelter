@@ -72,7 +72,13 @@
   const foundOverlay = document.getElementById("hzFoundOverlay");
   const foundBackBtn = document.getElementById("hzFoundBackBtn");
   const catalogContainer = document.querySelector(".hz-catalog-container");
+  const lostStatusSel = document.getElementById("hzLostStatus");
   const lostSpeciesSel = document.getElementById("hzLostSpecies");
+  const govOverlay = document.getElementById("hzGovOverlay");
+  const govBackBtn = document.getElementById("hzGovBackBtn");
+  const govBreadcrumb = document.getElementById("hzGovBreadcrumb");
+  const govOverlayBody = document.getElementById("hzGovOverlayBody");
+  const G = window.HZ_GOV_DATA || {};
   const lostDistrictSel = document.getElementById("hzLostDistrict");
   const lostKeywordInput = document.getElementById("hzLostKeyword");
   const lostFilterBtn = document.getElementById("hzLostFilterBtn");
@@ -286,7 +292,8 @@
         sitemapPageOverlay.classList.contains("is-open") ||
         sitesOverlay.classList.contains("is-open") ||
         lostFormOverlay.classList.contains("is-open") ||
-        foundOverlay.classList.contains("is-open")
+        foundOverlay.classList.contains("is-open") ||
+        govOverlay.classList.contains("is-open")
       ) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (currentPanel === 1) {
@@ -446,7 +453,8 @@
   // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (lostFormOverlay.classList.contains("is-open")) closeLostFormOverlay();
+      if (govOverlay.classList.contains("is-open")) closeGovOverlay();
+      else if (lostFormOverlay.classList.contains("is-open")) closeLostFormOverlay();
       else if (foundOverlay.classList.contains("is-open")) closeFoundOverlay();
       else if (sitesOverlay.classList.contains("is-open")) closeSitesModal();
       else if (sitemapPageOverlay.classList.contains("is-open")) closeSitemapModal();
@@ -459,11 +467,178 @@
       sitemapPageOverlay.classList.contains("is-open") ||
       sitesOverlay.classList.contains("is-open") ||
       lostFormOverlay.classList.contains("is-open") ||
-      foundOverlay.classList.contains("is-open")
+      foundOverlay.classList.contains("is-open") ||
+      govOverlay.classList.contains("is-open")
     ) return;
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
     if (e.key === "ArrowRight") goToPanel(2);
     if (e.key === "ArrowLeft") goToPanel(1);
+  });
+
+  function openGovOverlay(type) {
+    lastFocusedEl = document.activeElement;
+    closeModal();
+    closeMobileMenu();
+    const fileLinks = (files) =>
+      `<div class="hz-gov-files">${(files || [])
+        .map((f) => `<a class="hz-file-link" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(f.label)}</span><span aria-hidden="true">↗</span></a>`)
+        .join("")}</div>`;
+
+    if (type === "emergency") {
+      govBreadcrumb.innerHTML = `首頁 › <strong>動物急難救助與合約醫院</strong>`;
+      const districts = [...new Set((G.emergencyHospitals || []).map((h) => h.district))];
+      govOverlayBody.innerHTML = `
+        <h2 class="hz-sites-title" id="hzGovOverlayTitle">動物急難救助與 13 家合約動物醫院</h2>
+        <div class="hz-alert-banner" role="note">
+          發現受傷或受困犬貓及經濟家畜禽類，請即刻撥打急難救助專線 <strong><a href="tel:04-23850949">04-23850949</a></strong>（清楚回報地點、地標與狀況）；野生動物請另洽農業局林務自然保育科。
+        </div>
+        <div class="hz-sites-filter-grid">
+          <label class="hz-stack-field" for="hzHospDistrict">
+            <span>行政區</span>
+            <select id="hzHospDistrict" class="hz-select"><option value="all">全部行政區</option>${districts.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("")}</select>
+          </label>
+          <label class="hz-stack-field" for="hzHospKeyword">
+            <span>醫院名稱／地址／急診</span>
+            <input type="search" id="hzHospKeyword" class="hz-input" placeholder="例如：24小時、夜間、西區" />
+          </label>
+        </div>
+        <div class="hz-sites-grid" id="hzHospGrid"></div>
+        <div class="hz-gov-section">
+          <h3>官方救援作業程序與指引</h3>
+          ${fileLinks(G.emergencyFiles)}
+        </div>
+      `;
+      const renderHosps = () => {
+        const d = document.getElementById("hzHospDistrict").value;
+        const q = document.getElementById("hzHospKeyword").value.trim().toLowerCase();
+        let list = G.emergencyHospitals || [];
+        if (d !== "all") list = list.filter((h) => h.district === d);
+        if (q) list = list.filter((h) => [h.name, h.district, h.addr, h.er, h.phone].join(" ").toLowerCase().includes(q));
+        const grid = document.getElementById("hzHospGrid");
+        if (!list.length) {
+          grid.innerHTML = `<div class="pet-empty-card" style="grid-column:1/-1;"><h3>找不到符合條件的合約動物醫院</h3></div>`;
+          return;
+        }
+        grid.innerHTML = list
+          .map((h) => {
+            const cls = h.highlight === "24h" ? "is-24h" : h.highlight === "night" ? "is-night" : "";
+            return `
+              <article class="hz-site-card">
+                <span class="hz-er-badge ${cls}">${esc(h.er)}</span>
+                <h3>${esc(h.name)}（${esc(h.district)}）</h3>
+                <span>${esc(h.addr)}</span>
+                <a href="tel:${esc(h.phone)}">${esc(h.phone)}</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.addr)}" target="_blank" rel="noopener noreferrer">地圖導航</a>
+              </article>`;
+          })
+          .join("");
+      };
+      document.getElementById("hzHospDistrict").addEventListener("change", renderHosps);
+      document.getElementById("hzHospKeyword").addEventListener("input", renderHosps);
+      renderHosps();
+    } else if (type === "dog-report") {
+      govBreadcrumb.innerHTML = `首頁 › <strong>遊蕩犬（捕犬）通報與防詐辨識</strong>`;
+      govOverlayBody.innerHTML = `
+        <h2 class="hz-sites-title" id="hzGovOverlayTitle">遊蕩犬（捕犬）通報與防詐辨識</h2>
+        <div class="hz-alert-banner" role="note">
+          上班時段（週一至週六 08:00–17:00）專線：<strong><a href="tel:04-23814978">04-23814978</a></strong>｜非上班時段請撥 <strong><a href="tel:1999">1999</a></strong>（具名舉報制，不受理匿名）。
+        </div>
+        <div class="hz-gov-section">
+          <h3>精準捕捉標準作業程序（SOP）</h3>
+          <ol class="hz-gov-list">${(G.dogReport.sopSteps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+        </div>
+        <div class="hz-gov-section">
+          <h3>防詐辨識：管制人員制服與 8 輛公務車車號</h3>
+          <p style="margin:0 0 12px;font-size:14px;color:#2f3b2e;"><strong>制服特徵：</strong>藍色上衣，兩袖繡有管制人員臂章，執行勤務須佩帶識別證；公務車為白底小型貨車，側面印有黑色「台中市動物保護防疫處」字樣。</p>
+          <div class="hz-plate-grid">
+            ${(G.dogReport.vehicles || []).map((v) => `<div class="hz-plate-card"><span class="hz-plate-num">${esc(v.plate)}</span><div>${esc(v.desc)}</div></div>`).join("")}
+          </div>
+        </div>
+        <div class="hz-gov-section">
+          <h3>臺中市誘捕籠免費借用管理辦法重點</h3>
+          <ul class="hz-gov-list">${(G.dogReport.trapRules || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+        </div>
+        <div class="hz-gov-section">
+          <h3>相關流程圖與官方文件下載</h3>
+          ${fileLinks(G.dogReport.files)}
+        </div>
+      `;
+    } else if (type === "parks") {
+      govBreadcrumb.innerHTML = `首頁 › 園區與服務 › <strong>雙園區參觀與預約導覽</strong>`;
+      govOverlayBody.innerHTML = `
+        <h2 class="hz-sites-title" id="hzGovOverlayTitle">雙園區介紹、交通與預約導覽</h2>
+        <div class="hz-alert-banner" role="note">
+          兩園區開放參觀時間相同：<strong>每週一、二、四、六 13:30–16:00（最後入園 15:30）</strong>，週三、五、日休園消毒。犬貓認養：週一至週六 13:30–16:00；領回與拾獲：每日 10:00–12:00、13:30–16:00。
+        </div>
+        <div class="hz-park-grid">
+          ${(G.parks || []).map((p) => `
+            <article class="hz-park-card ${p.accent === "yellow" ? "is-yellow" : ""}">
+              <h3>${esc(p.name)}</h3>
+              <div><strong>啟用與面積：</strong>${esc(p.built)}</div>
+              <div><strong>地址：</strong>${esc(p.addr)}（<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.addr)}" target="_blank" rel="noopener noreferrer" style="color:#0e635a;text-decoration:underline;font-weight:800;">地圖導航 ↗</a>）</div>
+              <div><strong>電話：</strong><a href="tel:${esc(p.phone)}" style="color:#0e635a;text-decoration:underline;font-weight:800;">${esc(p.phone)}</a>｜傳真：${esc(p.fax)}</div>
+              <div><strong>分區設施：</strong>${esc(p.zones)}</div>
+              <div><strong>自行開車：</strong><ul class="hz-gov-list" style="margin-top:4px;">${p.drive.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>
+              <div><strong>大眾運輸：</strong>${esc(p.bus)}</div>
+            </article>`).join("")}
+        </div>
+        <div class="hz-gov-section">
+          <h3>團體導覽解說預約流程</h3>
+          <ul class="hz-gov-list">
+            <li>導覽對象分齡解說：12 歲（含）以下、13–18 歲、19 歲（含）以上。</li>
+            <li>申請時段：每週三、五上／下午各 1 場（約 30–45 分鐘），每場 5–20 人為原則。</li>
+            <li>請於 <strong>兩週前</strong> 先電洽園區確認時間，再填妥下方申請表傳真或掛號郵寄，經本處回電確認即完成預約。</li>
+          </ul>
+          <div style="margin-top:12px;">${fileLinks(G.tourFiles)}</div>
+        </div>
+      `;
+    } else if (type === "remains") {
+      govBreadcrumb.innerHTML = `首頁 › 園區與服務 › <strong>寵物遺體火化與植存</strong>`;
+      govOverlayBody.innerHTML = `
+        <h2 class="hz-sites-title" id="hzGovOverlayTitle">寵物遺體處理業務（火化與植存）</h2>
+        <div class="hz-park-grid">
+          <div class="hz-park-card">
+            <h3>家中犬貓火化預約專線</h3>
+            <p style="margin:0;">週一至週五上班時間（例假日除外）：<br />南屯園區：<a href="tel:04-23814978"><strong>04-23814978</strong></a><br />后里園區：<a href="tel:04-25588024"><strong>04-25588024</strong></a></p>
+          </div>
+          <div class="hz-park-card is-yellow">
+            <h3>遺體領回／神岡寵物植存紀念園區</h3>
+            <p style="margin:0;">查詢專線（后里園區）：<a href="tel:04-25588024"><strong>04-25588024</strong></a><br />街道犬貓遺體請撥 <strong><a href="tel:1999">1999</a></strong> 或洽環保局清潔隊各區隊協助。</p>
+          </div>
+        </div>
+        <div class="hz-gov-section">
+          <h3>官方 SOP、申請書與委託書下載（共 11 份）</h3>
+          ${fileLinks(G.remains.files)}
+        </div>
+      `;
+    } else if (type === "welfare") {
+      govBreadcrumb.innerHTML = `首頁 › 園區與服務 › <strong>管理策略及動物福利指標</strong>`;
+      govOverlayBody.innerHTML = `
+        <h2 class="hz-sites-title" id="hzGovOverlayTitle">臺中市動物之家管理策略及動物福利指標</h2>
+        <div class="hz-alert-banner" role="note">
+          法源依據：《動物保護法》第 14 條第 3 項及《公立動物收容處所管理規則》第 18 條規定公開。
+        </div>
+        <div class="hz-gov-section">
+          <h3>公開資訊下載（4 份官方 PDF）</h3>
+          ${fileLinks(G.welfare.files)}
+        </div>
+      `;
+    }
+
+    govOverlay.classList.add("is-open");
+    govOverlay.setAttribute("aria-hidden", "false");
+    govBackBtn.focus();
+  }
+
+  function closeGovOverlay() {
+    govOverlay.classList.remove("is-open");
+    govOverlay.setAttribute("aria-hidden", "true");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
+  }
+
+  govBackBtn.addEventListener("click", closeGovOverlay);
+  document.querySelectorAll("[data-hz-overlay]").forEach((btn) => {
+    btn.addEventListener("click", () => openGovOverlay(btn.dataset.hzOverlay));
   });
 
   // Navigation action dispatcher
@@ -471,8 +646,29 @@
     closeMobileMenu();
     if (action === "scroll") {
       if (keyOrTarget === "#top" || keyOrTarget === "#news-section") goToPanel(1);
-      else if (keyOrTarget === "#lost-section") goToPanel(2, { mode: "lost", subtab: "list" });
-      else goToPanel(2, { mode: "adopt" });
+      else if (keyOrTarget === "#lost-section") {
+        if (lostStatusSel) lostStatusSel.value = "all";
+        goToPanel(2, { mode: "lost", resetPage: true });
+      } else {
+        goToPanel(2, { mode: "adopt" });
+      }
+    } else if (action === "sites") {
+      openSitesModal();
+    } else if (action === "lost-filter") {
+      if (lostStatusSel) lostStatusSel.value = keyOrTarget || "all";
+      goToPanel(2, { mode: "lost", resetPage: true });
+    } else if (action === "lost-reg") {
+      goToPanel(2, { mode: "lost" });
+      openLostFormOverlay();
+    } else if (action === "found-reg") {
+      goToPanel(2, { mode: "lost" });
+      openFoundOverlay();
+    } else if (action === "parks") {
+      openGovOverlay("parks");
+    } else if (action === "remains") {
+      openGovOverlay("remains");
+    } else if (action === "welfare") {
+      openGovOverlay("welfare");
     } else if (action === "link" && keyOrTarget) {
       window.location.href = keyOrTarget.includes("?") ? `${keyOrTarget}&from=hz` : `${keyOrTarget}?from=hz`;
     } else if (action === "modal" && D.modals[keyOrTarget]) {
@@ -623,7 +819,8 @@
         sitemapPageOverlay.classList.contains("is-open") ||
         sitesOverlay.classList.contains("is-open") ||
         lostFormOverlay.classList.contains("is-open") ||
-        foundOverlay.classList.contains("is-open")
+        foundOverlay.classList.contains("is-open") ||
+        govOverlay.classList.contains("is-open")
       ) return;
       renderHero(heroIdx + 1, true);
     }, 5000);
@@ -931,7 +1128,7 @@
           <span class="hz-detail-val">${esc(pet.note)}</span>
         </div>
       </div>
-      <a class="modal-cta" href="https://www.animal.taichung.gov.tw/1521489/Lpsimplelist" target="_blank" rel="noopener noreferrer">前往官網查詢認養 ↗</a>
+      <a class="modal-cta" href="https://www.animal.taichung.gov.tw/1521490/Lpsimplelist" target="_blank" rel="noopener noreferrer">前往官網查詢認養 ↗</a>
     `);
   }
 
@@ -1057,6 +1254,7 @@
   }
 
   // ==================== Lost & Found View ====================
+  if (lostStatusSel) lostStatusSel.addEventListener("change", () => { lostPage = 1; renderLost(); });
   lostSpeciesSel.addEventListener("change", () => { lostPage = 1; renderLost(); });
   lostDistrictSel.addEventListener("change", () => { lostPage = 1; renderLost(); });
   lostKeywordInput.addEventListener("input", () => { lostPage = 1; renderLost(); });
@@ -1115,6 +1313,7 @@
   }
 
   function renderLost() {
+    const st = lostStatusSel ? lostStatusSel.value : "all";
     const sp = lostSpeciesSel.value;
     const dist = lostDistrictSel.value;
     const q = lostKeywordInput.value.trim().toLowerCase();
@@ -1125,6 +1324,7 @@
     updateAdvBtn(lostFilterBtn, lostFilterLabel, [chipVal, reasonVal, sexVal, limbVal]);
 
     let items = P.lost || [];
+    if (st !== "all") items = items.filter((p) => p.status === st);
     if (sp !== "all") items = items.filter((p) => p.species === sp);
     if (dist !== "all") items = items.filter((p) => (p.district || p.area || "").includes(dist));
     items = items.filter((p) => matchAdvFilters(p, chipVal, reasonVal, sexVal, limbVal));

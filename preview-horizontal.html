@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css?v=20261228-7" />
-  <link rel="stylesheet" href="./preview-horizontal.css?v=20261230-1" />
+  <link rel="stylesheet" href="./preview-horizontal.css?v=20261230-2" />
 </head>
 <body class="mode-desktop hz-body">
   <!-- Studio Preview Bar -->
@@ -91,12 +91,12 @@
               <!-- Quick Emergency / Report Pills -->
               <section class="emergency-bar hz-emergency-bar" aria-label="快捷通報專線">
                 <div class="container emergency-inner">
-                  <button type="button" class="emergency-pill is-orange" data-modal="emergency">
+                  <button type="button" class="emergency-pill is-orange" data-hz-overlay="emergency">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3M4.9 4.9l2.1 2.1M19.1 4.9 17 7M2 15h3M19 15h3"/><path d="M6 19v-4a6 6 0 1 1 12 0v4"/><path d="M4 19h16"/></svg>
                     <span>動物急難救助</span>
                   </button>
                   <span class="emergency-divider" aria-hidden="true"></span>
-                  <button type="button" class="emergency-pill is-green" data-modal="dog-report">
+                  <button type="button" class="emergency-pill is-green" data-hz-overlay="dog-report">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4v-14l-5 4H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5.5a9 9 0 0 1 0 13"/></svg>
                     <span>遊蕩犬通報</span>
                   </button>
@@ -268,6 +268,14 @@
                     <div id="hzLostListPane">
                       <div class="hz-filter-card hz-lost-filter-card">
                         <div class="hz-lost-filter-grid">
+                          <label class="hz-stack-field" for="hzLostStatus">
+                            <span>公告來源</span>
+                            <select id="hzLostStatus" class="hz-select">
+                              <option value="all">全部公告</option>
+                              <option value="拾獲待認領">收容所找找看（拾獲待認領）</option>
+                              <option value="協尋中">民眾協尋公告</option>
+                            </select>
+                          </label>
                           <label class="hz-stack-field" for="hzLostSpecies">
                             <span>種類</span>
                             <select id="hzLostSpecies" class="hz-select">
@@ -285,7 +293,7 @@
                           </label>
                           <label class="hz-stack-field" for="hzLostKeyword">
                             <span>特徵關鍵字</span>
-                            <input type="search" id="hzLostKeyword" class="hz-input" placeholder="例如：三花、垂耳、項圈、未掃得晶片" />
+                            <input type="search" id="hzLostKeyword" class="hz-input" placeholder="例如：三花、垂耳、項圈" />
                           </label>
                           <div class="hz-stack-field hz-lost-filter-btn-cell">
                             <span>更多條件</span>
@@ -345,11 +353,31 @@
                 </div>
               </section>
 
-              <footer class="hz-mini-footer" id="footer-info" tabindex="-1">
-                <div class="container hz-mini-footer-inner">
-                  <span><strong>南屯園區：</strong>臺中市南屯區中台路 601 號｜<a href="tel:04-23850949">04-23850949</a></span>
-                  <span><strong>后里園區：</strong>臺中市后里區堤防路 370 號｜<a href="tel:04-25588024">04-25588024</a></span>
-                  <span>開放參觀：週一、二、四、六 13:30–16:00</span>
+              <footer class="hz-full-footer" id="footer-info" tabindex="-1">
+                <div class="container hz-full-footer-grid">
+                  <div class="hz-footer-brand">
+                    <img src="./assets/logo-footer.png" alt="臺中市動物之家白色 LOGO" class="hz-footer-logo" />
+                    <div>
+                      <strong>臺中市動物保護防疫處・臺中動物之家</strong>
+                      <p>總處：臺中市南屯區萬和路一段 28-18 號｜<a href="tel:04-23869420">04-23869420</a>｜傳真 04-23869291</p>
+                      <p>辦公時間：週一至週五 08:00–12:00、13:00–17:00</p>
+                    </div>
+                  </div>
+                  <div class="hz-footer-parks">
+                    <p><strong>南屯園區：</strong>臺中市南屯區中台路 601 號｜<a href="tel:04-23850949">04-23850949</a></p>
+                    <p><strong>后里園區：</strong>臺中市后里區堤防路 370 號｜<a href="tel:04-25588024">04-25588024</a></p>
+                    <p>園區開放參觀：每週一、二、四、六 13:30–16:00（最後入園 15:30）</p>
+                  </div>
+                </div>
+                <div class="container hz-full-footer-links">
+                  <a href="https://www.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">臺中市政府 ↗</a>
+                  <span aria-hidden="true">｜</span>
+                  <a href="https://www.animal.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">動保處官網 ↗</a>
+                  <span aria-hidden="true">｜</span>
+                  <a href="https://www.facebook.com/Pet.Taichung" target="_blank" rel="noopener noreferrer">Facebook 官方粉專 ↗</a>
+                  <span aria-hidden="true">｜</span>
+                  <a href="https://www.animal.taichung.gov.tw/1521448/1521481" target="_blank" rel="noopener noreferrer">原官網專區 ↗</a>
+                  <span class="aa-badge-footer">無障礙設計優化中</span>
                 </div>
               </footer>
             </section>
@@ -578,6 +606,17 @@
         </div>
       </div>
 
+      <!-- Phase 1 & 2 Official Subpage Overlays (急難救助合約醫院 / 捕犬通報與防詐辨識 / 雙園區導覽 / 寵物遺體處理 / 動物福利指標) -->
+      <div class="sitemap-page-overlay" id="hzGovOverlay" role="dialog" aria-modal="true" aria-labelledby="hzGovOverlayTitle" aria-hidden="true">
+        <div class="sitemap-page-shell hz-sites-shell">
+          <div class="sitemap-page-topbar">
+            <button type="button" class="sitemap-back-btn" id="hzGovBackBtn">← 返回首頁</button>
+            <span class="sitemap-breadcrumb" id="hzGovBreadcrumb">首頁 › <strong>專區</strong></span>
+          </div>
+          <div class="sitemap-page-body" id="hzGovOverlayBody"></div>
+        </div>
+      </div>
+
       <!-- Unified Modal -->
       <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
         <div class="modal-card hz-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -588,8 +627,9 @@
     </div>
   </div>
 
-  <script src="./data.js?v=20261228-7"></script>
-  <script src="./preview-horizontal-data.js?v=20261229-10"></script>
-  <script src="./preview-horizontal.js?v=20261229-14"></script>
+  <script src="./data.js?v=20261230-2"></script>
+  <script src="./preview-horizontal-data.js?v=20261230-2"></script>
+  <script src="./preview-horizontal-gov.js?v=20261230-2"></script>
+  <script src="./preview-horizontal.js?v=20261230-2"></script>
 </body>
 </html>
