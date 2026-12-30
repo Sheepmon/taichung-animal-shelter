@@ -132,19 +132,53 @@ body.mode-mobile.hz-body .site-root {
 
 /* Fixed-height Hero sized cleanly so News dots never touch horizontal scrollbar */
 .hz-hero {
-  height: clamp(216px, 32vh, 290px);
+  height: clamp(220px, 32vh, 286px);
   min-height: 0;
-  max-height: 290px;
+  max-height: 286px;
   margin-bottom: 0;
   flex-shrink: 0;
   overflow: visible;
+  clip-path: inset(-120px 0px 0px 0px);
 }
 
 .hz-hero .hero-inner {
   height: 100%;
   min-height: 0;
+  padding-top: 0;
   max-width: 1380px;
   position: relative;
+  align-items: end;
+}
+
+.hz-hero .hero-pet {
+  position: relative;
+  height: 100%;
+  padding: 0;
+  display: block;
+  overflow: visible;
+}
+
+.hz-hero .hero-pet-dog img,
+.hz-hero .hero-pet-cat img {
+  position: absolute;
+  bottom: 0;
+  margin: 0;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.hz-hero .hero-pet-dog img {
+  right: 14px;
+  height: min(109%, 306px);
+  max-height: 306px;
+}
+
+.hz-hero .hero-pet-cat img {
+  left: 14px;
+  height: min(107%, 298px);
+  max-height: 298px;
 }
 
 .hz-hero .hero-center {
@@ -179,14 +213,6 @@ body.mode-mobile.hz-body .site-root {
 
 .hz-hero .hero-dots {
   bottom: 12px;
-}
-
-.hz-hero .hero-pet-dog img {
-  width: clamp(250px, 21.5vw, 318px);
-}
-
-.hz-hero .hero-pet-cat img {
-  width: clamp(232px, 20vw, 294px);
 }
 
 .hz-hero .carousel-nav-btn.is-hero {
@@ -1397,13 +1423,13 @@ body.mode-mobile .hz-news-grid .news-title {
 }
 body.mode-mobile .hz-news-dots { margin-top: 6px; }
 body.mode-mobile .hz-back-prod { display: none; }
-body.mode-mobile .hz-hero { height: 168px; min-height: 168px; max-height: 168px; }
+body.mode-mobile .hz-hero { height: 168px; min-height: 168px; max-height: 168px; clip-path: inset(-60px 0px 0px 0px); }
 body.mode-mobile .hz-hero .hero-inner { height: 168px; min-height: 168px; }
 body.mode-mobile .hz-hero .hero-slide-title { font-size: 24px; white-space: normal; text-wrap: balance; line-height: 1.18; }
 body.mode-mobile .hz-hero .hero-center { padding: 0 8px 24px; gap: 8px; }
 body.mode-mobile .hz-hero .hero-cta { padding: 8px 16px; font-size: 12.5px; white-space: nowrap; }
-body.mode-mobile .hz-hero .hero-pet-dog img { width: 104px; }
-body.mode-mobile .hz-hero .hero-pet-cat img { width: 96px; }
+body.mode-mobile .hz-hero .hero-pet-dog img { right: 0; height: 92px; max-height: 92px; width: auto; }
+body.mode-mobile .hz-hero .hero-pet-cat img { left: 0; height: 88px; max-height: 88px; width: auto; }
 body.mode-mobile .hz-hero .carousel-nav-btn.is-hero { width: 32px; height: 32px; font-size: 20px; top: 34%; }
 body.mode-mobile .hz-hero .carousel-nav-btn.is-hero.is-prev { left: 6px; }
 body.mode-mobile .hz-hero .carousel-nav-btn.is-hero.is-next { right: 6px; }
@@ -1474,12 +1500,12 @@ body.mode-mobile .hz-modal-photo { width: 100%; height: 190px; }
   .hz-news-grid .news-summary { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: 11px; }
   .hz-news-grid .news-title { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hz-news-dots { margin-top: 6px; }
-  .hz-hero, .hz-hero .hero-inner { height: 168px; min-height: 168px; max-height: 168px; }
+  .hz-hero, .hz-hero .hero-inner { height: 168px; min-height: 168px; max-height: 168px; clip-path: inset(-60px 0px 0px 0px); }
   .hz-hero .hero-slide-title { font-size: 24px; white-space: normal; text-wrap: balance; line-height: 1.18; }
   .hz-hero .hero-center { padding: 0 8px 24px; gap: 8px; }
   .hz-hero .hero-cta { padding: 8px 16px; font-size: 12.5px; white-space: nowrap; }
-  .hz-hero .hero-pet-dog img { width: 104px; }
-  .hz-hero .hero-pet-cat img { width: 96px; }
+  .hz-hero .hero-pet-dog img { right: 0; height: 92px; max-height: 92px; width: auto; }
+  .hz-hero .hero-pet-cat img { left: 0; height: 88px; max-height: 88px; width: auto; }
   .hz-hero .carousel-nav-btn.is-hero { width: 32px; height: 32px; font-size: 20px; top: 34%; }
   .hz-hero .carousel-nav-btn.is-hero.is-prev { left: 6px; }
   .hz-hero .carousel-nav-btn.is-hero.is-next { right: 6px; }
