@@ -209,6 +209,10 @@
     }
   }
 
+  function isMobileLayout() {
+    return document.body.classList.contains("mode-mobile") || window.innerWidth <= 767;
+  }
+
   function goToPanel(num, opts = {}) {
     if (opts.mode) {
       setCatalogMode(opts.mode, { resetPage: Boolean(opts.resetPage), scrollTop: true, skipHash: true, subtab: opts.subtab });
@@ -216,7 +220,17 @@
     const target = num === 2 ? panel2 : panel1;
     currentPanel = num === 2 ? 2 : 1;
     lockWheel(650);
-    if (opts.instant) {
+    if (isMobileLayout()) {
+      const topPos = num === 2 ? panel2.offsetTop : 0;
+      if (opts.instant) {
+        const prev = hzTrack.style.scrollBehavior;
+        hzTrack.style.scrollBehavior = "auto";
+        hzTrack.scrollTop = topPos;
+        hzTrack.style.scrollBehavior = prev;
+      } else {
+        hzTrack.scrollTo({ top: topPos, behavior: "smooth" });
+      }
+    } else if (opts.instant) {
       const prev = hzTrack.style.scrollBehavior;
       hzTrack.style.scrollBehavior = "auto";
       hzTrack.scrollLeft = target.offsetLeft;
@@ -235,8 +249,13 @@
   }
 
   hzTrack.addEventListener("scroll", () => {
-    const mid = hzTrack.clientWidth * 0.5;
-    const nextPanel = hzTrack.scrollLeft >= mid ? 2 : 1;
+    let nextPanel = 1;
+    if (isMobileLayout()) {
+      nextPanel = hzTrack.scrollTop >= Math.max(120, panel2.offsetTop - 160) ? 2 : 1;
+    } else {
+      const mid = hzTrack.clientWidth * 0.5;
+      nextPanel = hzTrack.scrollLeft >= mid ? 2 : 1;
+    }
     if (nextPanel !== currentPanel) {
       currentPanel = nextPanel;
       updateNavHighlight();
@@ -283,10 +302,11 @@
   openFoundRegBtn.addEventListener("click", openFoundOverlay);
   foundBackBtn.addEventListener("click", closeFoundOverlay);
 
-  // Page 1 never scrolls vertically
+  // Page 1 never scrolls vertically on desktop horizontal mode; mobile uses natural vertical scroll
   hzTrack.addEventListener(
     "wheel",
     (e) => {
+      if (isMobileLayout()) return;
       if (
         modalBackdrop.classList.contains("is-open") ||
         sitemapPageOverlay.classList.contains("is-open") ||
@@ -312,7 +332,7 @@
   panel1.addEventListener(
     "touchstart",
     (e) => {
-      if (!e.touches.length) return;
+      if (isMobileLayout() || !e.touches.length) return;
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
     },
@@ -322,7 +342,7 @@
   panel1.addEventListener(
     "touchmove",
     (e) => {
-      if (!e.touches.length) return;
+      if (isMobileLayout() || !e.touches.length) return;
       const dx = touchStartX - e.touches[0].clientX;
       const dy = touchStartY - e.touches[0].clientY;
       if (Math.abs(dy) > Math.abs(dx)) {
@@ -686,7 +706,7 @@
     } else if (action === "welfare") {
       openGovOverlay("welfare");
     } else if (action === "link" && keyOrTarget) {
-      window.location.href = keyOrTarget.includes("?") ? `${keyOrTarget}&from=hz` : `${keyOrTarget}?from=hz`;
+      window.location.href = keyOrTarget;
     } else if (action === "modal" && D.modals[keyOrTarget]) {
       openInfoModal(D.modals[keyOrTarget], keyOrTarget);
     }
@@ -937,7 +957,10 @@
     } else {
       renderAdopt();
     }
-    if (opts.scrollTop) panel2.scrollTo({ top: 0, behavior: "smooth" });
+    if (opts.scrollTop) {
+      if (isMobileLayout()) hzTrack.scrollTo({ top: panel2.offsetTop, behavior: "smooth" });
+      else panel2.scrollTo({ top: 0, behavior: "smooth" });
+    }
     updateNavHighlight();
     if (!opts.skipHash && currentPanel === 2) syncUrlHash();
   }
@@ -1164,7 +1187,8 @@
       b.disabled = disabled;
       b.addEventListener("click", () => {
         onPage(target);
-        panel2.scrollTo({ top: 0, behavior: "smooth" });
+        if (isMobileLayout()) hzTrack.scrollTo({ top: panel2.offsetTop, behavior: "smooth" });
+        else panel2.scrollTo({ top: 0, behavior: "smooth" });
       });
       return b;
     };
@@ -1593,6 +1617,8 @@
       closeMobileMenu();
       updateMobileFrameScale();
       hzTrack.scrollLeft = 0;
+      hzTrack.scrollTop = 0;
+      panel2.scrollTop = 0;
       currentPanel = 1;
       updateNavHighlight();
     });

@@ -3,75 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>臺中市動物之家 — 活潑親切版互動原型</title>
-  <meta name="description" content="臺中市動物之家網站翻新專題（方案一：活潑親切），含桌面版與手機版 390×844 響應式互動原型、跑馬燈公告、民眾服務、犬貓與其他認養專區。" />
+  <title>臺中市動物之家 — 活潑親切版官方網站翻新</title>
+  <meta name="description" content="臺中市動物之家官方網站翻新專題（活潑親切版），含公告橫幅、最新消息、待認養專區、走失與拾獲協尋、雙園區導覽、急難救助與合約動物醫院資訊。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261228-6" />
+  <link rel="stylesheet" href="./styles.css?v=20261228-7" />
+  <link rel="stylesheet" href="./preview-horizontal.css?v=20261231-11" />
 </head>
-<body class="mode-desktop">
-  <!-- Studio Preview Bar (dedicated top strip — zero overlap with site nav!) -->
+<body class="mode-desktop hz-body">
+  <!-- Studio Preview Bar -->
   <div class="studio-toolbar" role="region" aria-label="原型預覽切換列">
     <div class="studio-toolbar-inner">
       <div class="studio-label">
         <span class="studio-dot" aria-hidden="true"></span>
         <span>臺中市動物之家 · 活潑親切版</span>
       </div>
-      <div class="device-toggle" role="tablist" aria-label="裝置尺寸切換">
-        <button type="button" class="toggle-btn is-active" data-device="desktop" role="tab" aria-selected="true">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          <span>桌機 1920×1080</span>
-        </button>
-        <button type="button" class="toggle-btn" data-device="mobile" role="tab" aria-selected="false">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
-          <span>手機 390×844</span>
-        </button>
+      <div class="hz-toolbar-right">
+        <div class="device-toggle" role="tablist" aria-label="裝置尺寸切換">
+          <button type="button" class="toggle-btn is-active" data-device="desktop" role="tab" aria-selected="true">
+            <span>桌機 1920×1080</span>
+          </button>
+          <button type="button" class="toggle-btn" data-device="mobile" role="tab" aria-selected="false">
+            <span>手機 390×844</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Device Preview Frame -->
   <div class="viewport-shell" id="viewportShell">
     <div class="device-frame" id="deviceFrame">
       <div class="phone-notch" aria-hidden="true"><span></span></div>
 
       <div class="site-scroll" id="siteScroll">
         <div class="site-root" id="top">
-          <!-- Accessibility Skip Link (WCAG 2.1 AA) -->
-          <a href="#main-content" class="skip-link">跳到主要內容區塊</a>
-
-          <!-- 1. Top Header Navigation -->
+          <!-- Shared White Header -->
           <header class="site-header" id="siteHeader">
             <div class="container header-inner">
-              <a class="brand-link" href="#top" aria-label="返回臺中動物之家首頁">
+              <a class="brand-link" href="#top" data-hz-jump="1" aria-label="回到第 1 頁公告與最新消息">
                 <img class="brand-logo" src="./assets/logo-header.png" alt="臺中市動物之家官方 LOGO" />
                 <div class="brand-text">
                   <span class="brand-title">臺中動物之家</span>
                   <span class="brand-sub">Taichung Animal Shelter</span>
                 </div>
               </a>
-
-              <!-- Desktop Navigation -->
               <nav class="desktop-nav" id="desktopNav" aria-label="主導覽列"></nav>
-
-              <!-- Mobile Hamburger Button (replaces old horizontal sub-nav) -->
               <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileAccordion">
                 <span></span><span></span><span></span>
               </button>
             </div>
-
-            <!-- Mobile Accordion Dropdown Menu (per user sketch) -->
             <div class="mobile-accordion" id="mobileAccordion" aria-hidden="true">
               <div class="mobile-accordion-inner" id="mobileAccordionList"></div>
             </div>
           </header>
 
-          <!-- 1b. Borderless Accessibility & Utility Strip (moved below white header!) -->
-          <div class="a11y-bar" role="region" aria-label="無障礙與全站工具列">
+          <!-- Restored Borderless Accessibility & Sitemap Strip -->
+          <div class="a11y-bar hz-a11y-bar" role="region" aria-label="無障礙與全站工具列">
             <div class="container a11y-inner">
               <div class="a11y-left">
-                <a href="#main-content" class="a11y-brick" accesskey="U" title="上方功能區 (Alt+U)">:::</a>
+                <a href="#hzTrack" class="a11y-brick" accesskey="U" title="上方功能區 (Alt+U)">:::</a>
                 <button type="button" class="a11y-link" id="openSitemapBtn" title="開啟網站導覽與快速鍵說明">網站導覽</button>
                 <span class="a11y-sep" aria-hidden="true">｜</span>
                 <span class="a11y-aa-chip" title="依 WCAG 2.2 AA 規範持續優化中">無障礙設計優化中</span>
@@ -83,8 +74,8 @@
                   <button type="button" class="font-btn" data-font="lg" aria-pressed="false" title="放大字體">A+</button>
                 </div>
                 <button type="button" class="a11y-contrast-btn" id="contrastToggleBtn" aria-pressed="false">高對比</button>
-                <button type="button" class="a11y-contrast-btn" id="autoPlayToggleBtn" aria-pressed="false" title="暫停或恢復首頁、走失與認養區自動輪播">⏸ 輪播</button>
-                <button type="button" class="a11y-search-trigger" id="openSearchBtn" accesskey="S" aria-label="開啟全站搜尋 (Alt+S)" title="搜尋網站與公告 (Alt+S)">
+                <button type="button" class="a11y-contrast-btn" id="autoPlayToggleBtn" aria-pressed="false" title="暫停或恢復首頁橫幅自動輪播">⏸ 輪播</button>
+                <button type="button" class="a11y-search-trigger" id="openSearchBtn" accesskey="S" aria-label="前往搜尋動物 (Alt+S)" title="搜尋動物與協尋 (Alt+S)">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.35-4.35"/></svg>
                   <span>搜尋</span>
                 </button>
@@ -92,248 +83,317 @@
             </div>
           </div>
 
-          <!-- 2. Quick Emergency / Report Strip -->
-          <section class="emergency-bar" aria-label="快捷通報專線">
-            <div class="container emergency-inner">
-              <button type="button" class="emergency-pill is-orange" data-modal="emergency">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3M4.9 4.9l2.1 2.1M19.1 4.9 17 7M2 15h3M19 15h3"/><path d="M6 19v-4a6 6 0 1 1 12 0v4"/><path d="M4 19h16"/></svg>
-                <span>動物急難救助</span>
-              </button>
-              <span class="emergency-divider" aria-hidden="true"></span>
-              <button type="button" class="emergency-pill is-green" data-modal="dog-report">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4v-14l-5 4H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5.5a9 9 0 0 1 0 13"/></svg>
-                <span>遊蕩犬通報</span>
-              </button>
-            </div>
-          </section>
-
-          <main id="main-content" tabindex="-1">
-            <a href="#main-content" class="sr-brick" accesskey="C" title="主要內容區 (Alt+C)">:::</a>
-            <!-- 4. Hero Banner Carousel (Commercial close-up framing + ‹ › arrows) -->
-            <section class="hero-section" id="heroSection" aria-label="重點公告輪播橫幅">
-              <!-- Playful wavy cream/yellow/green hillside backdrop (starts below upper cream band so ears break out!) -->
-              <div class="hero-wave-band" aria-hidden="true">
-                <svg class="hero-waves" viewBox="0 0 1440 240" preserveAspectRatio="none">
-                  <rect x="0" y="0" width="1440" height="240" fill="#FFFDF4"/>
-                  <path d="M0 32 C220 -18, 420 112, 720 62 C1020 12, 1220 96, 1440 42 L1440 240 L0 240 Z" fill="#FCEEC8"/>
-                  <path d="M0 158 C260 88, 520 212, 860 150 C1120 100, 1300 154, 1440 126 L1440 240 L0 240 Z" fill="#A6CE63"/>
-                  <path d="M0 184 C310 132, 620 226, 980 174 C1220 138, 1360 174, 1440 162 L1440 240 L0 240 Z" fill="#77AC38"/>
-                </svg>
-              </div>
-
-              <!-- Floating Decorative Paw Prints -->
-              <svg class="deco-paw hero-paw-1" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-              <svg class="deco-paw hero-paw-2" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-              <svg class="deco-paw hero-paw-3" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-              <svg class="deco-paw hero-paw-4" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-
-              <!-- Tiny Grass Tufts -->
-              <svg class="deco-tuft hero-tuft-l" viewBox="0 0 40 24" aria-hidden="true"><path d="M12 22 C8 14, 4 10, 2 8 M20 22 L20 4 M28 22 C32 14, 36 10, 38 8" stroke="#E5F1B8" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>
-              <svg class="deco-tuft hero-tuft-r" viewBox="0 0 40 24" aria-hidden="true"><path d="M12 22 C8 14, 4 10, 2 8 M20 22 L20 4 M28 22 C32 14, 36 10, 38 8" stroke="#E5F1B8" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>
-
-              <!-- Left / Right Carousel Buttons (per user sketch 圖三) -->
-              <button type="button" class="carousel-nav-btn is-hero is-prev" id="heroPrevBtn" aria-label="上一則重點橫幅">‹</button>
-              <button type="button" class="carousel-nav-btn is-hero is-next" id="heroNextBtn" aria-label="下一則重點橫幅">›</button>
-
-              <div class="container hero-inner">
-                <!-- Left Dog Cutout -->
-                <div class="hero-pet hero-pet-dog">
-                  <img src="./assets/hero-dog-orig.png" alt="微笑的米克斯犬熱情招呼" />
+          <!-- Main Horizontal Scroll Track (2 Panels) -->
+          <main class="hz-track" id="hzTrack" tabindex="-1" aria-label="橫向雙頁內容區">
+            <!-- ==================== PANEL 1: 公告與最新消息（不可直向滾動） ==================== -->
+            <section class="hz-panel hz-panel-1" id="hzPanel1" aria-label="第 1 頁：公告與最新消息">
+              <!-- Compact Hero Announcement Banner -->
+              <section class="hero-section hz-hero" id="heroSection" aria-label="重點公告橫幅">
+                <div class="hero-wave-band" aria-hidden="true">
+                  <svg class="hero-waves" viewBox="0 0 1440 240" preserveAspectRatio="none">
+                    <rect x="0" y="0" width="1440" height="240" fill="#FFFDF4"/>
+                    <path d="M0 32 C220 -18, 420 112, 720 62 C1020 12, 1220 96, 1440 42 L1440 240 L0 240 Z" fill="#FCEEC8"/>
+                    <path d="M0 158 C260 88, 520 212, 860 150 C1120 100, 1300 154, 1440 126 L1440 240 L0 240 Z" fill="#A6CE63"/>
+                    <path d="M0 184 C310 132, 620 226, 980 174 C1220 138, 1360 174, 1440 162 L1440 240 L0 240 Z" fill="#77AC38"/>
+                  </svg>
                 </div>
-
-                <!-- Heart Swirl Curves connecting pets & center CTA -->
-                <svg class="hero-swirl-left" viewBox="0 0 210 110" fill="none" aria-hidden="true">
-                  <path d="M4 94 C54 96, 86 78, 92 48 C96 26, 76 16, 65 29 C54 16, 36 28, 42 50 C48 76, 118 98, 206 96" stroke="#EB7A2D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <svg class="hero-swirl-right" viewBox="0 0 210 110" fill="none" aria-hidden="true">
-                  <path d="M206 94 C156 96, 128 80, 122 52 C117 30, 136 20, 147 32 C156 22, 174 34, 168 54 C162 78, 92 98, 4 96" stroke="#76AF3B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-
-                <!-- Center Headline & CTA (fixed H1 for screen readers; slide headline uses <p>) -->
-                <div class="hero-center" id="heroCenter">
-                  <h1 class="sr-only">臺中市動物之家 — 給牠一個家</h1>
-                  <div class="hero-title-wrap">
+                <svg class="deco-paw hero-paw-1" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                <svg class="deco-paw hero-paw-2" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                <svg class="deco-paw hero-paw-3" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                <svg class="deco-paw hero-paw-4" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                <button type="button" class="carousel-nav-btn is-hero is-prev" id="heroPrevBtn" aria-label="上一則重點橫幅">‹</button>
+                <button type="button" class="carousel-nav-btn is-hero is-next" id="heroNextBtn" aria-label="下一則重點橫幅">›</button>
+                <div class="container hero-inner">
+                  <div class="hero-pet hero-pet-dog"><img src="./assets/hero-dog-orig.png?v=20261230-1" alt="微笑的米克斯犬熱情招呼" /></div>
+                  <svg class="hero-swirl-left" viewBox="0 0 210 110" fill="none" aria-hidden="true">
+                    <path pathLength="1" d="M4 94 C54 96, 86 78, 92 48 C96 26, 76 16, 65 29 C54 16, 36 28, 42 50 C48 76, 118 98, 206 96" stroke="#EB7A2D" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <svg class="hero-swirl-right" viewBox="0 0 210 110" fill="none" aria-hidden="true">
+                    <path pathLength="1" d="M206 94 C156 96, 128 80, 122 52 C117 30, 136 20, 147 32 C156 22, 174 34, 168 54 C162 78, 92 98, 4 96" stroke="#FFD447" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="hero-center" id="heroCenter">
+                    <h1 class="sr-only">臺中市動物之家</h1>
                     <p class="hero-slide-title" id="heroTitle">給牠一個家</p>
-                    <svg class="hero-sparks" viewBox="0 0 42 42" aria-hidden="true">
-                      <path d="M8 22 L20 12" stroke="#F5BC2E" stroke-width="5" stroke-linecap="round"/>
-                      <path d="M16 32 L34 26" stroke="#F5BC2E" stroke-width="5" stroke-linecap="round"/>
-                      <path d="M22 40 L36 40" stroke="#F5BC2E" stroke-width="4.5" stroke-linecap="round"/>
-                    </svg>
+                    <button type="button" class="hero-cta" id="heroCtaBtn">查看待領養犬貓 →</button>
                   </div>
-                  <p class="hero-ribbon" id="heroRibbon">認養，給牠第二次的幸福</p>
-                  <button type="button" class="hero-cta" id="heroCtaBtn">
-                    <svg class="hero-cta-paw" viewBox="0 0 64 64" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-                    <span class="cta-text-desktop" id="heroCtaDesktop">查看待領養犬貓 ›</span>
-                    <span class="cta-text-mobile" id="heroCtaMobile">立即認養 ›</span>
-                  </button>
+                  <div class="hero-pet hero-pet-cat"><img src="./assets/hero-cat-orig.png?v=20261230-1" alt="趴在草地上的虎斑貓" /></div>
                 </div>
+                <div class="hero-dots" id="heroDots" role="group" aria-label="重點橫幅分頁指示"></div>
+              </section>
 
-                <!-- Right Cat Cutout -->
-                <div class="hero-pet hero-pet-cat">
-                  <img src="./assets/hero-cat-orig.png" alt="趴在草地上的虎斑貓" />
+              <!-- 最新消息 with Left / Right Arrows -->
+              <section class="section hz-news-section" aria-labelledby="hzNewsTitle">
+                <div class="container hz-news-container">
+                  <div class="section-heading">
+                    <span class="heading-line" aria-hidden="true"></span>
+                    <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                    <h2 id="hzNewsTitle">最新消息</h2>
+                    <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                    <span class="heading-line" aria-hidden="true"></span>
+                  </div>
+                  <div class="hz-news-carousel">
+                    <button type="button" class="carousel-nav-btn hz-news-arrow is-prev" id="hzNewsPrev" aria-label="上一則最新消息">‹</button>
+                    <div class="hz-news-grid" id="hzNewsGrid"></div>
+                    <button type="button" class="carousel-nav-btn hz-news-arrow is-next" id="hzNewsNext" aria-label="下一則最新消息">›</button>
+                  </div>
+                  <div class="hz-news-dots" id="hzNewsDots" role="group" aria-label="最新消息頁面指示"></div>
                 </div>
-              </div>
-
-              <!-- Hero Slide Dots -->
-              <div class="hero-dots" id="heroDots" role="group" aria-label="重點橫幅分頁指示"></div>
+              </section>
             </section>
 
-            <!-- 5. 民眾服務 (Both Desktop & Mobile!) -->
-            <section class="section services-section" id="services-section" aria-labelledby="servicesTitle">
-              <div class="container">
-                <div class="section-heading">
-                  <span class="heading-line" aria-hidden="true"></span>
-                  <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-                  <h2 id="servicesTitle">民眾服務</h2>
-                  <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-                  <span class="heading-line" aria-hidden="true"></span>
-                </div>
-                <div class="services-grid" id="servicesGrid"></div>
-              </div>
-            </section>
+            <!-- ==================== PANEL 2: 認養專區（預設） / 走失與拾獲 ==================== -->
+            <section class="hz-panel hz-panel-2" id="hzPanel2" aria-label="第 2 頁：認養專區與走失拾獲">
+              <section class="section hz-catalog-section" aria-labelledby="hzCatalogHeading">
+                <div class="container hz-catalog-container">
+                  <div class="section-heading hz-catalog-heading">
+                    <span class="heading-line" aria-hidden="true"></span>
+                    <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                    <h2 id="hzCatalogHeading">認養專區</h2>
+                    <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                    <span class="heading-line" aria-hidden="true"></span>
+                  </div>
 
-            <!-- 6. 走失協尋專區 (置於待認養專區上方；犬貓混排、不分頁籤、自動切換刷新) -->
-            <section class="section lost-section" id="lost-section" aria-labelledby="lostTitle">
-              <div class="container">
-                <div class="section-heading">
-                  <span class="heading-line" aria-hidden="true"></span>
-                  <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-                  <h2 id="lostTitle">走失協尋專區</h2>
-                  <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-                  <span class="heading-line" aria-hidden="true"></span>
-                </div>
+                  <!-- ===== ADOPT VIEW (圖一功能整合) ===== -->
+                  <div id="hzAdoptView">
+                    <div class="hz-quick-links">
+                      <button type="button" class="hz-text-link" data-modal="service-adopt">領養注意事項</button>
+                      <span aria-hidden="true">｜</span>
+                      <a class="hz-text-link" href="./adopt-guide.html">認養流程與規則</a>
+                    </div>
 
-                <!-- View More positioned right above the top-right edge of the card row -->
-                <div class="row-top-more">
-                  <a class="section-more-inline" href="https://www.animal.taichung.gov.tw/1521494/Lpsimplelist" target="_blank" rel="noopener noreferrer" aria-label="查看更多走失協尋公告（另開新視窗）">查看更多 ›</a>
-                </div>
+                    <div class="hz-filter-card">
+                      <div class="hz-species-tabs" id="hzSpeciesTabs" role="tablist" aria-label="篩選動物種類">
+                        <button type="button" class="pet-tab is-active" data-pet-tab="dog" role="tab" aria-selected="true">狗狗</button>
+                        <button type="button" class="pet-tab" data-pet-tab="cat" role="tab" aria-selected="false">貓咪</button>
+                        <button type="button" class="pet-tab" data-pet-tab="other" role="tab" aria-selected="false">
+                          <svg viewBox="0 0 64 64" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
+                          <span>其他</span>
+                        </button>
+                      </div>
 
-                <div class="carousel-wrap" id="lostCarouselWrap">
-                  <button type="button" class="carousel-nav-btn is-section is-prev" id="lostPrevBtn" aria-label="上一批走失協尋">‹</button>
-                  <div class="pet-grid" id="lostGrid"></div>
-                  <button type="button" class="carousel-nav-btn is-section is-next" id="lostNextBtn" aria-label="下一批走失協尋">›</button>
-                </div>
-                <div class="carousel-dots" id="lostDots" aria-hidden="true"></div>
-              </div>
-            </section>
+                      <div class="hz-filter-row">
+                        <label class="hz-inline-field" for="hzSourceSelect">
+                          <span>來源：</span>
+                          <select id="hzSourceSelect" class="hz-select">
+                            <option value="all">全部</option>
+                            <option value="動物之家">動物之家</option>
+                            <option value="民眾送養">民眾送養</option>
+                            <option value="認養站">認養站</option>
+                          </select>
+                        </label>
 
-            <!-- 7. 動物認養專區 (狗狗 | 貓咪 | 其他[小爪子]，自動切換刷新) -->
-            <section class="section adoption-section" id="adoption-section" aria-labelledby="adoptionTitle">
-              <!-- Soft organic background wave blobs -->
-              <div class="bg-blob blob-left" aria-hidden="true"></div>
-              <div class="bg-blob blob-right" aria-hidden="true"></div>
+                        <label class="hz-fav-check" for="hzFavOnly">
+                          <input type="checkbox" id="hzFavOnly" />
+                          <span>只看收藏 (<strong id="hzFavCount">0</strong>)</span>
+                        </label>
 
-              <div class="container">
-                <div class="section-heading">
-                  <span class="heading-line" aria-hidden="true"></span>
-                  <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-                  <h2 id="adoptionTitle">動物認養專區</h2>
-                  <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-                  <span class="heading-line" aria-hidden="true"></span>
-                </div>
+                        <div class="hz-search-wrap">
+                          <svg class="hz-search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                          <input type="search" id="hzSearchInput" class="hz-search-input" placeholder="搜尋編號、名稱、園區、毛色…" aria-label="關鍵字搜尋待領養動物" />
+                          <button type="button" id="hzSearchClear" class="hz-search-clear" aria-label="清除搜尋文字" hidden>✕</button>
+                        </div>
 
-                <!-- Segmented Tabs: 狗狗 | 貓咪 | 其他 (small paw icon only!) -->
-                <div class="pet-tabs" role="tablist" aria-label="認養動物分類">
-                  <button type="button" class="pet-tab is-active" data-pet-tab="dog" role="tab" aria-selected="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.2C10.6 5.1 11.3 5 12 5s1.4.1 2 .2c.8-.9 2.2-1.4 3.5-1.1 1.4.4 2.1 1.9 1.9 3.6-.1.9-.6 1.8-1.2 2.4.5 1 .8 2 .8 3.2 0 3.7-3.1 6.7-7 6.7s-7-3-7-6.7c0-1.2.3-2.2.8-3.2-.6-.6-1.1-1.5-1.2-2.4-.2-1.7.5-3.2 1.9-3.6 1.3-.3 2.7.2 3.5 1.1Z"/><circle cx="9.5" cy="12" r="0.8" fill="currentColor"/><circle cx="14.5" cy="12" r="0.8" fill="currentColor"/><path d="M11 15h2l-1 1.2L11 15Z" fill="currentColor"/></svg>
-                    <span>狗狗</span>
-                  </button>
-                  <button type="button" class="pet-tab" data-pet-tab="cat" role="tab" aria-selected="false">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c1.7 0 3.2.4 4.5 1.1L19.5 4v5.5c.6 1 .9 2.2.9 3.5 0 4.1-3.8 7-8.4 7S3.6 17.1 3.6 13c0-1.3.3-2.5.9-3.5V4l3 2.1C8.8 5.4 10.3 5 12 5Z"/><circle cx="9.3" cy="12.6" r="0.8" fill="currentColor"/><circle cx="14.7" cy="12.6" r="0.8" fill="currentColor"/><path d="M11 15.2c.6.5 1.4.5 2 0"/></svg>
-                    <span>貓咪</span>
-                  </button>
-                  <button type="button" class="pet-tab" data-pet-tab="other" role="tab" aria-selected="false">
-                    <svg viewBox="0 0 64 64" width="17" height="17" fill="currentColor" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-                    <span>其他</span>
-                  </button>
-                </div>
+                        <button type="button" class="hz-filter-toggle-btn" id="hzAdoptFilterBtn" aria-expanded="false" aria-controls="hzAdoptAdvPanel">
+                          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                          <span id="hzAdoptFilterLabel">篩選條件</span>
+                        </button>
 
-                <!-- View More positioned right above the top-right edge of the card row -->
-                <div class="row-top-more">
-                  <a class="section-more-inline" href="https://www.animal.taichung.gov.tw/1521490/Lpsimplelist" target="_blank" rel="noopener noreferrer" aria-label="查看更多待認養動物（另開新視窗）">查看更多 ›</a>
-                </div>
+                        <button type="button" class="hz-sites-btn" id="hzBrowseSitesBtn">瀏覽認養據點</button>
+                      </div>
+                      <div class="hz-adv-panel" id="hzAdoptAdvPanel" hidden>
+                        <label class="hz-stack-field" for="hzAdoptChip">
+                          <span>是否有晶片</span>
+                          <select id="hzAdoptChip" class="hz-select">
+                            <option value="all">全部</option>
+                            <option value="yes">有晶片</option>
+                            <option value="no">無晶片</option>
+                          </select>
+                        </label>
+                        <label class="hz-stack-field" for="hzAdoptReason">
+                          <span>收容原因</span>
+                          <select id="hzAdoptReason" class="hz-select">
+                            <option value="all">全部</option>
+                            <option value="急難救助">急難救助</option>
+                            <option value="民眾拾獲">民眾拾獲</option>
+                            <option value="陳情">陳情</option>
+                            <option value="動保事件">動保事件</option>
+                          </select>
+                        </label>
+                        <label class="hz-stack-field" for="hzAdoptSex">
+                          <span>公母（性別）</span>
+                          <select id="hzAdoptSex" class="hz-select">
+                            <option value="all">全部</option>
+                            <option value="公">公</option>
+                            <option value="母">母</option>
+                          </select>
+                        </label>
+                        <label class="hz-stack-field" for="hzAdoptLimb">
+                          <span>肢體是否殘缺</span>
+                          <select id="hzAdoptLimb" class="hz-select">
+                            <option value="all">全部</option>
+                            <option value="no">無殘缺</option>
+                            <option value="yes">肢體有殘缺</option>
+                          </select>
+                        </label>
+                        <button type="button" class="hz-clear-adv-btn" id="hzAdoptClearAdv">清除篩選</button>
+                      </div>
+                      <div class="hz-meta-line">
+                        <span class="hz-result-count" id="hzResultCount" aria-live="polite">共 0 筆</span>
+                      </div>
+                    </div>
 
-                <!-- Pet Cards Row with Left / Right Arrows -->
-                <div class="carousel-wrap" id="petCarouselWrap" role="tabpanel" aria-label="待認養動物清單">
-                  <button type="button" class="carousel-nav-btn is-section is-prev" id="petPrevBtn" aria-label="上一批待認養動物">‹</button>
-                  <div class="pet-grid" id="petGrid"></div>
-                  <button type="button" class="carousel-nav-btn is-section is-next" id="petNextBtn" aria-label="下一批待認養動物">›</button>
-                </div>
-                <div class="carousel-dots" id="carouselDots" aria-hidden="true"></div>
-                <p class="demo-disclaimer">※ 首頁橫幅、走失協尋與待認養圖片會定時自動輪替刷新（滑鼠移入或點擊上方「⏸ 輪播」可暫停）；部分照片與清單為原型示意資料。</p>
-              </div>
-            </section>
+                    <div class="hz-catalog-grid" id="hzCatalogGrid"></div>
+                    <nav class="hz-pagination" id="hzPagination" aria-label="認養清單分頁"></nav>
+                  </div>
 
-            <!-- 8. 最新消息 -->
-            <section class="section news-section" id="news-section" aria-labelledby="newsTitle">
-              <div class="container">
-                <div class="section-heading">
-                  <span class="heading-line" aria-hidden="true"></span>
-                  <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-                  <h2 id="newsTitle">最新消息</h2>
-                  <svg class="heading-paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="24" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="42" cy="15" r="6"/><circle cx="52" cy="26" r="5.5"/><path d="M33 27c-9 0-16 7-16 15 0 5.5 4.2 9.5 9.2 9.5 3.2 0 4.6-1.3 6.8-1.3s3.6 1.3 6.8 1.3c5 0 9.2-4 9.2-9.5 0-8-7-15-16-15z"/></svg>
-                  <span class="heading-line" aria-hidden="true"></span>
+                  <!-- ===== LOST & FOUND VIEW (預設協尋公告；協尋登記／拾獲登記移至右側懸浮膠囊並跳新頁) ===== -->
+                  <div id="hzLostView" hidden>
+                    <!-- 協尋公告 -->
+                    <div id="hzLostListPane">
+                      <div class="hz-filter-card hz-lost-filter-card">
+                        <div class="hz-lost-filter-grid">
+                          <label class="hz-stack-field" for="hzLostStatus">
+                            <span>公告來源</span>
+                            <select id="hzLostStatus" class="hz-select">
+                              <option value="all">全部公告</option>
+                              <option value="拾獲待認領">收容所找找看（拾獲待認領）</option>
+                              <option value="協尋中">民眾協尋公告</option>
+                            </select>
+                          </label>
+                          <label class="hz-stack-field" for="hzLostSpecies">
+                            <span>種類</span>
+                            <select id="hzLostSpecies" class="hz-select">
+                              <option value="all">全部</option>
+                              <option value="犬">狗</option>
+                              <option value="貓">貓</option>
+                              <option value="其他">其他</option>
+                            </select>
+                          </label>
+                          <label class="hz-stack-field" for="hzLostDistrict">
+                            <span>走失／拾獲行政區</span>
+                            <select id="hzLostDistrict" class="hz-select">
+                              <option value="all">全部</option>
+                            </select>
+                          </label>
+                          <label class="hz-stack-field" for="hzLostKeyword">
+                            <span>特徵關鍵字</span>
+                            <input type="search" id="hzLostKeyword" class="hz-input" placeholder="例如：三花、垂耳、項圈" />
+                          </label>
+                          <div class="hz-stack-field hz-lost-filter-btn-cell">
+                            <span>更多條件</span>
+                            <button type="button" class="hz-filter-toggle-btn" id="hzLostFilterBtn" aria-expanded="false" aria-controls="hzLostAdvPanel">
+                              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                              <span id="hzLostFilterLabel">篩選條件</span>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="hz-adv-panel" id="hzLostAdvPanel" hidden>
+                          <label class="hz-stack-field" for="hzLostChip">
+                            <span>是否有晶片</span>
+                            <select id="hzLostChip" class="hz-select">
+                              <option value="all">全部</option>
+                              <option value="yes">有晶片</option>
+                              <option value="no">無晶片</option>
+                            </select>
+                          </label>
+                          <label class="hz-stack-field" for="hzLostReason">
+                            <span>收容原因</span>
+                            <select id="hzLostReason" class="hz-select">
+                              <option value="all">全部</option>
+                              <option value="急難救助">急難救助</option>
+                              <option value="民眾拾獲">民眾拾獲</option>
+                              <option value="陳情">陳情</option>
+                              <option value="動保事件">動保事件</option>
+                            </select>
+                          </label>
+                          <label class="hz-stack-field" for="hzLostSex">
+                            <span>公母（性別）</span>
+                            <select id="hzLostSex" class="hz-select">
+                              <option value="all">全部</option>
+                              <option value="公">公</option>
+                              <option value="母">母</option>
+                            </select>
+                          </label>
+                          <label class="hz-stack-field" for="hzLostLimb">
+                            <span>肢體是否殘缺</span>
+                            <select id="hzLostLimb" class="hz-select">
+                              <option value="all">全部</option>
+                              <option value="no">無殘缺</option>
+                              <option value="yes">肢體有殘缺</option>
+                            </select>
+                          </label>
+                          <button type="button" class="hz-clear-adv-btn" id="hzLostClearAdv">清除篩選</button>
+                        </div>
+                        <div class="hz-meta-line">
+                          <span class="hz-result-count" id="hzLostResultCount" aria-live="polite">共 0 筆</span>
+                        </div>
+                      </div>
+                      <div class="hz-catalog-grid" id="hzLostGrid"></div>
+                      <nav class="hz-pagination" id="hzLostPagination" aria-label="協尋公告分頁"></nav>
+                    </div>
+                  </div>
+
+                  <p class="demo-disclaimer">※ 本頁動物清單、刊登與回報功能為原型示意資料（每頁顯示 3×5 共 15 張卡片），實際案件與正式表單請依臺中市動物保護防疫處官網公告為準。</p>
                 </div>
-                <div class="row-top-more">
-                  <a class="section-more-inline" href="https://www.animal.taichung.gov.tw/1521448/1521481" target="_blank" rel="noopener noreferrer" aria-label="查看更多最新消息（另開新視窗）">查看更多 ›</a>
+              </section>
+
+              <footer class="hz-full-footer" id="footer-info" tabindex="-1">
+                <div class="container hz-full-footer-grid">
+                  <div class="hz-footer-brand">
+                    <img src="./assets/logo-footer.png" alt="臺中市動物之家白色 LOGO" class="hz-footer-logo" />
+                    <div>
+                      <strong>臺中市動物保護防疫處・臺中動物之家</strong>
+                      <p>總處：臺中市南屯區萬和路一段 28-18 號｜<a href="tel:04-23869420">04-23869420</a>｜傳真 04-23869291</p>
+                      <p>辦公時間：週一至週五 08:00–12:00、13:00–17:00</p>
+                    </div>
+                  </div>
+                  <div class="hz-footer-parks">
+                    <p><strong>南屯園區：</strong>臺中市南屯區中台路 601 號｜<a href="tel:04-23850949">04-23850949</a></p>
+                    <p><strong>后里園區：</strong>臺中市后里區堤防路 370 號｜<a href="tel:04-25588024">04-25588024</a></p>
+                    <p>園區開放參觀：每週一、二、四、六 13:30–16:00（最後入園 15:30）</p>
+                  </div>
                 </div>
-                <div class="carousel-wrap">
-                  <button type="button" class="carousel-nav-btn is-section is-prev" id="newsPrevBtn" aria-label="上一則最新消息">‹</button>
-                  <div class="news-grid" id="newsGrid"></div>
-                  <button type="button" class="carousel-nav-btn is-section is-next" id="newsNextBtn" aria-label="下一則最新消息">›</button>
+                <div class="container hz-full-footer-links">
+                  <a href="https://www.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">臺中市政府 ↗</a>
+                  <span aria-hidden="true">｜</span>
+                  <a href="https://www.animal.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">動保處官網 ↗</a>
+                  <span aria-hidden="true">｜</span>
+                  <a href="https://www.facebook.com/Pet.Taichung" target="_blank" rel="noopener noreferrer">Facebook 官方粉專 ↗</a>
+                  <span aria-hidden="true">｜</span>
+                  <a href="https://www.animal.taichung.gov.tw/1521448/1521481" target="_blank" rel="noopener noreferrer">原官網專區 ↗</a>
+                  <span class="aa-badge-footer">無障礙設計優化中</span>
                 </div>
-              </div>
+              </footer>
             </section>
           </main>
 
-          <!-- 9. Grass-Green Wavy Footer with Official Logo & Real Dual Park Info -->
-          <footer class="site-footer" id="footer-info" tabindex="-1">
-            <svg class="footer-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 40 C240 0, 480 65, 760 28 C1020 -4, 1260 55, 1440 20 L1440 70 L0 70 Z" fill="#4f8822"/>
-              <path d="M0 48 C280 18, 560 72, 860 36 C1140 6, 1300 58, 1440 34 L1440 70 L0 70 Z" fill="#3f7018"/>
-            </svg>
-
-            <div class="container footer-inner">
-              <a href="#footer-info" class="sr-brick" accesskey="B" title="頁尾資訊區 (Alt+B)">:::</a>
-              <div class="footer-brand">
-                <img class="footer-logo" src="./assets/logo-footer.png" alt="臺中市動物之家官方標誌" />
-                <div>
-                  <div class="footer-title">臺中動物之家</div>
-                  <div class="footer-sub">臺中市動物保護防疫處</div>
-                </div>
-              </div>
-
-              <div class="footer-info">
-                <p><strong>南屯園區：</strong>臺中市南屯區中台路 601 號｜<a href="tel:04-23850949">04-23850949</a></p>
-                <p><strong>后里園區：</strong>臺中市后里區堤防路 370 號｜<a href="tel:04-25588024">04-25588024</a></p>
-                <p class="footer-hours">開放參觀：週一、二、四、六 13:30–16:00（最後入園 15:30）</p>
-              </div>
-
-              <div class="footer-links">
-                <span class="footer-links-label">相關連結：</span>
-                <button type="button" class="footer-sitemap-btn" id="footerSitemapBtn">網站導覽</button>
-                <span aria-hidden="true">｜</span>
-                <a href="https://www.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">臺中市政府</a>
-                <span aria-hidden="true">｜</span>
-                <a href="https://www.animal.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">動物保護資訊</a>
-                <span aria-hidden="true">｜</span>
-                <a href="https://www.animal.taichung.gov.tw/1521448/1521481" target="_blank" rel="noopener noreferrer">常見問答</a>
-                <span class="aa-badge-footer" title="依 WCAG 2.2 AA 規範持續進行優化與實測">無障礙設計優化中</span>
-              </div>
-
-              <!-- Cute white dog & cat silhouette on bottom-right (from original mockups!) -->
-              <svg class="footer-pets-sil" viewBox="0 0 180 120" fill="#FFFDF5" aria-hidden="true">
-                <!-- Cat silhouette (left) -->
-                <path d="M38 112 C28 112 24 102 28 89 C31 78 30 70 30 63 L36 69 C39 67 44 67 47 69 L53 63 C54 70 53 78 56 89 C60 102 56 112 46 112 Z M26 108 C14 108 10 98 15 92 C19 87 26 91 27 96" opacity="0.96"/>
-                <!-- Dog silhouette (right) -->
-                <path d="M98 112 C84 112 78 100 83 84 C88 68 92 58 92 48 C87 46 82 40 83 32 C84 26 92 27 97 30 C102 20 112 16 121 20 C128 23 130 30 132 34 L141 37 C146 39 147 45 142 49 C136 53 128 52 125 56 C125 68 132 82 132 98 C132 108 126 112 118 112 Z M130 104 C144 104 152 94 148 83 C145 76 138 78 134 86" opacity="0.96"/>
-              </svg>
-            </div>
-          </footer>
+          <!-- Floating Right White Capsule (圖二風格：僅於「走失與拾獲」頁面顯示，點按開新頁) -->
+          <aside class="hz-lost-float-dock" id="hzLostFloatDock" aria-label="走失與拾獲快捷登記" hidden>
+            <button type="button" class="hz-float-btn" id="hzOpenLostRegBtn" aria-label="開啟協尋登記新頁面">
+              <span class="hz-float-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>
+                  <path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/>
+                </svg>
+              </span>
+              <span class="hz-float-label">協尋登記</span>
+            </button>
+            <span class="hz-float-divider" aria-hidden="true"></span>
+            <button type="button" class="hz-float-btn is-found" id="hzOpenFoundRegBtn" aria-label="開啟拾獲登記新頁面">
+              <span class="hz-float-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                  <path d="M14 2v6h6"/>
+                  <path d="M12 18v-6M9 15h6"/>
+                </svg>
+              </span>
+              <span class="hz-float-label">拾獲登記</span>
+            </button>
+          </aside>
         </div>
       </div>
 
-      <!-- Full-Page Official-Style Sitemap View (per 圖三) -->
+      <!-- Restored Full-Page Official-Style Sitemap View -->
       <div class="sitemap-page-overlay" id="sitemapPageOverlay" role="dialog" aria-modal="true" aria-labelledby="sitemapPageTitle" aria-hidden="true">
         <div class="sitemap-page-shell">
           <div class="sitemap-page-topbar">
@@ -344,9 +404,223 @@
         </div>
       </div>
 
-      <!-- Unified Interactive Modal (Emergency, Dog Report, Services, Pet Detail, News, Announcements) -->
+      <!-- Partner Adoption Sites Full-Page Overlay (圖二：合作認養據點) -->
+      <div class="sitemap-page-overlay" id="hzSitesOverlay" role="dialog" aria-modal="true" aria-labelledby="hzSitesTitle" aria-hidden="true">
+        <div class="sitemap-page-shell hz-sites-shell">
+          <div class="sitemap-page-topbar">
+            <button type="button" class="sitemap-back-btn" id="hzSitesBackBtn">← 返回認養專區</button>
+            <span class="sitemap-breadcrumb">首頁 › 領養與送養 › <strong>合作認養據點</strong></span>
+          </div>
+          <div class="sitemap-page-body hz-sites-body">
+            <h2 class="hz-sites-title" id="hzSitesTitle">合作認養據點</h2>
+            <p class="hz-sites-desc">「益起認養吧」合作店家。各店可認養的動物不同，出發前請先電洽。</p>
+
+            <div class="hz-shelter-strip">
+              <div>
+                <strong>南屯園區</strong>：臺中市南屯區中台路 601 號｜<a href="tel:04-23850949">04-23850949</a>
+              </div>
+              <div>
+                <strong>后里園區</strong>：臺中市后里區堤防路 370 號｜<a href="tel:04-25588024">04-25588024</a>
+              </div>
+            </div>
+
+            <div class="hz-sites-filter-grid">
+              <label class="hz-stack-field" for="hzSiteDistrict">
+                <span>行政區</span>
+                <select id="hzSiteDistrict" class="hz-select">
+                  <option value="all">全部</option>
+                </select>
+              </label>
+              <label class="hz-stack-field" for="hzSiteKeyword">
+                <span>店名或地址</span>
+                <input type="search" id="hzSiteKeyword" class="hz-input" placeholder="例如：文心" />
+              </label>
+            </div>
+
+            <div class="hz-sites-grid" id="hzSitesGrid"></div>
+
+            <div class="hz-sites-footer">
+              <a class="hz-secondary-btn hz-apply-station-btn" href="https://www.animal.taichung.gov.tw/1521448/1521481/1521486/1935467/1935473/post" target="_blank" rel="noopener noreferrer">申請成為認養站</a>
+              <span class="hz-sites-count" id="hzSitesCount" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Full-Page Overlay: 協尋登記（我的毛孩走失了） -->
+      <div class="sitemap-page-overlay" id="hzLostFormOverlay" role="dialog" aria-modal="true" aria-labelledby="hzLostFormTitle" aria-hidden="true">
+        <div class="sitemap-page-shell hz-reg-shell">
+          <div class="sitemap-page-topbar">
+            <button type="button" class="sitemap-back-btn" id="hzLostFormBackBtn">← 返回走失與拾獲</button>
+            <span class="sitemap-breadcrumb">首頁 › 走失與拾獲 › <strong>協尋登記</strong></span>
+          </div>
+          <div class="sitemap-page-body">
+            <h2 class="hz-sites-title" id="hzLostFormTitle">協尋登記（我的毛孩走失了）</h2>
+            <div class="hz-alert-banner" role="note">
+              先撥打動物之家比對是否已入所：<strong>南屯 <a href="tel:04-23850949">04-23850949</a></strong>、<strong>后里 <a href="tel:04-25588024">04-25588024</a></strong>。協尋資料可公告 6 個月，不限臺中市民。
+            </div>
+            <form class="hz-form-card" id="hzLostReportForm" novalidate>
+              <div class="hz-form-grid">
+                <label class="hz-stack-field" for="lfName">
+                  <span>毛孩名字 <em class="hz-req">*必填</em></span>
+                  <input type="text" id="lfName" class="hz-input" required placeholder="例如：小花" />
+                </label>
+                <label class="hz-stack-field" for="lfSpecies">
+                  <span>種類 <em class="hz-req">*必填</em></span>
+                  <select id="lfSpecies" class="hz-select" required>
+                    <option value="">請選擇</option>
+                    <option value="犬">狗</option>
+                    <option value="貓">貓</option>
+                    <option value="其他">其他</option>
+                  </select>
+                </label>
+                <label class="hz-stack-field" for="lfSex">
+                  <span>性別 <em class="hz-req">*必填</em></span>
+                  <select id="lfSex" class="hz-select" required>
+                    <option value="">請選擇</option>
+                    <option value="公">公</option>
+                    <option value="母">母</option>
+                    <option value="不詳">不詳</option>
+                  </select>
+                </label>
+                <label class="hz-stack-field" for="lfDate">
+                  <span>走失日期 <em class="hz-req">*必填</em></span>
+                  <input type="date" id="lfDate" class="hz-input" required />
+                </label>
+                <label class="hz-stack-field" for="lfDistrict">
+                  <span>走失行政區 <em class="hz-req">*必填</em></span>
+                  <select id="lfDistrict" class="hz-select" required>
+                    <option value="">請選擇</option>
+                  </select>
+                </label>
+                <label class="hz-stack-field" for="lfChip">
+                  <span>晶片號碼（選填，公開時後三碼遮蔽為 ***）</span>
+                  <input type="text" id="lfChip" class="hz-input" placeholder="無可留白，例如：900079001234567" />
+                </label>
+                <label class="hz-fav-check is-full" for="lfLimbImpaired" style="width:fit-content;">
+                  <input type="checkbox" id="lfLimbImpaired" />
+                  <span>肢體有殘缺／需特別照護</span>
+                </label>
+                <label class="hz-stack-field is-full" for="lfFeature">
+                  <span>特徵（毛色、體型、項圈、傷疤等） <em class="hz-req">*必填</em></span>
+                  <textarea id="lfFeature" class="hz-textarea" rows="3" required placeholder="請盡量描述外觀、走失地點地標與個性"></textarea>
+                </label>
+                <div class="hz-stack-field is-full">
+                  <label for="lfPhoto">照片 <em class="hz-req">*必填</em></label>
+                  <input type="file" id="lfPhoto" class="hz-file-input" accept="image/*" required />
+                  <div class="hz-photo-preview-wrap" id="lfPhotoWrap" hidden>
+                    <img id="lfPhotoPreview" class="hz-photo-preview" alt="上傳的走失動物照片預覽" />
+                  </div>
+                </div>
+                <label class="hz-stack-field is-full" for="lfPhone">
+                  <span>聯絡電話 <em class="hz-req">*必填</em></span>
+                  <input type="tel" id="lfPhone" class="hz-input" required placeholder="例如：0912-345-678" />
+                </label>
+              </div>
+              <p class="hz-form-feedback" id="lfFeedback" role="status" aria-live="polite"></p>
+              <div class="hz-form-actions">
+                <button type="submit" class="hz-primary-btn">刊登協尋</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Full-Page Overlay: 拾獲登記（我拾獲了動物） -->
+      <div class="sitemap-page-overlay" id="hzFoundOverlay" role="dialog" aria-modal="true" aria-labelledby="hzFoundTitle" aria-hidden="true">
+        <div class="sitemap-page-shell hz-sites-shell">
+          <div class="sitemap-page-topbar">
+            <button type="button" class="sitemap-back-btn" id="hzFoundBackBtn">← 返回走失與拾獲</button>
+            <span class="sitemap-breadcrumb">首頁 › 走失與拾獲 › <strong>拾獲登記</strong></span>
+          </div>
+          <div class="sitemap-page-body">
+            <h2 class="hz-sites-title" id="hzFoundTitle">拾獲登記（我拾獲了動物）</h2>
+            <div class="hz-found-layout">
+              <section class="hz-found-steps-card" aria-labelledby="hzFoundStepsTitle">
+                <h3 id="hzFoundStepsTitle">送交流程</h3>
+                <ol class="hz-found-steps">
+                  <li><span class="hz-step-num" aria-hidden="true">1</span><div><strong>先確認安全</strong><p>勿強行抓取；受傷或有立即危險請撥急難救助專線 <a href="tel:04-23850949">04-23850949</a>（非上班時間撥 1999）。</p></div></li>
+                  <li><span class="hz-step-num" aria-hidden="true">2</span><div><strong>尋找飼主線索</strong><p>查看項圈、吊牌；可就近至動物醫院協助免費掃描晶片。</p></div></li>
+                  <li><span class="hz-step-num" aria-hidden="true">3</span><div><strong>帶動物與本人身分證件</strong><p>親送至臺中市動物之家（南屯／后里園區，每日 10:00–12:00、13:30–16:00）。</p></div></li>
+                  <li><span class="hz-step-num" aria-hidden="true">4</span><div><strong>現場掃描晶片</strong><p>有晶片資料即由園區人員通知飼主領回。</p></div></li>
+                  <li><span class="hz-step-num" aria-hidden="true">5</span><div><strong>填寫拾獲動物切結書</strong><p>現場簽署送交聲明書，完成通報登記。</p></div></li>
+                  <li><span class="hz-step-num" aria-hidden="true">6</span><div><strong>入所收容</strong><p>公告 12 日供飼主認領，逾期未認領後視健康狀況開放認養。</p></div></li>
+                </ol>
+              </section>
+
+              <form class="hz-form-card" id="hzFoundForm" novalidate>
+                <h3 class="hz-found-form-title">拾獲資料預填</h3>
+                <p class="hz-found-form-desc">先填好再列印，到現場更快。正式表單以園區提供者為準。</p>
+                <div class="hz-form-grid is-single">
+                  <label class="hz-stack-field" for="ffName">
+                    <span>拾獲人姓名 <em class="hz-req">*必填</em></span>
+                    <input type="text" id="ffName" class="hz-input" required placeholder="請輸入真實姓名" />
+                  </label>
+                  <label class="hz-stack-field" for="ffPhone">
+                    <span>聯絡電話 <em class="hz-req">*必填</em></span>
+                    <input type="tel" id="ffPhone" class="hz-input" required placeholder="例如：0912-345-678" />
+                  </label>
+                  <label class="hz-stack-field" for="ffDate">
+                    <span>拾獲日期 <em class="hz-req">*必填</em></span>
+                    <input type="date" id="ffDate" class="hz-input" required />
+                  </label>
+                  <label class="hz-stack-field" for="ffDistrict">
+                    <span>拾獲行政區 <em class="hz-req">*必填</em></span>
+                    <select id="ffDistrict" class="hz-select" required>
+                      <option value="">請選擇</option>
+                    </select>
+                  </label>
+                  <label class="hz-stack-field" for="ffPlace">
+                    <span>拾獲地點 <em class="hz-req">*必填</em></span>
+                    <input type="text" id="ffPlace" class="hz-input" required placeholder="請填寫路名與明顯地標" />
+                  </label>
+                  <label class="hz-stack-field" for="ffFeature">
+                    <span>動物種類與特徵 <em class="hz-req">*必填</em></span>
+                    <textarea id="ffFeature" class="hz-textarea" rows="3" required placeholder="例如：銀虎斑成貓、綠眼、未見項圈"></textarea>
+                  </label>
+                </div>
+                <p class="hz-form-feedback" id="ffFeedback" role="status" aria-live="polite"></p>
+                <div class="hz-form-actions">
+                  <button type="submit" class="hz-primary-btn">產生預填單</button>
+                </div>
+              </form>
+            </div>
+            <div class="hz-print-slip" id="hzPrintSlip" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 1 & 2 Official Subpage Overlays (急難救助合約醫院 / 捕犬通報與防詐辨識 / 雙園區導覽 / 寵物遺體處理 / 動物福利指標) -->
+      <div class="sitemap-page-overlay" id="hzGovOverlay" role="dialog" aria-modal="true" aria-labelledby="hzGovOverlayTitle" aria-hidden="true">
+        <div class="sitemap-page-shell hz-sites-shell">
+          <div class="sitemap-page-topbar">
+            <button type="button" class="sitemap-back-btn" id="hzGovBackBtn">← 返回首頁</button>
+            <span class="sitemap-breadcrumb" id="hzGovBreadcrumb">首頁 › <strong>專區</strong></span>
+          </div>
+          <div class="sitemap-page-body" id="hzGovOverlayBody"></div>
+        </div>
+      </div>
+
+      <!-- Always-Pinned Topmost Right Floating Dock (動物急難救助 / 遊蕩犬通報 — 跨頁面與彈窗皆維持最上層) -->
+      <aside class="hz-emergency-float-dock" id="hzEmergencyFloatDock" aria-label="快捷通報專線">
+        <button type="button" class="hz-float-btn is-emergency" data-hz-overlay="emergency" aria-label="動物急難救助" title="動物急難救助">
+          <span class="hz-float-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M4.9 4.9l2.1 2.1M19.1 4.9 17 7M2 15h3M19 15h3"/><path d="M6 19v-4a6 6 0 1 1 12 0v4"/><path d="M4 19h16"/></svg>
+          </span>
+          <span class="hz-float-label">急難救助</span>
+        </button>
+        <span class="hz-float-divider" aria-hidden="true"></span>
+        <button type="button" class="hz-float-btn is-dog-report" data-hz-overlay="dog-report" aria-label="遊蕩犬通報" title="遊蕩犬通報">
+          <span class="hz-float-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4v-14l-5 4H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5.5a9 9 0 0 1 0 13"/></svg>
+          </span>
+          <span class="hz-float-label">遊蕩犬通報</span>
+        </button>
+      </aside>
+
+      <!-- Unified Modal -->
       <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
-        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card hz-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
           <button type="button" class="modal-close" id="modalCloseBtn" aria-label="關閉視窗">✕</button>
           <div class="modal-content" id="modalContent"></div>
         </div>
@@ -355,6 +629,8 @@
   </div>
 
   <script src="./data.js?v=20261230-2"></script>
-  <script src="./app.js?v=20261231-1"></script>
+  <script src="./preview-horizontal-data.js?v=20261230-2"></script>
+  <script src="./preview-horizontal-gov.js?v=20261230-2"></script>
+  <script src="./preview-horizontal.js?v=20261231-11"></script>
 </body>
 </html>

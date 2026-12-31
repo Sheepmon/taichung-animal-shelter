@@ -47,14 +47,11 @@
   }
 
   function homeUrl(hash = "") {
-    if (fromHz) {
-      let mapped = hash;
-      if (hash === "#adoption-section") mapped = "#adoption";
-      else if (hash === "#lost-section") mapped = "#lost";
-      else if (hash === "#news-section") mapped = "#top";
-      return `./preview-horizontal.html${mapped}`;
-    }
-    return `${isMobileMode() ? "./index.html?mode=mobile" : "./index.html"}${hash}`;
+    let mapped = hash;
+    if (hash === "#adoption-section") mapped = "#adoption";
+    else if (hash === "#lost-section") mapped = "#lost";
+    else if (hash === "#news-section") mapped = "#top";
+    return `${isMobileMode() ? "./index.html?mode=mobile" : "./index.html"}${mapped}`;
   }
 
   function syncHomeLinks() {
