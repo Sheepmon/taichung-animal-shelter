@@ -215,104 +215,114 @@ body.mode-mobile.hz-body .site-root {
   bottom: 12px;
 }
 
-/* ==================== Hero Heart Ribbon & Walking Paw Animations ==================== */
+/* ==================== Choreographed Unified 8s Hero Animation ==================== */
+.hz-hero {
+  --hz-cycle: 8s;
+  --hz-ease: cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+/* Both heart ribbons move in calm mirrored unison */
 .hz-hero .hero-swirl-left path {
   stroke: #eb7a2d;
-  filter: drop-shadow(0 1px 2px rgba(59, 30, 6, 0.22));
-  stroke-dasharray: 1 1.04;
+  filter: drop-shadow(0 1px 2px rgba(59, 30, 6, 0.2));
+  stroke-dasharray: 0 1.04;
   stroke-dashoffset: 0;
-  animation: hzHeartRibbon 5.8s ease-in-out infinite;
+  animation: hzHeartChoreo var(--hz-cycle) var(--hz-ease) 0s infinite;
 }
 
 .hz-hero .hero-swirl-right path {
   stroke: #ffd447;
-  filter: drop-shadow(0 1px 2px rgba(27, 51, 9, 0.36));
-  stroke-dasharray: 1 1.04;
+  filter: drop-shadow(0 1px 2px rgba(27, 51, 9, 0.34));
+  stroke-dasharray: 0 1.04;
   stroke-dashoffset: 0;
-  animation: hzHeartRibbon 5.8s ease-in-out 2.3s infinite;
+  animation: hzHeartChoreo var(--hz-cycle) var(--hz-ease) 0.14s infinite;
 }
 
-@keyframes hzHeartRibbon {
-  0% {
+@keyframes hzHeartChoreo {
+  0%, 10% {
     stroke-dasharray: 0 1.04;
     stroke-dashoffset: 0;
     opacity: 0;
   }
-  8% {
-    opacity: 1;
+  16% {
+    opacity: 0.96;
   }
-  42% {
+  38%, 64% {
     stroke-dasharray: 1 1.04;
     stroke-dashoffset: 0;
-    opacity: 1;
+    opacity: 0.96;
   }
-  62% {
-    stroke-dasharray: 1 1.04;
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  92% {
+  84% {
     stroke-dasharray: 0 1.04;
     stroke-dashoffset: -1;
-    opacity: 1;
+    opacity: 0.96;
   }
-  100% {
+  90%, 100% {
     stroke-dasharray: 0 1.04;
     stroke-dashoffset: -1;
     opacity: 0;
   }
 }
 
-/* Keep all 4 paws clear of carousel arrows & animate walking closer/away depth */
+/* All 4 paws share the exact same 8s cycle: soft step-in -> calm hold -> soft step-out */
 .hz-hero .hero-paw-1 {
   left: 9.2%;
   top: 62%;
   --paw-rot: -18deg;
-  animation: hzPawWalk 4.6s ease-in-out 0s infinite;
+  opacity: 0;
+  animation: hzPawBeat1 var(--hz-cycle) var(--hz-ease) infinite;
 }
 
 .hz-hero .hero-paw-2 {
   left: 9.2%;
   top: 26%;
   --paw-rot: 12deg;
-  animation: hzPawWalk 4.6s ease-in-out 1.15s infinite;
+  opacity: 0;
+  animation: hzPawBeat2 var(--hz-cycle) var(--hz-ease) infinite;
 }
 
 .hz-hero .hero-paw-3 {
   right: 8.6%;
   top: 24%;
   --paw-rot: 18deg;
-  animation: hzPawWalk 4.6s ease-in-out 2.3s infinite;
+  opacity: 0;
+  animation: hzPawBeat3 var(--hz-cycle) var(--hz-ease) infinite;
 }
 
 .hz-hero .hero-paw-4 {
   right: 8.8%;
   top: 56%;
   --paw-rot: -14deg;
-  animation: hzPawWalk 4.6s ease-in-out 3.45s infinite;
+  opacity: 0;
+  animation: hzPawBeat4 var(--hz-cycle) var(--hz-ease) infinite;
 }
 
-@keyframes hzPawWalk {
-  0% {
-    opacity: 0;
-    transform: translateY(8px) scale(0.56) rotate(var(--paw-rot, 0deg));
-  }
-  26% {
-    opacity: 0.96;
-    transform: translateY(-2px) scale(1.18) rotate(var(--paw-rot, 0deg));
-  }
-  52% {
-    opacity: 0.84;
-    transform: translateY(-4px) scale(1.0) rotate(var(--paw-rot, 0deg));
-  }
-  82% {
-    opacity: 0.16;
-    transform: translateY(-10px) scale(0.68) rotate(var(--paw-rot, 0deg));
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-14px) scale(0.52) rotate(var(--paw-rot, 0deg));
-  }
+@keyframes hzPawBeat1 {
+  0%, 2% { opacity: 0; transform: translateY(4px) scale(0.76) rotate(var(--paw-rot)); }
+  14% { opacity: 0.82; transform: translateY(0) scale(1.04) rotate(var(--paw-rot)); }
+  26%, 62% { opacity: 0.72; transform: translateY(0) scale(0.98) rotate(var(--paw-rot)); }
+  76%, 100% { opacity: 0; transform: translateY(-5px) scale(0.74) rotate(var(--paw-rot)); }
+}
+
+@keyframes hzPawBeat2 {
+  0%, 6% { opacity: 0; transform: translateY(4px) scale(0.76) rotate(var(--paw-rot)); }
+  18% { opacity: 0.78; transform: translateY(0) scale(1.04) rotate(var(--paw-rot)); }
+  30%, 66% { opacity: 0.68; transform: translateY(0) scale(0.98) rotate(var(--paw-rot)); }
+  80%, 100% { opacity: 0; transform: translateY(-5px) scale(0.74) rotate(var(--paw-rot)); }
+}
+
+@keyframes hzPawBeat3 {
+  0%, 10% { opacity: 0; transform: translateY(4px) scale(0.76) rotate(var(--paw-rot)); }
+  22% { opacity: 0.78; transform: translateY(0) scale(1.04) rotate(var(--paw-rot)); }
+  34%, 70% { opacity: 0.68; transform: translateY(0) scale(0.98) rotate(var(--paw-rot)); }
+  84%, 100% { opacity: 0; transform: translateY(-5px) scale(0.74) rotate(var(--paw-rot)); }
+}
+
+@keyframes hzPawBeat4 {
+  0%, 14% { opacity: 0; transform: translateY(4px) scale(0.76) rotate(var(--paw-rot)); }
+  26% { opacity: 0.82; transform: translateY(0) scale(1.04) rotate(var(--paw-rot)); }
+  38%, 74% { opacity: 0.72; transform: translateY(0) scale(0.98) rotate(var(--paw-rot)); }
+  88%, 100% { opacity: 0; transform: translateY(-5px) scale(0.74) rotate(var(--paw-rot)); }
 }
 
 .hz-hero.is-anim-paused .hero-swirl-left path,
