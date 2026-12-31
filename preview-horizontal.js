@@ -768,6 +768,17 @@
     mobileAccordion.setAttribute("aria-hidden", String(!isOpen));
   });
 
+  const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Version B: Replay cohesive ~1.4s one-shot entrance cleanly on slide change
+  function replayHeroEntrance() {
+    if (!heroSection) return;
+    heroSection.classList.remove("is-entering");
+    if (!autoPlayEnabled || reduceMotionQuery.matches) return;
+    void heroSection.offsetWidth;
+    heroSection.classList.add("is-entering");
+  }
+
   // Hero carousel (fixed height + auto-advance every 5s + pause on hover/focus/toggle)
   function renderHero(idx, animate = false) {
     const slides = D.heroSlides || [];
@@ -779,11 +790,12 @@
       heroCtaBtn.textContent = heroIdx === 0 ? "查看待領養犬貓 →" : s.ctaDesktop;
       heroTitle.classList.remove("is-switching");
       heroCtaBtn.classList.remove("is-switching");
+      if (animate) replayHeroEntrance();
     };
     if (animate) {
       heroTitle.classList.add("is-switching");
       heroCtaBtn.classList.add("is-switching");
-      setTimeout(apply, 180);
+      setTimeout(apply, 160);
     } else {
       apply();
     }
@@ -840,61 +852,9 @@
 
   if (heroSection) {
     heroSection.addEventListener("mouseenter", () => { heroHovered = true; });
-    heroSection.addEventListener("mouseleave", () => {
-      heroHovered = false;
-      targetPx = 0;
-      targetPy = 0;
-      kickParallax();
-    });
+    heroSection.addEventListener("mouseleave", () => { heroHovered = false; });
     heroSection.addEventListener("focusin", () => { heroHovered = true; });
     heroSection.addEventListener("focusout", () => { heroHovered = false; });
-
-    // Version C: Silky GPU-composited cursor parallax with rAF lerp easing
-    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let curPx = 0, curPy = 0, targetPx = 0, targetPy = 0, rafId = 0;
-
-    function tickParallax() {
-      if (!autoPlayEnabled || reduceMotion) {
-        curPx = 0; curPy = 0;
-        heroSection.style.setProperty("--px", "0");
-        heroSection.style.setProperty("--py", "0");
-        rafId = 0;
-        return;
-      }
-      curPx += (targetPx - curPx) * 0.085;
-      curPy += (targetPy - curPy) * 0.085;
-      heroSection.style.setProperty("--px", curPx.toFixed(4));
-      heroSection.style.setProperty("--py", curPy.toFixed(4));
-      if (Math.abs(targetPx - curPx) > 0.002 || Math.abs(targetPy - curPy) > 0.002) {
-        rafId = requestAnimationFrame(tickParallax);
-      } else {
-        rafId = 0;
-      }
-    }
-
-    function kickParallax() {
-      if (!rafId && canHover && !reduceMotion && autoPlayEnabled) {
-        rafId = requestAnimationFrame(tickParallax);
-      }
-    }
-
-    if (canHover && !reduceMotion) {
-      heroSection.addEventListener("mousemove", (e) => {
-        if (!autoPlayEnabled || document.body.classList.contains("mode-mobile")) return;
-        const rect = heroSection.getBoundingClientRect();
-        targetPx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
-        targetPy = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
-        kickParallax();
-      });
-    }
-
-    // Playful CTA hover response (heart ribbons brighten & pull inward, paws hop!)
-    const setCtaHover = (on) => heroSection.classList.toggle("is-cta-hover", Boolean(on && autoPlayEnabled));
-    heroCtaBtn.addEventListener("mouseenter", () => setCtaHover(true));
-    heroCtaBtn.addEventListener("mouseleave", () => setCtaHover(false));
-    heroCtaBtn.addEventListener("focus", () => setCtaHover(true));
-    heroCtaBtn.addEventListener("blur", () => setCtaHover(false));
   }
 
   heroPrevBtn.addEventListener("click", () => { renderHero(heroIdx - 1, true); restartHeroAuto(); });

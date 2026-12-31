@@ -215,192 +215,148 @@ body.mode-mobile.hz-body .site-root {
   bottom: 12px;
 }
 
-/* ==================== Version C: Interactive Layered Parallax & CTA Response ==================== */
-.hz-hero {
-  --px: 0;
-  --py: 0;
-}
-
-/* Layer 1: Background waves shift gently without exposing side edges */
-.hz-hero .hero-waves {
-  transform: translate3d(calc(var(--px) * -8px), calc(var(--py) * -3px), 0) scale(1.04);
-  transform-origin: center bottom;
-  will-change: transform;
-}
-
-/* Layer 2: Sunlit floating dust motes / breeze particles */
-.hz-sun-motes {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.hz-sun-mote {
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 249, 214, 0.95) 0%, rgba(255, 218, 92, 0.48) 55%, rgba(255, 212, 71, 0) 100%);
-  animation: hzMoteDrift 11s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.hz-sun-mote.m1 { width: 14px; height: 14px; left: 22%; top: 24%; animation-delay: 0s; animation-duration: 12s; }
-.hz-sun-mote.m2 { width: 10px; height: 10px; left: 37%; top: 18%; animation-delay: 2.1s; animation-duration: 10s; }
-.hz-sun-mote.m3 { width: 16px; height: 16px; left: 61%; top: 22%; animation-delay: 4.3s; animation-duration: 13s; }
-.hz-sun-mote.m4 { width: 9px; height: 9px; left: 74%; top: 34%; animation-delay: 1.4s; animation-duration: 11s; }
-.hz-sun-mote.m5 { width: 12px; height: 12px; left: 48%; top: 14%; animation-delay: 3.2s; animation-duration: 14s; }
-
-@keyframes hzMoteDrift {
-  0%, 100% { transform: translate3d(0, 6px, 0) scale(0.85); opacity: 0.25; }
-  35% { transform: translate3d(14px, -10px, 0) scale(1.12); opacity: 0.78; }
-  70% { transform: translate3d(-8px, -18px, 0) scale(0.95); opacity: 0.45; }
-}
-
-/* Layer 3: Permanent crisp heart ribbons + parallax + CTA hover glow & inward pull */
-.hz-hero .hero-swirl-left,
-.hz-hero .hero-swirl-right {
-  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease;
-  will-change: transform;
-}
-
-.hz-hero .hero-swirl-left {
-  transform: translate3d(calc(var(--px) * 18px), calc(var(--py) * 8px), 0);
-}
-
-.hz-hero .hero-swirl-right {
-  transform: translate3d(calc(var(--px) * 18px), calc(var(--py) * 8px), 0);
-}
-
+/* ==================== Version B:《歡迎回家》One-Shot Entrance + Calm Resting State ==================== */
+/* Default resting state: crisp permanent hearts, grounded pets, quiet gentle paws */
 .hz-hero .hero-swirl-left path {
   stroke: #eb7a2d;
-  stroke-dasharray: none;
+  stroke-dasharray: 1 1.04;
   stroke-dashoffset: 0;
-  opacity: 0.94;
+  opacity: 0.96;
   filter: drop-shadow(0 1px 2px rgba(59, 30, 6, 0.18));
-  transition: stroke-width 280ms ease, filter 280ms ease;
 }
 
 .hz-hero .hero-swirl-right path {
   stroke: #ffd447;
-  stroke-dasharray: none;
+  stroke-dasharray: 1 1.04;
   stroke-dashoffset: 0;
   opacity: 0.96;
-  filter: drop-shadow(0 1px 3px rgba(27, 51, 9, 0.32));
-  transition: stroke-width 280ms ease, filter 280ms ease;
+  filter: drop-shadow(0 1px 3px rgba(27, 51, 9, 0.34));
 }
 
-.hz-hero.is-cta-hover .hero-swirl-left {
-  transform: translate3d(calc(var(--px) * 18px + 12px), calc(var(--py) * 8px - 4px), 0) scale(1.06);
+.hz-hero .hero-pet-dog img,
+.hz-hero .hero-pet-cat img {
+  transform-origin: center bottom;
 }
 
-.hz-hero.is-cta-hover .hero-swirl-right {
-  transform: translate3d(calc(var(--px) * 18px - 12px), calc(var(--py) * 8px - 4px), 0) scale(1.06);
-}
-
-.hz-hero.is-cta-hover .hero-swirl-left path {
-  stroke-width: 5.2;
-  filter: drop-shadow(0 0 6px rgba(235, 122, 45, 0.55));
-}
-
-.hz-hero.is-cta-hover .hero-swirl-right path {
-  stroke-width: 5.2;
-  filter: drop-shadow(0 0 7px rgba(255, 212, 71, 0.72));
-}
-
-/* Layer 4: Foreground dog & cat — horizontal parallax ONLY so paws stay razor-flush on bottom! */
-.hz-hero .hero-pet-dog {
-  transform: translate3d(calc(var(--px) * 20px), 0, 0);
-  will-change: transform;
-}
-
-.hz-hero .hero-pet-cat {
-  transform: translate3d(calc(var(--px) * 20px), 0, 0);
-  will-change: transform;
-}
-
-/* Layer 5: Center headline subtle counter-drift for paper-diorama depth */
-.hz-hero .hero-center {
-  transform: translate3d(calc(var(--px) * -6px), calc(var(--py) * -4px), 0);
-  will-change: transform;
-}
-
-/* Subtle glossy sheen across CTA on hover */
-.hz-hero .hero-cta {
-  position: relative;
-  overflow: hidden;
-}
-
-.hz-hero .hero-cta::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(110deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.42) 50%, rgba(255,255,255,0) 100%);
-  transform: skewX(-18deg);
-  pointer-events: none;
-  transition: left 520ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hz-hero .hero-cta:hover::after,
-.hz-hero .hero-cta:focus-visible::after {
-  left: 145%;
-}
-
-/* All 4 paws: clear of carousel arrows, subtle depth parallax + happy hop on CTA hover */
+/* All 4 paws: clear of carousel arrows, calm resting opacity */
 .hz-hero .hero-paw-1 { left: 9.2%; top: 62%; --paw-rot: -18deg; }
 .hz-hero .hero-paw-2 { left: 9.2%; top: 26%; --paw-rot: 12deg; }
 .hz-hero .hero-paw-3 { right: 8.6%; top: 24%; --paw-rot: 18deg; }
 .hz-hero .hero-paw-4 { right: 8.8%; top: 56%; --paw-rot: -14deg; }
 
 .hz-hero .deco-paw {
-  opacity: 0.88;
-  transform: translate3d(calc(var(--px) * 14px), calc(var(--py) * 9px), 0) rotate(var(--paw-rot, 0deg));
-  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 260ms ease;
-  will-change: transform;
+  opacity: 0.84;
+  transform: rotate(var(--paw-rot, 0deg)) scale(1);
 }
 
-.hz-hero.is-cta-hover .deco-paw {
-  opacity: 1;
-  transform: translate3d(calc(var(--px) * 14px), calc(var(--py) * 9px - 7px), 0) scale(1.16) rotate(var(--paw-rot, 0deg));
+/* Cohesive ~1.4s entrance choreography on load & slide switch */
+.hz-hero.is-entering:not(.is-anim-paused) .hero-pet-dog img {
+  animation: hzPetPeekUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
-.hz-hero.is-anim-paused .hz-sun-mote {
-  animation-play-state: paused;
+.hz-hero.is-entering:not(.is-anim-paused) .hero-pet-cat img {
+  animation: hzPetPeekUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
-/* Gentle breathing fallback on touch/mobile screens (no mouse cursor) */
-@media (hover: none), (max-width: 767px) {
-  .hz-hero .deco-paw {
-    animation: hzPawMobileBreathe 4.8s ease-in-out infinite;
+.hz-hero.is-entering:not(.is-anim-paused) .hero-swirl-left path,
+.hz-hero.is-entering:not(.is-anim-paused) .hero-swirl-right path {
+  animation: hzHeartRibbonDraw 0.82s cubic-bezier(0.32, 0.04, 0.24, 1) 0.26s both;
+}
+
+.hz-hero.is-entering:not(.is-anim-paused) .hero-slide-title {
+  animation: hzHeroCopyRise 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+.hz-hero.is-entering:not(.is-anim-paused) .hero-cta {
+  animation: hzHeroCopyRise 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+}
+
+.hz-hero.is-entering:not(.is-anim-paused) .deco-paw {
+  animation: hzPawStampIn 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-1 { animation-delay: 0.62s; }
+.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-2 { animation-delay: 0.72s; }
+.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-3 { animation-delay: 0.82s; }
+.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-4 { animation-delay: 0.92s; }
+
+/* Dog & cat peek up from strictly below green edge; squash-stretch keeps bottom razor-flush */
+@keyframes hzPetPeekUp {
+  0% {
+    transform: translate3d(0, 56px, 0) scale(0.96, 0.94);
+    opacity: 0;
   }
-  .hz-hero .hero-paw-2 { animation-delay: 0.9s; }
-  .hz-hero .hero-paw-3 { animation-delay: 1.8s; }
-  .hz-hero .hero-paw-4 { animation-delay: 2.7s; }
+  20% {
+    opacity: 1;
+  }
+  72% {
+    transform: translate3d(0, 0, 0) scale(0.985, 1.035);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+    opacity: 1;
+  }
 }
 
-@keyframes hzPawMobileBreathe {
-  0%, 100% { opacity: 0.6; transform: translateY(0) scale(0.95) rotate(var(--paw-rot, 0deg)); }
-  50% { opacity: 0.98; transform: translateY(-4px) scale(1.06) rotate(var(--paw-rot, 0deg)); }
+@keyframes hzHeartRibbonDraw {
+  0% {
+    stroke-dasharray: 0 1.04;
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.96;
+  }
+  100% {
+    stroke-dasharray: 1 1.04;
+    stroke-dashoffset: 0;
+    opacity: 0.96;
+  }
+}
+
+@keyframes hzHeroCopyRise {
+  0% {
+    transform: translate3d(0, 14px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes hzPawStampIn {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--paw-rot, 0deg)) scale(0.72);
+  }
+  65% {
+    opacity: 0.92;
+    transform: rotate(var(--paw-rot, 0deg)) scale(1.08);
+  }
+  100% {
+    opacity: 0.84;
+    transform: rotate(var(--paw-rot, 0deg)) scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hz-hero .hero-waves,
-  .hz-hero .hero-swirl-left,
-  .hz-hero .hero-swirl-right,
-  .hz-hero .hero-pet-dog,
-  .hz-hero .hero-pet-cat,
-  .hz-hero .hero-center,
+  .hz-hero .hero-pet-dog img,
+  .hz-hero .hero-pet-cat img,
+  .hz-hero .hero-swirl-left path,
+  .hz-hero .hero-swirl-right path,
+  .hz-hero .hero-slide-title,
+  .hz-hero .hero-cta,
   .hz-hero .deco-paw {
-    transform: none !important;
+    animation: none !important;
     transition: none !important;
-    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
-  .hz-sun-mote {
-    animation: none !important;
-    opacity: 0.35 !important;
+  .hz-hero .deco-paw {
+    transform: rotate(var(--paw-rot, 0deg)) scale(1) !important;
+    opacity: 0.84 !important;
   }
 }
 
