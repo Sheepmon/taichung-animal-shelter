@@ -693,15 +693,12 @@
 
       if (!hasChildren) {
         btn.addEventListener("click", () => runAction(item.action, item.target || item.key));
-      } else if (item.id === "adoption") {
+      } else {
+        const firstChild = item.children[0];
         btn.addEventListener("click", () => {
           wrap.classList.add("is-dismissed");
-          goToPanel(2, { mode: "adopt" });
-        });
-      } else if (item.id === "lost-found") {
-        btn.addEventListener("click", () => {
-          wrap.classList.add("is-dismissed");
-          goToPanel(2, { mode: "lost", subtab: "list" });
+          btn.blur();
+          runAction(firstChild.action, firstChild.target || firstChild.key);
         });
       }
       wrap.addEventListener("mouseleave", () => wrap.classList.remove("is-dismissed"));

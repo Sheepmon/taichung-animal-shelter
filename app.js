@@ -160,13 +160,10 @@
         btn.setAttribute("aria-haspopup", "menu");
         btn.setAttribute("aria-expanded", "false");
         btn.addEventListener("click", () => {
-          const willOpen = !wrap.classList.contains("is-open");
+          const firstChild = item.children[0];
           closeAllDesktopDropdowns();
-          wrap.classList.remove("is-dismissed");
-          if (willOpen) {
-            wrap.classList.add("is-open");
-            btn.setAttribute("aria-expanded", "true");
-          }
+          btn.blur();
+          runAction(firstChild.action, firstChild.target || firstChild.key);
         });
         wrap.addEventListener("mouseenter", () => {
           wrap.classList.remove("is-dismissed");
