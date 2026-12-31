@@ -475,10 +475,25 @@
     if (e.key === "ArrowLeft") goToPanel(1);
   });
 
+  function syncEmergencyDockActive(activeType) {
+    document.querySelectorAll("#hzEmergencyFloatDock [data-hz-overlay]").forEach((btn) => {
+      const act = Boolean(activeType && btn.dataset.hzOverlay === activeType);
+      btn.classList.toggle("is-active", act);
+      btn.setAttribute("aria-pressed", String(act));
+    });
+  }
+
   function openGovOverlay(type) {
     lastFocusedEl = document.activeElement;
     closeModal();
     closeMobileMenu();
+    [sitemapPageOverlay, sitesOverlay, lostFormOverlay, foundOverlay].forEach((ov) => {
+      if (ov) {
+        ov.classList.remove("is-open");
+        ov.setAttribute("aria-hidden", "true");
+      }
+    });
+    syncEmergencyDockActive(type === "emergency" || type === "dog-report" ? type : "");
     const fileLinks = (files) =>
       `<div class="hz-gov-files">${(files || [])
         .map((f) => `<a class="hz-file-link" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(f.label)}</span><span aria-hidden="true">↗</span></a>`)
@@ -633,6 +648,7 @@
   function closeGovOverlay() {
     govOverlay.classList.remove("is-open");
     govOverlay.setAttribute("aria-hidden", "true");
+    syncEmergencyDockActive("");
     if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
   }
 

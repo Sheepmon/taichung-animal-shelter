@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css?v=20261228-7" />
-  <link rel="stylesheet" href="./preview-horizontal.css?v=20261231-7" />
+  <link rel="stylesheet" href="./preview-horizontal.css?v=20261231-8" />
 </head>
 <body class="mode-desktop hz-body">
   <!-- Studio Preview Bar -->
@@ -88,21 +88,6 @@
           <main class="hz-track" id="hzTrack" tabindex="-1" aria-label="橫向雙頁內容區">
             <!-- ==================== PANEL 1: 公告與最新消息（不可直向滾動） ==================== -->
             <section class="hz-panel hz-panel-1" id="hzPanel1" aria-label="第 1 頁：公告與最新消息">
-              <!-- Quick Emergency / Report Pills -->
-              <section class="emergency-bar hz-emergency-bar" aria-label="快捷通報專線">
-                <div class="container emergency-inner">
-                  <button type="button" class="emergency-pill is-orange" data-hz-overlay="emergency">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3M4.9 4.9l2.1 2.1M19.1 4.9 17 7M2 15h3M19 15h3"/><path d="M6 19v-4a6 6 0 1 1 12 0v4"/><path d="M4 19h16"/></svg>
-                    <span>動物急難救助</span>
-                  </button>
-                  <span class="emergency-divider" aria-hidden="true"></span>
-                  <button type="button" class="emergency-pill is-green" data-hz-overlay="dog-report">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4v-14l-5 4H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5.5a9 9 0 0 1 0 13"/></svg>
-                    <span>遊蕩犬通報</span>
-                  </button>
-                </div>
-              </section>
-
               <!-- Compact Hero Announcement Banner -->
               <section class="hero-section hz-hero" id="heroSection" aria-label="重點公告橫幅">
                 <div class="hero-wave-band" aria-hidden="true">
@@ -617,6 +602,23 @@
         </div>
       </div>
 
+      <!-- Always-Pinned Topmost Right Floating Dock (動物急難救助 / 遊蕩犬通報 — 跨頁面與彈窗皆維持最上層) -->
+      <aside class="hz-emergency-float-dock" id="hzEmergencyFloatDock" aria-label="快捷通報專線">
+        <button type="button" class="hz-float-btn is-emergency" data-hz-overlay="emergency" aria-label="動物急難救助" title="動物急難救助">
+          <span class="hz-float-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M4.9 4.9l2.1 2.1M19.1 4.9 17 7M2 15h3M19 15h3"/><path d="M6 19v-4a6 6 0 1 1 12 0v4"/><path d="M4 19h16"/></svg>
+          </span>
+          <span class="hz-float-label">急難救助</span>
+        </button>
+        <span class="hz-float-divider" aria-hidden="true"></span>
+        <button type="button" class="hz-float-btn is-dog-report" data-hz-overlay="dog-report" aria-label="遊蕩犬通報" title="遊蕩犬通報">
+          <span class="hz-float-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4v-14l-5 4H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5.5a9 9 0 0 1 0 13"/></svg>
+          </span>
+          <span class="hz-float-label">遊蕩犬通報</span>
+        </button>
+      </aside>
+
       <!-- Unified Modal -->
       <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
         <div class="modal-card hz-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -630,6 +632,6 @@
   <script src="./data.js?v=20261230-2"></script>
   <script src="./preview-horizontal-data.js?v=20261230-2"></script>
   <script src="./preview-horizontal-gov.js?v=20261230-2"></script>
-  <script src="./preview-horizontal.js?v=20261231-7"></script>
+  <script src="./preview-horizontal.js?v=20261231-8"></script>
 </body>
 </html>
