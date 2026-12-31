@@ -215,6 +215,123 @@ body.mode-mobile.hz-body .site-root {
   bottom: 12px;
 }
 
+/* ==================== Hero Heart Ribbon & Walking Paw Animations ==================== */
+.hz-hero .hero-swirl-left path {
+  stroke: #eb7a2d;
+  filter: drop-shadow(0 1px 2px rgba(59, 30, 6, 0.22));
+  stroke-dasharray: 1 1.04;
+  stroke-dashoffset: 0;
+  animation: hzHeartRibbon 5.8s ease-in-out infinite;
+}
+
+.hz-hero .hero-swirl-right path {
+  stroke: #ffd447;
+  filter: drop-shadow(0 1px 2px rgba(27, 51, 9, 0.36));
+  stroke-dasharray: 1 1.04;
+  stroke-dashoffset: 0;
+  animation: hzHeartRibbon 5.8s ease-in-out 2.3s infinite;
+}
+
+@keyframes hzHeartRibbon {
+  0% {
+    stroke-dasharray: 0 1.04;
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  42% {
+    stroke-dasharray: 1 1.04;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  62% {
+    stroke-dasharray: 1 1.04;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  92% {
+    stroke-dasharray: 0 1.04;
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+  100% {
+    stroke-dasharray: 0 1.04;
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+/* Keep all 4 paws clear of carousel arrows & animate walking closer/away depth */
+.hz-hero .hero-paw-1 {
+  left: 9.2%;
+  top: 62%;
+  --paw-rot: -18deg;
+  animation: hzPawWalk 4.6s ease-in-out 0s infinite;
+}
+
+.hz-hero .hero-paw-2 {
+  left: 9.2%;
+  top: 26%;
+  --paw-rot: 12deg;
+  animation: hzPawWalk 4.6s ease-in-out 1.15s infinite;
+}
+
+.hz-hero .hero-paw-3 {
+  right: 8.6%;
+  top: 24%;
+  --paw-rot: 18deg;
+  animation: hzPawWalk 4.6s ease-in-out 2.3s infinite;
+}
+
+.hz-hero .hero-paw-4 {
+  right: 8.8%;
+  top: 56%;
+  --paw-rot: -14deg;
+  animation: hzPawWalk 4.6s ease-in-out 3.45s infinite;
+}
+
+@keyframes hzPawWalk {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.56) rotate(var(--paw-rot, 0deg));
+  }
+  26% {
+    opacity: 0.96;
+    transform: translateY(-2px) scale(1.18) rotate(var(--paw-rot, 0deg));
+  }
+  52% {
+    opacity: 0.84;
+    transform: translateY(-4px) scale(1.0) rotate(var(--paw-rot, 0deg));
+  }
+  82% {
+    opacity: 0.16;
+    transform: translateY(-10px) scale(0.68) rotate(var(--paw-rot, 0deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.52) rotate(var(--paw-rot, 0deg));
+  }
+}
+
+.hz-hero.is-anim-paused .hero-swirl-left path,
+.hz-hero.is-anim-paused .hero-swirl-right path,
+.hz-hero.is-anim-paused .deco-paw {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hz-hero .hero-swirl-left path,
+  .hz-hero .hero-swirl-right path,
+  .hz-hero .deco-paw {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+}
+
 .hz-hero .carousel-nav-btn.is-hero {
   width: 46px;
   height: 46px;

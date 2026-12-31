@@ -827,6 +827,7 @@
     if (!autoPlayToggleBtn) return;
     autoPlayToggleBtn.setAttribute("aria-pressed", String(!autoPlayEnabled));
     autoPlayToggleBtn.textContent = autoPlayEnabled ? "⏸ 輪播" : "▶ 輪播";
+    if (heroSection) heroSection.classList.toggle("is-anim-paused", !autoPlayEnabled);
   }
 
   if (autoPlayToggleBtn) {
