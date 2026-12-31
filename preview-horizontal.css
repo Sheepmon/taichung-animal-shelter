@@ -77,20 +77,22 @@ body.mode-mobile.hz-body .site-root {
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   background: var(--cream-100);
-  scrollbar-width: thin;
-  scrollbar-color: #c2b08d transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-.hz-track::-webkit-scrollbar {
-  height: 7px;
-}
-
-.hz-track::-webkit-scrollbar-thumb {
-  background: #c2b08d;
-  border-radius: 99px;
+.hz-track::-webkit-scrollbar,
+.hz-panel::-webkit-scrollbar,
+.hz-body .sitemap-page-overlay::-webkit-scrollbar,
+.hz-body .modal-card::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .hz-panel {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   flex: 0 0 100%;
   width: 100%;
   height: 100%;
@@ -1472,12 +1474,19 @@ body.mode-mobile.hz-body .site-root {
   text-underline-offset: 2px;
 }
 
-/* Always-Pinned Topmost Right Floating Dock (動物急難救助 / 遊蕩犬通報 — 跨所有畫面皆置頂) */
+.hz-body .sitemap-page-overlay,
+.hz-body .modal-card {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Always-Pinned Topmost Right Floating Dock (動物急難救助 / 遊蕩犬通報 — 跨所有畫面固定右下角) */
 .hz-emergency-float-dock {
   position: fixed;
-  right: 16px;
-  top: 58%;
-  transform: translateY(-50%);
+  right: 18px;
+  bottom: 18px;
+  top: auto;
+  transform: none;
   z-index: 260;
   display: flex;
   flex-direction: column;
@@ -1518,12 +1527,13 @@ body.mode-mobile.hz-body .site-root {
   color: #1b3309;
 }
 
-/* Floating Right White Capsule (圖二風格：僅於「走失與拾獲」顯示) */
+/* Floating Right White Capsule (圖二風格：僅於「走失與拾獲」顯示，置於急難救助上方) */
 .hz-lost-float-dock {
   position: fixed;
-  right: 16px;
-  top: 80%;
-  transform: translateY(-50%);
+  right: 18px;
+  bottom: 190px;
+  top: auto;
+  transform: none;
   z-index: 125;
   display: flex;
   flex-direction: column;
@@ -1659,9 +1669,10 @@ body.mode-mobile .hz-sites-grid { grid-template-columns: 1fr; }
 body.mode-mobile .hz-sites-filter-grid { grid-template-columns: 1fr; }
 body.mode-mobile .hz-emergency-float-dock {
   position: absolute;
-  right: 6px;
-  top: 54%;
-  transform: translateY(-50%);
+  right: 8px;
+  bottom: 14px;
+  top: auto;
+  transform: none;
   width: 60px;
   padding: 8px 3px;
 }
@@ -1686,7 +1697,7 @@ body.mode-mobile .hz-lost-float-dock {
   position: absolute;
   right: 8px;
   top: auto;
-  bottom: 18px;
+  bottom: 152px;
   transform: none;
   width: 64px;
   padding: 10px 4px;
@@ -1696,6 +1707,16 @@ body.mode-mobile .hz-float-btn { padding: 6px 2px; font-size: 10.5px; gap: 3px; 
 body.mode-mobile .hz-float-icon svg { width: 20px; height: 20px; }
 body.mode-mobile .hz-float-divider { margin: 4px 0; }
 body.mode-mobile .hz-modal-photo { width: 100%; height: 190px; }
+
+@media (min-width: 961px) and (max-width: 1560px) {
+  .hz-news-container { padding-left: 112px; padding-right: 112px; }
+  .hz-news-grid { gap: 12px; }
+  .hz-news-grid > .news-card { padding: 12px; gap: 10px; }
+  .hz-news-grid .news-thumb { width: 78px; height: 68px; }
+  .hz-news-grid .news-meta { gap: 6px; flex-wrap: nowrap; }
+  .hz-news-grid .news-tag,
+  .hz-news-grid .news-date { white-space: nowrap; flex-shrink: 0; font-size: 11px; }
+}
 
 @media (max-width: 1320px) {
   .hz-catalog-container.has-float-dock { padding-right: 112px; }
@@ -1766,11 +1787,11 @@ body.mode-mobile .hz-modal-photo { width: 100%; height: 190px; }
   .hz-gov-files,
   .hz-park-grid,
   .hz-full-footer-grid { grid-template-columns: 1fr; }
-  .hz-emergency-float-dock { right: 6px; top: 54%; transform: translateY(-50%); width: 60px; padding: 8px 3px; }
+  .hz-emergency-float-dock { right: 8px; bottom: 14px; top: auto; transform: none; width: 60px; padding: 8px 3px; }
   .hz-emergency-float-dock .hz-float-btn { padding: 6px 2px; font-size: 9.5px; gap: 2px; }
   .hz-emergency-float-dock .hz-float-icon { width: 20px; height: 20px; }
   .hz-emergency-float-dock .hz-float-icon svg { width: 18px; height: 18px; }
-  .hz-lost-float-dock { right: 8px; top: auto; bottom: 18px; transform: none; width: 64px; padding: 10px 4px; }
+  .hz-lost-float-dock { right: 8px; top: auto; bottom: 152px; transform: none; width: 64px; padding: 10px 4px; }
   .hz-float-btn { padding: 6px 2px; font-size: 10.5px; gap: 3px; }
   .hz-float-icon svg { width: 20px; height: 20px; }
   .hz-float-divider { margin: 4px 0; }
