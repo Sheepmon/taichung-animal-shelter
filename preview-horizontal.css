@@ -215,83 +215,75 @@ body.mode-mobile.hz-body .site-root {
   bottom: 12px;
 }
 
-/* ==================== Version B:《歡迎回家》One-Shot Entrance + Calm Resting State ==================== */
-/* Default resting state: crisp permanent hearts, grounded pets, quiet gentle paws */
-.hz-hero .hero-swirl-left path {
-  stroke: #eb7a2d;
-  stroke-dasharray: 1 1.04;
-  stroke-dashoffset: 0;
-  opacity: 0.96;
-  filter: drop-shadow(0 1px 2px rgba(59, 30, 6, 0.18));
-}
-
-.hz-hero .hero-swirl-right path {
-  stroke: #ffd447;
-  stroke-dasharray: 1 1.04;
-  stroke-dashoffset: 0;
-  opacity: 0.96;
-  filter: drop-shadow(0 1px 3px rgba(27, 51, 9, 0.34));
-}
-
+/* ==================== Hero Animation: One-Time Pet Rise + Cohesive Looping Hearts & Paws ==================== */
 .hz-hero .hero-pet-dog img,
 .hz-hero .hero-pet-cat img {
   transform-origin: center bottom;
 }
 
-/* All 4 paws: clear of carousel arrows, calm resting opacity */
-.hz-hero .hero-paw-1 { left: 9.2%; top: 62%; --paw-rot: -18deg; }
-.hz-hero .hero-paw-2 { left: 9.2%; top: 26%; --paw-rot: 12deg; }
-.hz-hero .hero-paw-3 { right: 8.6%; top: 24%; --paw-rot: 18deg; }
-.hz-hero .hero-paw-4 { right: 8.8%; top: 56%; --paw-rot: -14deg; }
+/* Dog & cat rise smoothly ONCE on first load, then stay completely still forever */
+.hz-hero .hero-pet-dog img {
+  animation: hzPetFirstRise 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 both;
+}
 
+.hz-hero .hero-pet-cat img {
+  animation: hzPetFirstRise 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.1s 1 both;
+}
+
+.hz-hero .hero-center {
+  animation: hzHeroCopyRise 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.34s 1 both;
+}
+
+/* Heart ribbons: mirrored cohesive 7.2s cycle (draw in → warm calm rest → glide out) */
+.hz-hero .hero-swirl-left path {
+  stroke: #eb7a2d;
+  stroke-dasharray: 0 1.04;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  filter: drop-shadow(0 1px 2px rgba(59, 30, 6, 0.18));
+  animation: hzHeartRibbonLoop 7.2s cubic-bezier(0.37, 0, 0.63, 1) 0.32s infinite;
+}
+
+.hz-hero .hero-swirl-right path {
+  stroke: #ffd447;
+  stroke-dasharray: 0 1.04;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  filter: drop-shadow(0 1px 3px rgba(27, 51, 9, 0.34));
+  animation: hzHeartRibbonLoop 7.2s cubic-bezier(0.37, 0, 0.63, 1) 0.32s infinite;
+}
+
+/* All 4 paws: clear of carousel arrows, unified 7.2s gentle near/far fade rhythm synced with hearts */
 .hz-hero .deco-paw {
-  opacity: 0.84;
-  transform: rotate(var(--paw-rot, 0deg)) scale(1);
+  opacity: 0;
+  transform: rotate(var(--paw-rot, 0deg)) scale(0.84);
+  animation: hzPawTrailLoop 7.2s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
-/* Cohesive ~1.35s transition ONLY when switching slides or returning to Page 1 */
-.hz-hero.is-entering:not(.is-anim-paused) .hero-pet-dog img {
-  animation: hzPetSlideRise 0.86s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+.hz-hero .hero-paw-1 { left: 9.2%; top: 62%; --paw-rot: -18deg; animation-delay: 0.72s; }
+.hz-hero .hero-paw-2 { left: 9.2%; top: 26%; --paw-rot: 12deg; animation-delay: 1.02s; }
+.hz-hero .hero-paw-3 { right: 8.6%; top: 24%; --paw-rot: 18deg; animation-delay: 1.32s; }
+.hz-hero .hero-paw-4 { right: 8.8%; top: 56%; --paw-rot: -14deg; animation-delay: 1.62s; }
+
+/* Pause toggle pauses only the looping hearts & paws (pets remain grounded!) */
+.hz-hero.is-anim-paused .hero-swirl-left path,
+.hz-hero.is-anim-paused .hero-swirl-right path,
+.hz-hero.is-anim-paused .deco-paw {
+  animation-play-state: paused;
 }
 
-.hz-hero.is-entering:not(.is-anim-paused) .hero-pet-cat img {
-  animation: hzPetSlideRise 0.86s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-}
-
-.hz-hero.is-entering:not(.is-anim-paused) .hero-swirl-left path,
-.hz-hero.is-entering:not(.is-anim-paused) .hero-swirl-right path {
-  animation: hzHeartRibbonDraw 0.78s cubic-bezier(0.32, 0.04, 0.24, 1) 0.22s both;
-}
-
-.hz-hero.is-entering:not(.is-anim-paused) .hero-slide-title {
-  animation: hzHeroCopyRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
-}
-
-.hz-hero.is-entering:not(.is-anim-paused) .hero-cta {
-  animation: hzHeroCopyRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
-}
-
-.hz-hero.is-entering:not(.is-anim-paused) .deco-paw {
-  animation: hzPawStampIn 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-1 { animation-delay: 0.56s; }
-.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-2 { animation-delay: 0.66s; }
-.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-3 { animation-delay: 0.76s; }
-.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-4 { animation-delay: 0.86s; }
-
-/* Dog & cat stay in place with no blink: duck gently behind grass line then rise right back up */
-@keyframes hzPetSlideRise {
+/* First-load rise only: clipped cleanly to green wave edge, zero gap below paws */
+@keyframes hzPetFirstRise {
   0% {
-    transform: translate3d(0, 0, 0) scale(1, 1);
-    opacity: 1;
+    transform: translate3d(0, 56px, 0) scale(0.96, 0.94);
+    opacity: 0;
   }
-  24% {
-    transform: translate3d(0, 42px, 0) scale(0.97, 0.94);
+  20% {
     opacity: 1;
   }
   74% {
-    transform: translate3d(0, 0, 0) scale(0.988, 1.032);
+    transform: translate3d(0, 0, 0) scale(0.986, 1.034);
     opacity: 1;
   }
   100% {
@@ -300,19 +292,35 @@ body.mode-mobile.hz-body .site-root {
   }
 }
 
-@keyframes hzHeartRibbonDraw {
+/* Unified 7.2s heart loop: slide in from pet → curl into heart → rest calmly → glide out toward center */
+@keyframes hzHeartRibbonLoop {
   0% {
     stroke-dasharray: 0 1.04;
     stroke-dashoffset: 0;
     opacity: 0;
   }
-  16% {
+  4% {
     opacity: 0.96;
   }
-  100% {
+  18% {
     stroke-dasharray: 1 1.04;
     stroke-dashoffset: 0;
     opacity: 0.96;
+  }
+  64% {
+    stroke-dasharray: 1 1.04;
+    stroke-dashoffset: 0;
+    opacity: 0.96;
+  }
+  82% {
+    stroke-dasharray: 1 1.04;
+    stroke-dashoffset: -1.04;
+    opacity: 0;
+  }
+  83%, 100% {
+    stroke-dasharray: 0 1.04;
+    stroke-dashoffset: 0;
+    opacity: 0;
   }
 }
 
@@ -327,18 +335,23 @@ body.mode-mobile.hz-body .site-root {
   }
 }
 
-@keyframes hzPawStampIn {
-  0% {
+/* Unified 7.2s paw trail: soft approach (fade in + grow) → calm pause → soft retreat (fade out + shrink) */
+@keyframes hzPawTrailLoop {
+  0%, 4% {
     opacity: 0;
-    transform: rotate(var(--paw-rot, 0deg)) scale(0.72);
+    transform: rotate(var(--paw-rot, 0deg)) scale(0.76);
   }
-  65% {
-    opacity: 0.92;
+  18% {
+    opacity: 0.9;
     transform: rotate(var(--paw-rot, 0deg)) scale(1.08);
   }
-  100% {
+  26%, 60% {
     opacity: 0.84;
     transform: rotate(var(--paw-rot, 0deg)) scale(1);
+  }
+  76%, 100% {
+    opacity: 0;
+    transform: rotate(var(--paw-rot, 0deg)) scale(0.78);
   }
 }
 
@@ -347,17 +360,22 @@ body.mode-mobile.hz-body .site-root {
   .hz-hero .hero-pet-cat img,
   .hz-hero .hero-swirl-left path,
   .hz-hero .hero-swirl-right path,
-  .hz-hero .hero-slide-title,
-  .hz-hero .hero-cta,
+  .hz-hero .hero-center,
   .hz-hero .deco-paw {
     animation: none !important;
     transition: none !important;
     transform: none !important;
     opacity: 1 !important;
   }
+  .hz-hero .hero-swirl-left path,
+  .hz-hero .hero-swirl-right path {
+    stroke-dasharray: 1 1.04 !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 0.96 !important;
+  }
   .hz-hero .deco-paw {
     transform: rotate(var(--paw-rot, 0deg)) scale(1) !important;
-    opacity: 0.84 !important;
+    opacity: 0.82 !important;
   }
 }
 

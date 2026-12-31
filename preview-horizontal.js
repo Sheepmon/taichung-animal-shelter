@@ -210,7 +210,6 @@
   }
 
   function goToPanel(num, opts = {}) {
-    const prevPanel = currentPanel;
     if (opts.mode) {
       setCatalogMode(opts.mode, { resetPage: Boolean(opts.resetPage), scrollTop: true, skipHash: true, subtab: opts.subtab });
     }
@@ -224,9 +223,6 @@
       hzTrack.style.scrollBehavior = prev;
     } else {
       hzTrack.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
-    }
-    if (currentPanel === 1 && prevPanel === 2 && !opts.instant) {
-      replayHeroEntrance();
     }
     updateNavHighlight();
     if (!opts.skipHash) syncUrlHash();
@@ -772,18 +768,8 @@
     mobileAccordion.setAttribute("aria-hidden", String(!isOpen));
   });
 
-  const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  // Version B: Replay cohesive ~1.4s one-shot entrance cleanly on slide change
-  function replayHeroEntrance() {
-    if (!heroSection) return;
-    heroSection.classList.remove("is-entering");
-    if (!autoPlayEnabled || reduceMotionQuery.matches) return;
-    void heroSection.offsetWidth;
-    heroSection.classList.add("is-entering");
-  }
-
   // Hero carousel (fixed height + auto-advance every 5s + pause on hover/focus/toggle)
+  // Dog & cat rise once on initial load via CSS; slide changes crossfade headline/CTA only.
   function renderHero(idx, animate = false) {
     const slides = D.heroSlides || [];
     if (!slides.length) return;
@@ -800,7 +786,6 @@
     if (animate && changed) {
       heroTitle.classList.add("is-switching");
       heroCtaBtn.classList.add("is-switching");
-      replayHeroEntrance();
       setTimeout(apply, 160);
     } else {
       apply();
