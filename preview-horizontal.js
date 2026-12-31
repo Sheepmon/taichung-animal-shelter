@@ -210,6 +210,7 @@
   }
 
   function goToPanel(num, opts = {}) {
+    const prevPanel = currentPanel;
     if (opts.mode) {
       setCatalogMode(opts.mode, { resetPage: Boolean(opts.resetPage), scrollTop: true, skipHash: true, subtab: opts.subtab });
     }
@@ -223,6 +224,9 @@
       hzTrack.style.scrollBehavior = prev;
     } else {
       hzTrack.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+    }
+    if (currentPanel === 1 && prevPanel === 2 && !opts.instant) {
+      replayHeroEntrance();
     }
     updateNavHighlight();
     if (!opts.skipHash) syncUrlHash();
@@ -783,18 +787,20 @@
   function renderHero(idx, animate = false) {
     const slides = D.heroSlides || [];
     if (!slides.length) return;
-    heroIdx = (idx + slides.length) % slides.length;
+    const nextIdx = (idx + slides.length) % slides.length;
+    const changed = nextIdx !== heroIdx;
+    heroIdx = nextIdx;
     const s = slides[heroIdx];
     const apply = () => {
       heroTitle.textContent = s.title;
       heroCtaBtn.textContent = heroIdx === 0 ? "查看待領養犬貓 →" : s.ctaDesktop;
       heroTitle.classList.remove("is-switching");
       heroCtaBtn.classList.remove("is-switching");
-      if (animate) replayHeroEntrance();
     };
-    if (animate) {
+    if (animate && changed) {
       heroTitle.classList.add("is-switching");
       heroCtaBtn.classList.add("is-switching");
+      replayHeroEntrance();
       setTimeout(apply, 160);
     } else {
       apply();

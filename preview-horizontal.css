@@ -249,48 +249,49 @@ body.mode-mobile.hz-body .site-root {
   transform: rotate(var(--paw-rot, 0deg)) scale(1);
 }
 
-/* Cohesive ~1.4s entrance choreography on load & slide switch */
+/* Cohesive ~1.35s transition ONLY when switching slides or returning to Page 1 */
 .hz-hero.is-entering:not(.is-anim-paused) .hero-pet-dog img {
-  animation: hzPetPeekUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  animation: hzPetSlideRise 0.86s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .hz-hero.is-entering:not(.is-anim-paused) .hero-pet-cat img {
-  animation: hzPetPeekUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: hzPetSlideRise 0.86s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .hz-hero.is-entering:not(.is-anim-paused) .hero-swirl-left path,
 .hz-hero.is-entering:not(.is-anim-paused) .hero-swirl-right path {
-  animation: hzHeartRibbonDraw 0.82s cubic-bezier(0.32, 0.04, 0.24, 1) 0.26s both;
+  animation: hzHeartRibbonDraw 0.78s cubic-bezier(0.32, 0.04, 0.24, 1) 0.22s both;
 }
 
 .hz-hero.is-entering:not(.is-anim-paused) .hero-slide-title {
-  animation: hzHeroCopyRise 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+  animation: hzHeroCopyRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
 }
 
 .hz-hero.is-entering:not(.is-anim-paused) .hero-cta {
-  animation: hzHeroCopyRise 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+  animation: hzHeroCopyRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
 }
 
 .hz-hero.is-entering:not(.is-anim-paused) .deco-paw {
-  animation: hzPawStampIn 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: hzPawStampIn 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-1 { animation-delay: 0.62s; }
-.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-2 { animation-delay: 0.72s; }
-.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-3 { animation-delay: 0.82s; }
-.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-4 { animation-delay: 0.92s; }
+.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-1 { animation-delay: 0.56s; }
+.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-2 { animation-delay: 0.66s; }
+.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-3 { animation-delay: 0.76s; }
+.hz-hero.is-entering:not(.is-anim-paused) .hero-paw-4 { animation-delay: 0.86s; }
 
-/* Dog & cat peek up from strictly below green edge; squash-stretch keeps bottom razor-flush */
-@keyframes hzPetPeekUp {
+/* Dog & cat stay in place with no blink: duck gently behind grass line then rise right back up */
+@keyframes hzPetSlideRise {
   0% {
-    transform: translate3d(0, 56px, 0) scale(0.96, 0.94);
-    opacity: 0;
-  }
-  20% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
     opacity: 1;
   }
-  72% {
-    transform: translate3d(0, 0, 0) scale(0.985, 1.035);
+  24% {
+    transform: translate3d(0, 42px, 0) scale(0.97, 0.94);
+    opacity: 1;
+  }
+  74% {
+    transform: translate3d(0, 0, 0) scale(0.988, 1.032);
     opacity: 1;
   }
   100% {
