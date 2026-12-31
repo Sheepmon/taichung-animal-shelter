@@ -1476,7 +1476,8 @@ body.mode-mobile.hz-body .site-root {
 .hz-emergency-float-dock {
   position: fixed;
   right: 16px;
-  top: 158px;
+  top: 58%;
+  transform: translateY(-50%);
   z-index: 260;
   display: flex;
   flex-direction: column;
@@ -1521,7 +1522,7 @@ body.mode-mobile.hz-body .site-root {
 .hz-lost-float-dock {
   position: fixed;
   right: 16px;
-  top: 62%;
+  top: 80%;
   transform: translateY(-50%);
   z-index: 125;
   display: flex;
@@ -1659,7 +1660,8 @@ body.mode-mobile .hz-sites-filter-grid { grid-template-columns: 1fr; }
 body.mode-mobile .hz-emergency-float-dock {
   position: absolute;
   right: 6px;
-  top: 108px;
+  top: 54%;
+  transform: translateY(-50%);
   width: 60px;
   padding: 8px 3px;
 }
@@ -1764,7 +1766,7 @@ body.mode-mobile .hz-modal-photo { width: 100%; height: 190px; }
   .hz-gov-files,
   .hz-park-grid,
   .hz-full-footer-grid { grid-template-columns: 1fr; }
-  .hz-emergency-float-dock { right: 6px; top: 108px; width: 60px; padding: 8px 3px; }
+  .hz-emergency-float-dock { right: 6px; top: 54%; transform: translateY(-50%); width: 60px; padding: 8px 3px; }
   .hz-emergency-float-dock .hz-float-btn { padding: 6px 2px; font-size: 9.5px; gap: 2px; }
   .hz-emergency-float-dock .hz-float-icon { width: 20px; height: 20px; }
   .hz-emergency-float-dock .hz-float-icon svg { width: 18px; height: 18px; }
