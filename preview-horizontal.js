@@ -213,15 +213,29 @@
     return document.body.classList.contains("mode-mobile") || window.innerWidth <= 767;
   }
 
+  function syncPanelActiveView(panelNum) {
+    if (isMobileLayout()) {
+      panel1.classList.add("is-view-active");
+      panel2.classList.add("is-view-active");
+      panel1.setAttribute("aria-hidden", "false");
+      panel2.setAttribute("aria-hidden", "false");
+      return;
+    }
+    const show2 = panelNum === 2;
+    panel1.classList.toggle("is-view-active", !show2);
+    panel2.classList.toggle("is-view-active", show2);
+    panel1.setAttribute("aria-hidden", String(show2));
+    panel2.setAttribute("aria-hidden", String(!show2));
+  }
+
   function goToPanel(num, opts = {}) {
     if (opts.mode) {
       setCatalogMode(opts.mode, { resetPage: Boolean(opts.resetPage), scrollTop: true, skipHash: true, subtab: opts.subtab });
     }
-    const target = num === 2 ? panel2 : panel1;
     currentPanel = num === 2 ? 2 : 1;
-    lockWheel(650);
     if (isMobileLayout()) {
-      const topPos = num === 2 ? panel2.offsetTop : 0;
+      syncPanelActiveView(currentPanel);
+      const topPos = currentPanel === 2 ? panel2.offsetTop : 0;
       if (opts.instant) {
         const prev = hzTrack.style.scrollBehavior;
         hzTrack.style.scrollBehavior = "auto";
@@ -230,13 +244,11 @@
       } else {
         hzTrack.scrollTo({ top: topPos, behavior: "smooth" });
       }
-    } else if (opts.instant) {
-      const prev = hzTrack.style.scrollBehavior;
-      hzTrack.style.scrollBehavior = "auto";
-      hzTrack.scrollLeft = target.offsetLeft;
-      hzTrack.style.scrollBehavior = prev;
     } else {
-      hzTrack.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+      syncPanelActiveView(currentPanel);
+      if (currentPanel === 2) {
+        panel2.scrollTo({ top: 0, behavior: opts.instant ? "auto" : "smooth" });
+      }
     }
     updateNavHighlight();
     if (!opts.skipHash) syncUrlHash();
@@ -248,14 +260,10 @@
     }
   }
 
+  // On mobile vertical scroll, sync active nav highlight & floating lost dock naturally
   hzTrack.addEventListener("scroll", () => {
-    let nextPanel = 1;
-    if (isMobileLayout()) {
-      nextPanel = hzTrack.scrollTop >= Math.max(120, panel2.offsetTop - 160) ? 2 : 1;
-    } else {
-      const mid = hzTrack.clientWidth * 0.5;
-      nextPanel = hzTrack.scrollLeft >= mid ? 2 : 1;
-    }
+    if (!isMobileLayout()) return;
+    const nextPanel = hzTrack.scrollTop >= Math.max(120, panel2.offsetTop - 160) ? 2 : 1;
     if (nextPanel !== currentPanel) {
       currentPanel = nextPanel;
       updateNavHighlight();
@@ -302,56 +310,8 @@
   openFoundRegBtn.addEventListener("click", openFoundOverlay);
   foundBackBtn.addEventListener("click", closeFoundOverlay);
 
-  // Page 1 never scrolls vertically on desktop horizontal mode; mobile uses natural vertical scroll
-  hzTrack.addEventListener(
-    "wheel",
-    (e) => {
-      if (isMobileLayout()) return;
-      if (
-        modalBackdrop.classList.contains("is-open") ||
-        sitemapPageOverlay.classList.contains("is-open") ||
-        sitesOverlay.classList.contains("is-open") ||
-        lostFormOverlay.classList.contains("is-open") ||
-        foundOverlay.classList.contains("is-open") ||
-        govOverlay.classList.contains("is-open")
-      ) return;
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (currentPanel === 1) {
-        e.preventDefault();
-        if (!wheelLocked && e.deltaY > 8) goToPanel(2);
-        return;
-      }
-      if (currentPanel === 2 && panel2.scrollTop <= 4 && e.deltaY < -8) {
-        e.preventDefault();
-        if (!wheelLocked) goToPanel(1);
-      }
-    },
-    { passive: false }
-  );
-
-  panel1.addEventListener(
-    "touchstart",
-    (e) => {
-      if (isMobileLayout() || !e.touches.length) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-    },
-    { passive: true }
-  );
-
-  panel1.addEventListener(
-    "touchmove",
-    (e) => {
-      if (isMobileLayout() || !e.touches.length) return;
-      const dx = touchStartX - e.touches[0].clientX;
-      const dy = touchStartY - e.touches[0].clientY;
-      if (Math.abs(dy) > Math.abs(dx)) {
-        e.preventDefault();
-        if (!wheelLocked && dy > 36) goToPanel(2);
-      }
-    },
-    { passive: false }
-  );
+  // Proposal C: No wheel or touch hijacking — View 1 stays calm & stationary,
+  // View 2 scrolls cleanly downward, and mobile scrolls vertically top-to-bottom.
 
   // Accessibility Controls
   fontBtns.forEach((btn) => {
@@ -480,19 +440,7 @@
       else if (sitemapPageOverlay.classList.contains("is-open")) closeSitemapModal();
       else closeModal();
       closeMobileMenu();
-      return;
     }
-    if (
-      modalBackdrop.classList.contains("is-open") ||
-      sitemapPageOverlay.classList.contains("is-open") ||
-      sitesOverlay.classList.contains("is-open") ||
-      lostFormOverlay.classList.contains("is-open") ||
-      foundOverlay.classList.contains("is-open") ||
-      govOverlay.classList.contains("is-open")
-    ) return;
-    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
-    if (e.key === "ArrowRight") goToPanel(2);
-    if (e.key === "ArrowLeft") goToPanel(1);
   });
 
   function syncEmergencyDockActive(activeType) {
@@ -1620,10 +1568,14 @@
       hzTrack.scrollTop = 0;
       panel2.scrollTop = 0;
       currentPanel = 1;
+      syncPanelActiveView(currentPanel);
       updateNavHighlight();
     });
   });
-  window.addEventListener("resize", updateMobileFrameScale);
+  window.addEventListener("resize", () => {
+    updateMobileFrameScale();
+    syncPanelActiveView(currentPanel);
+  });
 
   // Boot
   populateDistricts();
@@ -1641,6 +1593,7 @@
   } else if (initHash === "#adoption" || initHash === "#adopt" || initHash === "#adoption-section") {
     goToPanel(2, { mode: "adopt", instant: true, skipHash: true });
   } else {
+    syncPanelActiveView(1);
     updateNavHighlight();
   }
   updateMobileFrameScale();

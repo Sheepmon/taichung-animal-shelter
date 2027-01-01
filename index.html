@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css?v=20261228-7" />
-  <link rel="stylesheet" href="./preview-horizontal.css?v=20261231-11" />
+  <link rel="stylesheet" href="./preview-horizontal.css?v=20270101-1" />
 </head>
 <body class="mode-desktop hz-body">
   <!-- Studio Preview Bar -->
@@ -83,10 +83,10 @@
             </div>
           </div>
 
-          <!-- Main Horizontal Scroll Track (2 Panels) -->
-          <main class="hz-track" id="hzTrack" tabindex="-1" aria-label="橫向雙頁內容區">
-            <!-- ==================== PANEL 1: 公告與最新消息（不可直向滾動） ==================== -->
-            <section class="hz-panel hz-panel-1" id="hzPanel1" aria-label="第 1 頁：公告與最新消息">
+          <!-- Main View Container (Desktop: crossfade view switching / Mobile: vertical downward scroll) -->
+          <main class="hz-track" id="hzTrack" tabindex="-1" aria-label="主要內容區">
+            <!-- ==================== VIEW 1: 公告與最新消息（首頁單屏聚焦） ==================== -->
+            <section class="hz-panel hz-panel-1 is-view-active" id="hzPanel1" aria-label="首頁：公告與最新消息">
               <!-- Compact Hero Announcement Banner -->
               <section class="hero-section hz-hero" id="heroSection" aria-label="重點公告橫幅">
                 <div class="hero-wave-band" aria-hidden="true">
@@ -631,6 +631,6 @@
   <script src="./data.js?v=20261230-2"></script>
   <script src="./preview-horizontal-data.js?v=20261230-2"></script>
   <script src="./preview-horizontal-gov.js?v=20261230-2"></script>
-  <script src="./preview-horizontal.js?v=20261231-11"></script>
+  <script src="./preview-horizontal.js?v=20270101-1"></script>
 </body>
 </html>

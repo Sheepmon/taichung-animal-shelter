@@ -65,17 +65,13 @@ body.mode-mobile.hz-body .site-root {
   position: relative;
 }
 
-/* Main Horizontal Scroll Track */
+/* Main View Container (Proposal C: Desktop crossfade view switch, zero horizontal scroll!) */
 .hz-track {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  display: flex;
-  flex-direction: row;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
+  display: block;
+  overflow: hidden;
   background: var(--cream-100);
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -93,13 +89,34 @@ body.mode-mobile.hz-body .site-root {
 .hz-panel {
   scrollbar-width: none;
   -ms-overflow-style: none;
-  flex: 0 0 100%;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   overflow-x: hidden;
-  position: relative;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1), visibility 320ms step-end;
+  z-index: 1;
+}
+
+.hz-panel.is-view-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s step-start;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hz-panel,
+  .hz-panel.is-view-active {
+    transition: none;
+    transform: none;
+  }
 }
 
 .hz-panel-1 {
@@ -114,7 +131,6 @@ body.mode-mobile.hz-body .site-root {
 
 .hz-panel-2 {
   background: linear-gradient(180deg, #faf3e4 0%, #f7edd6 100%);
-  border-left: 2px dashed rgba(194, 97, 20, 0.22);
   overflow-y: auto;
   padding-bottom: 0;
 }
@@ -1610,6 +1626,7 @@ body.mode-mobile .hz-a11y-bar .a11y-contrast-btn {
 }
 
 body.mode-mobile .hz-track {
+  display: flex;
   flex-direction: column;
   overflow-x: hidden;
   overflow-y: auto;
@@ -1618,11 +1635,17 @@ body.mode-mobile .hz-track {
 }
 
 body.mode-mobile .hz-panel {
+  position: relative;
+  inset: auto;
   flex: 0 0 auto;
   width: 100%;
   height: auto;
   overflow: visible;
-  scroll-snap-align: none;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: none;
   border-left: 0;
 }
 
@@ -1863,6 +1886,7 @@ body.mode-mobile .hz-modal-photo { width: 100%; height: 190px; }
   .hz-a11y-bar .font-sizer,
   .hz-a11y-bar .a11y-contrast-btn { display: none; }
   .hz-track {
+    display: flex !important;
     flex-direction: column !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
@@ -1871,11 +1895,17 @@ body.mode-mobile .hz-modal-photo { width: 100%; height: 190px; }
     width: 100%;
   }
   .hz-panel {
+    position: relative !important;
+    inset: auto !important;
     flex: 0 0 auto !important;
     width: 100% !important;
     height: auto !important;
     overflow: visible !important;
-    scroll-snap-align: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    transition: none !important;
     border-left: 0 !important;
   }
   .hz-panel-1 { justify-content: flex-start; padding: 0; }
